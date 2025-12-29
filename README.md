@@ -1,4 +1,4 @@
-# manopause.info
+# manopause.help
 
 **Clarity, calm, and boundaries — without blame.**
 
@@ -6,7 +6,7 @@ An educational resource for understanding relationship conflict, setting healthy
 
 ## Overview
 
-manopause.info is a static website built with [Astro](https://astro.build) that provides:
+manopause.help is a static website built with [Astro](https://astro.build) that provides:
 
 - Educational content about relationship dynamics and conflict patterns
 - Practical tools for de-escalation, boundaries, and documentation
@@ -115,7 +115,7 @@ The site automatically deploys to GitHub Pages when changes are pushed to the `m
 
 4. **Before custom domain is configured**:
    - Site will deploy to default Pages URL: `https://your-username.github.io/manopause-site/`
-   - Once DNS is configured (see below), it will work at `https://manopause.info`
+   - Once DNS is configured (see below), it will work at `https://manopause.help`
 
 **The workflow automatically**:
 - Builds the Astro site with `npm ci` and `npm run build`
@@ -127,14 +127,14 @@ The site automatically deploys to GitHub Pages when changes are pushed to the `m
 #### Step 1: Configure GitHub
 
 1. In your repository, go to Settings → Pages
-2. Under "Custom domain", enter `manopause.info`
+2. Under "Custom domain", enter `manopause.help`
 3. Check "Enforce HTTPS" (after DNS propagates)
 
 #### Step 2: Configure GoDaddy DNS
 
 Add these DNS records in your GoDaddy DNS Management:
 
-**For apex domain (manopause.info):**
+**For apex domain (manopause.help):**
 
 | Type | Name | Value | TTL |
 |------|------|-------|-----|
@@ -154,7 +154,7 @@ Add these DNS records in your GoDaddy DNS Management:
 #### Step 3: Verify
 
 1. Wait for DNS propagation (can take up to 48 hours, usually faster)
-2. Visit https://manopause.info to verify
+2. Visit https://manopause.help to verify
 3. Ensure HTTPS is working (green padlock)
 
 ### Troubleshooting
@@ -166,7 +166,7 @@ Add these DNS records in your GoDaddy DNS Management:
 
 **Custom domain not working:**
 - Verify DNS records are correct
-- Check that `public/CNAME` contains `manopause.info`
+- Check that `public/CNAME` contains `manopause.help`
 - Wait for DNS propagation
 - Try clearing browser cache
 
@@ -198,14 +198,14 @@ All contributions must maintain the site's educational, non-diagnostic approach.
 
 ## License
 
-Content is © manopause.info. Brief excerpts may be shared with attribution. Contact for other uses.
+Content is © manopause.help. Brief excerpts may be shared with attribution. Contact for other uses.
 
 ## Support
 
 For questions about the site:
-- General: hello@manopause.info
-- Technical: tech@manopause.info
-- Accessibility: accessibility@manopause.info
+- General: hello@manopause.help
+- Technical: tech@manopause.help
+- Accessibility: accessibility@manopause.help
 
 **If you or someone you know is in immediate danger, call 911 or your local emergency services.**
 
