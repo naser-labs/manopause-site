@@ -27,11 +27,23 @@ jobs:
           node-version: "20"
           cache: npm
       
+      - name: Verify Environment
+        run: |
+          echo "Node version:"
+          node -v
+          echo "npm version:"
+          npm -v
+          echo "Checking package-lock.json..."
+          test -f package-lock.json && echo "✓ package-lock.json exists" || echo "✗ package-lock.json missing"
+      
       - name: Configure Pages
         uses: actions/configure-pages@v5
       
       - name: Install dependencies
-        run: npm ci
+        run: |
+          # TODO: Regenerate package-lock.json to match package.json
+          # Using npm install temporarily until lockfile is updated
+          npm install
       
       - name: Build with Astro
         run: npm run build
