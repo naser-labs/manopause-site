@@ -30,24 +30,12 @@ jobs:
         run: |
           echo "Node version: $(node -v)"
           echo "npm version: $(npm -v)"
-          if [ -f package-lock.json ]; then
-            echo "✓ package-lock.json exists"
-          else
-            echo "✗ package-lock.json missing"
-          fi
       
       - name: Configure Pages
         uses: actions/configure-pages@v5
       
       - name: Install dependencies
-        run: |
-          if [ -f package-lock.json ]; then
-            echo "Installing with package-lock.json..."
-            npm ci
-          else
-            echo "No package-lock.json found, using npm install..."
-            npm install
-          fi
+        run: npm install
       
       - name: Build with Astro
         run: npm run build
