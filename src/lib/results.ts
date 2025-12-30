@@ -24,7 +24,7 @@ function generateStableStrainedSummary(scores: AssessmentScores): string {
   const parts: string[] = [];
 
   parts.push(
-    'You're navigating life with more pressure than you might ideally want, but you're still standing. That matters.'
+    "You're navigating life with more pressure than you might ideally want, but you're still standing. That matters."
   );
 
   if (scores.emotionalLoad.score > 30) {
@@ -339,7 +339,7 @@ function generateResourcesForCategory(category: ResultCategory) {
       },
       {
         type: 'support' as const,
-        title: 'Men\'s Support Groups',
+        title: "Men's Support Groups",
         description: 'Connect with other men working through similar challenges.',
         icon: '🤝',
       },
