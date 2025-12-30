@@ -36,6 +36,19 @@ jobs:
       - name: Build with Astro
         run: npm run build
       
+      - name: Validate CNAME
+        run: |
+          if [ ! -f dist/CNAME ]; then
+            echo "ERROR: dist/CNAME does not exist!"
+            exit 1
+          fi
+          CNAME_CONTENT=$(cat dist/CNAME | tr -d '[:space:]')
+          if [ "$CNAME_CONTENT" != "manopause.help" ]; then
+            echo "ERROR: dist/CNAME contains '$CNAME_CONTENT' but should be 'manopause.help'"
+            exit 1
+          fi
+          echo "✓ CNAME validation passed: $CNAME_CONTENT"
+      
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
