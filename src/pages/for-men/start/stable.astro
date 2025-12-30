@@ -1,0 +1,276 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SafetyCallout from '../../../components/SafetyCallout.astro';
+---
+
+<BaseLayout 
+  title="Stable Relationship - Next Steps" 
+  description="You've identified a stable relationship pattern. Here's how to build on this foundation."
+>
+  <section class="outcome-hero">
+    <div class="container">
+      <div class="outcome-badge">Your Assessment Result</div>
+      <h1>You Have a Stable Relationship</h1>
+      <p class="outcome-desc">This is a foundation worth building on. Your relationship shows healthy patterns overall, though like all relationships, it can benefit from ongoing growth and intentional care.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container-content">
+      <h2>What This Means</h2>
+      <div class="meaning-grid">
+        <div class="meaning-card">
+          <h4>✓ Healthy Communication</h4>
+          <p>You and your partner can discuss issues without chronic conflict or control patterns.</p>
+        </div>
+        <div class="meaning-card">
+          <h4>✓ Mutual Respect</h4>
+          <p>There's a foundation of respect for each other's autonomy, boundaries, and needs.</p>
+        </div>
+        <div class="meaning-card">
+          <h4>✓ Safety</h4>
+          <p>You don't report pervasive fear, control, or emotional/physical harm in the relationship.</p>
+        </div>
+        <div class="meaning-card">
+          <h4>✓ Resilience</h4>
+          <p>Your relationship can weather conflicts and normal life stresses.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container container-content">
+      <h2>How to Strengthen Your Relationship</h2>
+      
+      <div class="recommendation-list">
+        <div class="recommendation-item">
+          <h4>1. Keep Communication Open</h4>
+          <p>Continue regular check-ins with your partner about feelings, needs, and concerns. Healthy communication is the foundation of a stable relationship—and it never stops being important.</p>
+          <a href="/tools/communication" class="link-arrow">Communication Toolkit →</a>
+        </div>
+
+        <div class="recommendation-item">
+          <h4>2. Invest in Intentional Practices</h4>
+          <p>Small, consistent efforts compound. Regular date nights, expressing gratitude, and maintaining friendships outside the relationship all strengthen the bond.</p>
+          <a href="/learn/relationship-building" class="link-arrow">Learn About Relationship Building →</a>
+        </div>
+
+        <div class="recommendation-item">
+          <h4>3. Handle Conflict Constructively</h4>
+          <p>Even stable relationships have disagreements. What matters is HOW you disagree. Focus on the issue, not the person. Apologize when needed. Find solutions together.</p>
+          <a href="/tools/conflict-resolution" class="link-arrow">Conflict Resolution Tools →</a>
+        </div>
+
+        <div class="recommendation-item">
+          <h4>4. Maintain Your Individual Identity</h4>
+          <p>Keep friendships, hobbies, and personal goals. Healthy relationships include healthy independence. Don't lose yourself for the relationship.</p>
+          <a href="/learn/identity-autonomy" class="link-arrow">Learn About Autonomy in Relationships →</a>
+        </div>
+
+        <div class="recommendation-item">
+          <h4>5. Consider Couples Counseling Preventatively</h4>
+          <p>You don't need to wait for crisis. Preventive couples therapy helps partners understand each other better, improve intimacy, and develop stronger skills before problems escalate.</p>
+          <a href="/get-help#therapy" class="link-arrow">Find Therapy Resources →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container-content">
+      <h2>Resources for Continued Growth</h2>
+      
+      <div class="resource-grid">
+        <div class="resource-card">
+          <h4>📚 Learning Center</h4>
+          <p>Articles and guides about relationship dynamics, communication, and emotional intelligence.</p>
+          <a href="/learn" class="btn btn-outline btn-sm">Explore Learning Center</a>
+        </div>
+
+        <div class="resource-card">
+          <h4>🧰 Practical Toolkit</h4>
+          <p>Scripts, exercises, and techniques you can use immediately to improve your relationship.</p>
+          <a href="/tools" class="btn btn-outline btn-sm">View Toolkit</a>
+        </div>
+
+        <div class="resource-card">
+          <h4>🤝 Professional Support</h4>
+          <p>Information about therapists, counselors, and support organizations that specialize in relationships.</p>
+          <a href="/get-help" class="btn btn-outline btn-sm">Find Help</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container container-content">
+      <h2>A Word About This Assessment</h2>
+      <p>This assessment is a tool for reflection, not a diagnosis. It's based on evidence about relationship patterns, but it's not a substitute for professional evaluation. If you ever feel unsafe or uncertain, reach out to a professional.</p>
+      
+      <p><strong>Want to track changes over time?</strong> You can retake the assessment periodically to see how your relationship patterns evolve, especially after making intentional changes or starting therapy.</p>
+    </div>
+  </section>
+
+  <SafetyCallout type="info">
+    <strong>Remember:</strong> A stable relationship doesn't mean perfect. All relationships involve conflict sometimes. What matters is how you handle it together. If something changes and you ever feel unsafe, resources are available.
+  </SafetyCallout>
+
+  <section class="cta-section">
+    <div class="container container-content">
+      <h2>Ready to Explore Further?</h2>
+      <div class="cta-buttons">
+        <a href="/for-men/assessment" class="btn btn-primary btn-lg">Retake Assessment</a>
+        <a href="/learn" class="btn btn-outline btn-lg">Learn More</a>
+        <a href="/get-help" class="btn btn-outline btn-lg">Get Support</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .outcome-hero {
+    background: linear-gradient(135deg, var(--color-success, #10b981) 0%, var(--color-success-dark, #059669) 100%);
+    color: white;
+    padding: var(--space-4xl) 0;
+    text-align: center;
+  }
+
+  .container {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 var(--space-lg);
+  }
+
+  .outcome-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    margin-bottom: var(--space-md);
+  }
+
+  .outcome-hero h1 {
+    color: white;
+    font-size: var(--text-4xl);
+    margin-bottom: var(--space-lg);
+  }
+
+  .outcome-desc {
+    font-size: var(--text-lg);
+    max-width: 600px;
+    margin: 0 auto;
+    opacity: 0.95;
+  }
+
+  .meaning-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--space-lg);
+    margin-top: var(--space-xl);
+  }
+
+  .meaning-card {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+  }
+
+  .meaning-card h4 {
+    margin-top: 0;
+    color: var(--color-success, #10b981);
+  }
+
+  .recommendation-list {
+    margin-top: var(--space-xl);
+  }
+
+  .recommendation-item {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    margin-bottom: var(--space-lg);
+  }
+
+  .recommendation-item h4 {
+    margin-top: 0;
+    color: var(--color-primary);
+  }
+
+  .recommendation-item p {
+    margin: var(--space-md) 0;
+    color: var(--color-text-light);
+  }
+
+  .link-arrow {
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .link-arrow:hover {
+    text-decoration: underline;
+  }
+
+  .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--space-lg);
+    margin-top: var(--space-xl);
+  }
+
+  .resource-card {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    text-align: center;
+  }
+
+  .resource-card h4 {
+    margin-top: 0;
+    margin-bottom: var(--space-md);
+  }
+
+  .resource-card p {
+    margin-bottom: var(--space-lg);
+    color: var(--color-text-light);
+    font-size: var(--text-sm);
+  }
+
+  .cta-section {
+    background: var(--color-bg-alt);
+    padding: var(--space-3xl) 0;
+    text-align: center;
+  }
+
+  .cta-section h2 {
+    margin-bottom: var(--space-2xl);
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 640px) {
+    .outcome-hero h1 {
+      font-size: var(--text-3xl);
+    }
+
+    .cta-buttons {
+      flex-direction: column;
+    }
+
+    .cta-buttons .btn {
+      width: 100%;
+    }
+  }
+</style>
