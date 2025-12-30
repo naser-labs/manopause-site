@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import MLRAPage from '../../../components/assessment/MLRAPage.tsx';
+import SafetyCallout from '../../../components/SafetyCallout.astro';
+---
+
+<BaseLayout 
+  title="Men's Assessment" 
+  description="A comprehensive assessment to help men understand relationship patterns, emotional wellbeing, and get personalized guidance."
+>
+  <section class="assessment-hero">
+    <div class="container container-content">
+      <h1>Men's Life & Relationship Assessment</h1>
+      <p class="lead">
+        Take 5-10 minutes to complete this confidential assessment. Your answers help identify patterns and provide personalized next steps.
+      </p>
+      
+      <SafetyCallout type="safety" title="Safety First">
+        <p>If you are in <strong>immediate physical danger</strong>, please call 911 or leave the situation if you can do so safely.</p>
+      </SafetyCallout>
+
+      <div class="privacy-note">
+        <h3>🔒 Your Privacy</h3>
+        <p><strong>All responses are stored only in your browser.</strong> Nothing is sent to any server. You can clear your responses at any time. <a href="/privacy/">Learn more about privacy</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="assessment-content section">
+    <div class="container container-content">
+      <MLRAPage client:only="react" />
+      
+      <noscript>
+        <div class="no-js-fallback">
+          <h2>JavaScript Required</h2>
+          <p>This assessment requires JavaScript to function. Please enable JavaScript in your browser and refresh the page.</p>
+          <p>If you need immediate guidance without completing the assessment, visit:</p>
+          <ul>
+            <li><a href="/get-help/">Get Help Now</a></li>
+            <li><a href="/learn/what-is-abuse/">Learn About Abuse Patterns</a></li>
+            <li><a href="/tools/">Self-Help Tools</a></li>
+          </ul>
+        </div>
+      </noscript>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .assessment-hero {
+    background: linear-gradient(135deg, var(--color-bg-alt) 0%, var(--color-bg) 100%);
+    padding: var(--space-3xl) 0;
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  .assessment-hero h1 {
+    margin-bottom: var(--space-md);
+    font-size: var(--text-3xl);
+  }
+
+  .lead {
+    font-size: var(--text-lg);
+    color: var(--color-text-light);
+    max-width: 700px;
+    margin-bottom: var(--space-xl);
+  }
+
+  .privacy-note {
+    background-color: var(--color-bg-card);
+    border: 2px solid var(--color-primary-light, #e3f2fd);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    margin-top: var(--space-xl);
+    max-width: 700px;
+  }
+
+  .privacy-note h3 {
+    margin: 0 0 var(--space-sm) 0;
+    font-size: var(--text-lg);
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .privacy-note p {
+    margin: 0;
+    font-size: var(--text-base);
+    line-height: 1.6;
+  }
+
+  .privacy-note a {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .no-js-fallback {
+    background-color: var(--color-bg-card);
+    border: 2px solid var(--color-warning);
+    border-radius: var(--radius-lg);
+    padding: var(--space-2xl);
+    text-align: center;
+    max-width: 600px;
+    margin: var(--space-3xl) auto;
+  }
+
+  .no-js-fallback h2 {
+    color: var(--color-warning);
+    margin-bottom: var(--space-md);
+  }
+
+  .no-js-fallback ul {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-lg) 0 0 0;
+  }
+
+  .no-js-fallback li {
+    margin: var(--space-sm) 0;
+  }
+
+  .no-js-fallback a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    font-weight: 500;
+  }
+
+  @media (max-width: 768px) {
+    .assessment-hero h1 {
+      font-size: var(--text-2xl);
+    }
+
+    .lead {
+      font-size: var(--text-base);
+    }
+  }
+</style>
