@@ -10,7 +10,7 @@ import React from 'react';
 import type { AssessmentResult } from '../../types/assessment';
 
 interface ResultsDisplayProps {
-  result: AssessmentResult;
+  result?: AssessmentResult | null;
   onPrintClick?: () => void;
   onExportClick?: () => void;
   onStartOver?: () => void;
@@ -22,6 +22,65 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
   onExportClick,
   onStartOver,
 }) => {
+  // Guard: If no result data, show fallback UI
+  if (!result) {
+    return (
+      <div className="results-container">
+        <div className="no-results-fallback">
+          <h1>No Assessment Results Found</h1>
+          <p>
+            It looks like you haven't completed an assessment yet, or your results have expired.
+          </p>
+          <a href="/for-men/assessment/" className="cta-button">
+            Take the Assessment
+          </a>
+        </div>
+
+        <style jsx>{`
+          .results-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+          }
+          .no-results-fallback {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            border-radius: 12px;
+            border: 2px dashed #cbd5e0;
+          }
+          .no-results-fallback h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin: 0 0 1rem 0;
+            color: #2d3748;
+          }
+          .no-results-fallback p {
+            font-size: 1.05rem;
+            color: #718096;
+            margin: 0 0 2rem 0;
+            line-height: 1.6;
+          }
+          .cta-button {
+            display: inline-block;
+            padding: 0.875rem 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+          }
+          .cta-button:hover {
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+            transform: translateY(-1px);
+          }
+        `}</style>
+      </div>
+    );
+  }
+
   const getCategoryColor = (category: string) => {
     switch (category) {
       case 'stable_strained':
