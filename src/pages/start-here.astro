@@ -30,21 +30,10 @@ import SafetyCallout from '../components/SafetyCallout.astro';
             <div class="question-card">
               <p class="question-text">Are you in immediate physical danger right now?</p>
               <div class="question-actions">
-                <button class="btn btn-safety" onclick="showEmergencyGuidance()">Yes, I need help now</button>
+                <a href="/get-help/" class="btn btn-safety">Yes, I need help now</a>
                 <button class="btn btn-secondary" onclick="nextStep('step-situation')">No, I'm safe right now</button>
               </div>
             </div>
-          </div>
-          
-          <div id="emergency-guidance" class="emergency-box" style="display: none;">
-            <h3>Get to Safety</h3>
-            <ul>
-              <li><strong>Call 911</strong> if you're in immediate danger</li>
-              <li><strong>National Domestic Violence Hotline:</strong> 1-800-799-7233 (24/7)</li>
-              <li><strong>Text START to 88788</strong> for the Crisis Text Line</li>
-              <li>If you can leave safely, go to a trusted friend, family member, or public place</li>
-            </ul>
-            <a href="/get-help" class="btn btn-safety mt-md">View All Help Resources</a>
           </div>
         </div>
       </div>
@@ -213,10 +202,10 @@ import SafetyCallout from '../components/SafetyCallout.astro';
         </div>
         
         <div class="results-actions">
-          <a href="/learn/what-is-abuse" class="btn btn-secondary">Learn About Abuse Patterns</a>
-          <a href="/tools/de-escalation" class="btn btn-secondary">De-escalation Tools</a>
-          <a href="/tools/boundaries" class="btn btn-secondary">Boundary Scripts</a>
-          <a href="/get-help" class="btn btn-safety">Get Professional Help</a>
+          <a href="/learn/what-is-abuse/" class="btn btn-secondary">Learn About Abuse Patterns</a>
+          <a href="/tools/de-escalation/" class="btn btn-secondary">De-escalation Tools</a>
+          <a href="/tools/boundaries/" class="btn btn-secondary">Boundary Scripts</a>
+          <a href="/get-help/" class="btn btn-safety">Get Professional Help</a>
         </div>
       </div>
     </div>
@@ -224,10 +213,6 @@ import SafetyCallout from '../components/SafetyCallout.astro';
 </BaseLayout>
 
 <script>
-  function showEmergencyGuidance() {
-    document.getElementById('emergency-guidance').style.display = 'block';
-  }
-  
   function nextStep(stepId) {
     // Hide all steps
     document.querySelectorAll('.triage-step').forEach(step => {
@@ -303,7 +288,7 @@ import SafetyCallout from '../components/SafetyCallout.astro';
         <div class="guidance-card">
           <h4>Reality & Trust Issues</h4>
           <p>When your perception is constantly questioned, it's destabilizing. Start keeping private notes of events as they happen — not to prove anything, but to anchor your own experience.</p>
-          <a href="/tools/documentation">Learn Documentation →</a>
+          <a href="/tools/documentation/">Learn Documentation →</a>
         </div>
       `;
     }
@@ -323,7 +308,7 @@ import SafetyCallout from '../components/SafetyCallout.astro';
         <div class="guidance-card">
           <h4>Digital Safety</h4>
           <p>If your devices or location are being monitored, your privacy is compromised. Learn how to check for tracking and protect your communications.</p>
-          <a href="/tools/digital-safety">Digital Safety Guide →</a>
+          <a href="/tools/digital-safety/">Digital Safety Guide →</a>
         </div>
       `;
     }
@@ -333,7 +318,7 @@ import SafetyCallout from '../components/SafetyCallout.astro';
         <div class="guidance-card">
           <h4>Rebuilding Connection</h4>
           <p>Isolation is dangerous. Even one trusted person outside your home can make a huge difference. Think about who you might safely reach out to.</p>
-          <a href="/for-families">For Family & Supporters →</a>
+          <a href="/for-families/">For Family & Supporters →</a>
         </div>
       `;
     }
@@ -343,7 +328,7 @@ import SafetyCallout from '../components/SafetyCallout.astro';
         <div class="guidance-card">
           <h4>Managing Difficult Moments</h4>
           <p>When emotions are high (theirs or yours), de-escalation techniques can help reduce harm. The goal is safety, not winning.</p>
-          <a href="/tools/de-escalation">De-escalation Toolkit →</a>
+          <a href="/tools/de-escalation/">De-escalation Toolkit →</a>
         </div>
       `;
     }
@@ -353,7 +338,7 @@ import SafetyCallout from '../components/SafetyCallout.astro';
         <div class="guidance-card guidance-urgent">
           <h4>Physical Safety</h4>
           <p>Physical intimidation or violence is serious. Please consider speaking with a domestic violence advocate who can help you assess your safety and options.</p>
-          <a href="/get-help">Get Help Now →</a>
+          <a href="/get-help/">Get Help Now →</a>
         </div>
       `;
     }
@@ -363,7 +348,7 @@ import SafetyCallout from '../components/SafetyCallout.astro';
         <div class="guidance-card">
           <h4>Still Uncertain?</h4>
           <p>Even if you didn't check any boxes, the fact that you're here suggests something doesn't feel right. Trust that instinct and explore our educational resources.</p>
-          <a href="/learn/what-is-abuse">What Is Abuse? →</a>
+          <a href="/learn/what-is-abuse/">What Is Abuse? →</a>
         </div>
       `;
     }
@@ -476,29 +461,11 @@ import SafetyCallout from '../components/SafetyCallout.astro';
     flex-wrap: wrap;
   }
   
-  .emergency-box {
-    background-color: var(--color-safety-light);
-    border: 2px solid var(--color-safety);
-    border-radius: var(--radius-lg);
-    padding: var(--space-xl);
-    margin-top: var(--space-xl);
-  }
-  
-  .emergency-box h3 {
-    color: var(--color-safety);
-    margin-bottom: var(--space-md);
-  }
-  
-  .emergency-box ul {
-    margin-bottom: var(--space-md);
-  }
-  
   /* Pattern Checklist */
   .pattern-checklist {
     display: flex;
     flex-direction: column;
     gap: var(--space-md);
-    margin: var(--space-xl) 0;
   }
   
   .pattern-option {
@@ -510,102 +477,115 @@ import SafetyCallout from '../components/SafetyCallout.astro';
     border: 2px solid var(--color-border-light);
     border-radius: var(--radius-md);
     cursor: pointer;
-    transition: all var(--transition-fast);
+    transition: all 0.2s ease;
   }
   
   .pattern-option:hover {
     border-color: var(--color-primary);
+    background-color: var(--color-bg-alt);
   }
   
-  .pattern-option input {
+  .pattern-option input[type="checkbox"] {
     margin-top: 4px;
-    width: 20px;
-    height: 20px;
-    accent-color: var(--color-primary);
-  }
-  
-  .pattern-option input:checked + .option-content strong {
-    color: var(--color-primary);
+    cursor: pointer;
   }
   
   .option-content {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
+    flex: 1;
+    text-align: left;
   }
   
   .option-content strong {
-    font-size: var(--text-base);
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--color-primary);
   }
   
   .option-content span {
-    font-size: var(--text-sm);
+    display: block;
+    font-size: 0.95rem;
     color: var(--color-text-light);
   }
   
   /* Intensity Options */
   .intensity-options {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: var(--space-md);
     margin: var(--space-xl) 0;
   }
   
   .intensity-option {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-md);
     cursor: pointer;
   }
   
-  .intensity-option input {
-    position: absolute;
-    opacity: 0;
+  .intensity-option input[type="radio"] {
+    margin-top: 8px;
+    cursor: pointer;
   }
   
   .intensity-card {
-    display: block;
+    flex: 1;
     padding: var(--space-lg);
     background-color: var(--color-bg-card);
     border: 2px solid var(--color-border-light);
     border-radius: var(--radius-md);
-    transition: all var(--transition-fast);
+    transition: all 0.2s ease;
+  }
+  
+  .intensity-option input[type="radio"]:checked ~ .intensity-card {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+    color: white;
   }
   
   .intensity-option:hover .intensity-card {
     border-color: var(--color-primary);
   }
   
-  .intensity-option input:checked + .intensity-card {
-    border-color: var(--color-primary);
-    background-color: color-mix(in srgb, var(--color-primary) 5%, white);
-  }
-  
   .intensity-card strong {
     display: block;
-    font-size: var(--text-lg);
-    margin-bottom: var(--space-sm);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
   }
   
   .intensity-card p {
-    font-size: var(--text-sm);
-    color: var(--color-text-light);
     margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
   }
   
-  .intensity-crisis {
-    border-color: var(--color-safety);
+  .intensity-card.intensity-crisis {
+    background-color: var(--color-danger-light);
+    border-color: var(--color-danger);
+    color: var(--color-danger-dark);
   }
   
-  .intensity-option input:checked + .intensity-crisis {
-    background-color: var(--color-safety-light);
+  .intensity-option input[type="radio"]:checked ~ .intensity-card.intensity-crisis {
+    background-color: var(--color-danger);
+    color: white;
   }
   
-  /* Step Actions */
   .step-actions {
     display: flex;
     gap: var(--space-md);
-    margin-top: var(--space-xl);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: var(--space-2xl);
   }
   
   /* Results */
+  .triage-results {
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-2xl);
+    margin-top: var(--space-3xl);
+  }
+  
   .results-header {
     text-align: center;
     margin-bottom: var(--space-2xl);
@@ -621,86 +601,94 @@ import SafetyCallout from '../components/SafetyCallout.astro';
     margin-bottom: var(--space-xl);
   }
   
+  .result-card h3 {
+    margin-top: 0;
+  }
+  
   .result-low {
-    background-color: #E8F0F5;
-    border: 1px solid var(--color-info);
+    background-color: #c6f6d5;
+    border-left: 4px solid #48bb78;
+    color: #22543d;
   }
   
   .result-moderate {
-    background-color: #FEF3CD;
-    border: 1px solid var(--color-warning);
+    background-color: #bee3f8;
+    border-left: 4px solid #3182ce;
+    color: #2c5282;
   }
   
   .result-high {
-    background-color: #FFE4D6;
-    border: 1px solid var(--color-accent);
+    background-color: #feebc8;
+    border-left: 4px solid #ed8936;
+    color: #7c2d12;
   }
   
   .result-crisis {
-    background-color: var(--color-safety-light);
-    border: 2px solid var(--color-safety);
-  }
-  
-  .result-card h3 {
-    margin-bottom: var(--space-sm);
-  }
-  
-  .result-card p {
-    margin: 0;
+    background-color: #fed7d7;
+    border-left: 4px solid #c53030;
+    color: #742a2a;
   }
   
   .pattern-guidance-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: var(--space-lg);
-    margin-top: var(--space-lg);
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-md);
+    margin: var(--space-xl) 0;
   }
   
   .guidance-card {
-    background-color: var(--color-bg-card);
+    padding: var(--space-lg);
+    background-color: var(--color-bg-alt);
     border: 1px solid var(--color-border-light);
     border-radius: var(--radius-md);
-    padding: var(--space-lg);
   }
   
   .guidance-card h4 {
-    font-size: var(--text-base);
-    margin-bottom: var(--space-sm);
+    margin-top: 0;
+    color: var(--color-primary);
   }
   
   .guidance-card p {
-    font-size: var(--text-sm);
-    color: var(--color-text-light);
     margin-bottom: var(--space-md);
   }
   
   .guidance-card a {
-    font-size: var(--text-sm);
-    font-weight: 500;
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+  
+  .guidance-card a:hover {
+    text-decoration: underline;
   }
   
   .guidance-urgent {
-    border-color: var(--color-safety);
+    border-left: 4px solid var(--color-danger);
     background-color: var(--color-safety-light);
   }
   
-  /* Action List */
+  .guidance-urgent h4 {
+    color: var(--color-danger);
+  }
+  
   .action-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
-    margin-top: var(--space-lg);
+    margin: var(--space-xl) 0;
   }
   
   .action-item {
     display: flex;
-    gap: var(--space-md);
-    padding: var(--space-md);
-    background-color: var(--color-bg-alt);
-    border-radius: var(--radius-md);
+    gap: var(--space-lg);
+    margin-bottom: var(--space-lg);
+    padding-bottom: var(--space-lg);
+    border-bottom: 1px solid var(--color-border-light);
+  }
+  
+  .action-item:last-child {
+    border-bottom: none;
   }
   
   .action-number {
+    flex-shrink: 0;
     width: 32px;
     height: 32px;
     background-color: var(--color-primary);
@@ -710,47 +698,63 @@ import SafetyCallout from '../components/SafetyCallout.astro';
     align-items: center;
     justify-content: center;
     font-weight: 600;
-    flex-shrink: 0;
   }
   
   .action-content strong {
     display: block;
-    margin-bottom: var(--space-xs);
+    margin-bottom: 0.25rem;
   }
   
   .action-content p {
-    font-size: var(--text-sm);
-    color: var(--color-text-light);
     margin: 0;
+    color: var(--color-text-light);
   }
   
   .results-disclaimer {
     background-color: var(--color-bg-alt);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
     padding: var(--space-lg);
-    margin: var(--space-2xl) 0;
-  }
-  
-  .results-disclaimer p {
-    font-size: var(--text-sm);
-    margin: 0;
+    border-radius: var(--radius-md);
+    margin: var(--space-xl) 0;
+    font-size: 0.95rem;
+    color: var(--color-text-light);
   }
   
   .results-actions {
     display: flex;
-    flex-wrap: wrap;
     gap: var(--space-md);
+    flex-wrap: wrap;
     justify-content: center;
+    margin-top: var(--space-2xl);
   }
   
-  @media (max-width: 640px) {
+  .mt-xl {
+    margin-top: var(--space-xl);
+  }
+  
+  .mt-md {
+    margin-top: var(--space-md);
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
     .question-actions {
       flex-direction: column;
     }
     
+    .question-actions .btn {
+      width: 100%;
+    }
+    
+    .intensity-options {
+      grid-template-columns: 1fr;
+    }
+    
     .step-actions {
       flex-direction: column;
+    }
+    
+    .step-actions .btn {
+      width: 100%;
     }
     
     .results-actions {
