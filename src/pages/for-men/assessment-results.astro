@@ -1,0 +1,161 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ResultsDisplay from '../../components/assessment/ResultsDisplay';
+---
+
+<BaseLayout 
+  title="Your Assessment Results" 
+  description="Your personalized assessment results and next steps."
+>
+  <section class="results-section">
+    <div class="container">
+      <div class="results-wrapper">
+        <ResultsDisplay client:load />
+      </div>
+    </div>
+  </section>
+
+  <section class="next-steps-section">
+    <div class="container">
+      <h2>What Happens Next?</h2>
+      <div class="next-steps-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h4>Review Your Results</h4>
+          <p>Understand what patterns are present in your relationship and what they mean for you.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h4>Learn More</h4>
+          <p>Read our educational content about relationships, conflict, and support options.</p>
+          <a href="/learn">Learn Section →</a>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h4>Get Support</h4>
+          <p>Access practical tools, resources, and professional support recommendations.</p>
+          <a href="/get-help">Get Help →</a>
+        </div>
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <h4>Take Care of Yourself</h4>
+          <p>Use our toolkit to implement practical changes in your relationship and life.</p>
+          <a href="/tools">Toolkit →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reassess-section">
+    <div class="container">
+      <h3>Want to Retake the Assessment?</h3>
+      <p>You can take the assessment again anytime to track changes in your relationship patterns.</p>
+      <a href="/for-men/assessment" class="btn btn-outline btn-lg">Retake Assessment</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .results-section {
+    padding: var(--space-2xl) 0;
+    background: var(--color-bg);
+  }
+
+  .container {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 var(--space-lg);
+  }
+
+  .results-wrapper {
+    background: var(--color-bg-card);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .next-steps-section {
+    padding: var(--space-3xl) 0;
+    background: var(--color-bg-alt);
+  }
+
+  .next-steps-section h2 {
+    text-align: center;
+    margin-bottom: var(--space-2xl);
+  }
+
+  .next-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--space-lg);
+  }
+
+  .step-card {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+  }
+
+  .step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: var(--color-primary);
+    color: white;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-md);
+  }
+
+  .step-card h4 {
+    margin-top: 0;
+    margin-bottom: var(--space-sm);
+  }
+
+  .step-card p {
+    margin: 0 0 var(--space-md) 0;
+    color: var(--color-text-light);
+    font-size: var(--text-sm);
+  }
+
+  .step-card a {
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+
+  .step-card a:hover {
+    text-decoration: underline;
+  }
+
+  .reassess-section {
+    padding: var(--space-3xl) 0;
+    background: var(--color-bg-card);
+    border-top: 1px solid var(--color-border-light);
+    text-align: center;
+  }
+
+  .reassess-section h3 {
+    margin-bottom: var(--space-md);
+  }
+
+  .reassess-section p {
+    margin-bottom: var(--space-lg);
+    color: var(--color-text-light);
+  }
+
+  @media (max-width: 768px) {
+    .results-section {
+      padding: var(--space-xl) 0;
+    }
+
+    .next-steps-section,
+    .reassess-section {
+      padding: var(--space-2xl) 0;
+    }
+  }
+</style>
