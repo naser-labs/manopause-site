@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MLRAPage from '../../components/assessment/MLRAPage';
+---
+
+<BaseLayout 
+  title="Men's Life & Relationship Assessment" 
+  description="Take a quick assessment to understand patterns in your relationship and get personalized guidance."
+>
+  <section class="assessment-section">
+    <div class="container">
+      <div class="assessment-wrapper">
+        <MLRAPage client:load />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .assessment-section {
+    padding: var(--space-2xl) 0;
+    background: var(--color-bg);
+  }
+
+  .container {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 var(--space-lg);
+  }
+
+  .assessment-wrapper {
+    background: var(--color-bg-card);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+
+  @media (max-width: 768px) {
+    .assessment-section {
+      padding: var(--space-xl) 0;
+    }
+  }
+</style>
