@@ -1,0 +1,282 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SafetyCallout from '../../../components/SafetyCallout.astro';
+---
+
+<BaseLayout 
+  title="Are You Safe Right Now?" 
+  description="Choose your path: Get immediate help or learn next steps for safety planning"
+>
+  <section class="safety-hero">
+    <div class="container">
+      <h1>Are You Safe Right Now?</h1>
+      <p class="hero-desc">
+        This assessment is a starting point. What you do next depends on your situation and what feels right for you.
+      </p>
+    </div>
+  </section>
+
+  <SafetyCallout type="safety" title="If You're in Immediate Danger">
+    <p><strong>Call 911</strong> or your local emergency services right now. The <strong>National Domestic Violence Hotline (1-800-799-7233)</strong> is also available 24/7 and supports men.</p>
+  </SafetyCallout>
+
+  <section class="choice-section section">
+    <div class="container container-content">
+      <h2>What's True For You Right Now?</h2>
+      <p>Choose the option that best describes your current situation:</p>
+      
+      <div class="choice-cards">
+        <!-- Yes, I need help -->
+        <div class="choice-card urgent">
+          <div class="choice-icon">🚨</div>
+          <h3>Yes, I Need Help Now</h3>
+          <p>I'm in danger, feeling suicidal, or in crisis. I need immediate guidance on getting to safety and accessing support services.</p>
+          <a href="/for-men/safety/help-now/" class="btn btn-primary btn-lg">I Need Help Now →</a>
+        </div>
+
+        <!-- No, I am safe -->
+        <div class="choice-card safe">
+          <div class="choice-icon">✓</div>
+          <h3>No, I Am Safe Right Now</h3>
+          <p>I'm not in immediate danger, but I want to understand my situation better and take next steps toward healing and safety planning.</p>
+          <a href="/for-men/safety/next-steps/" class="btn btn-secondary btn-lg">Show Me Next Steps →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container container-content">
+      <h2>Remember</h2>
+      
+      <div class="reminders">
+        <div class="reminder">
+          <h4>Safety First</h4>
+          <p>Your physical safety is always the priority. If something feels unsafe, trust that feeling and get to a safe location.</p>
+        </div>
+
+        <div class="reminder">
+          <h4>This Isn't Your Fault</h4>
+          <p>Whatever is happening in your relationship is not your fault. You did nothing to deserve abuse, and you deserve support.</p>
+        </div>
+
+        <div class="reminder">
+          <h4>You Have Options</h4>
+          <p>Whether you leave, stay, seek counseling, or something else—those are your choices to make with professional support.</p>
+        </div>
+
+        <div class="reminder">
+          <h4>You're Not Alone</h4>
+          <p>Many men experience relationship abuse. Resources and advocates exist specifically to support you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="resources-section section">
+    <div class="container container-content">
+      <h2>Always Available Resources</h2>
+      
+      <div class="resource-grid">
+        <div class="resource-box">
+          <h4>National Domestic Violence Hotline</h4>
+          <p class="hotline-num">1-800-799-7233</p>
+          <p>24/7, confidential, supports all genders</p>
+          <a href="tel:1-800-799-7233" class="btn btn-safety btn-sm">Call</a>
+          <a href="https://www.thehotline.org/get-help/" class="btn btn-secondary btn-sm" target="_blank">Chat</a>
+        </div>
+
+        <div class="resource-box">
+          <h4>Crisis Text Line</h4>
+          <p class="hotline-num">Text HOME to 741741</p>
+          <p>24/7 text-based support</p>
+          <a href="sms:741741&body=HOME" class="btn btn-primary btn-sm">Text</a>
+        </div>
+
+        <div class="resource-box">
+          <h4>988 Crisis Lifeline</h4>
+          <p class="hotline-num">Call or Text 988</p>
+          <p>24/7 emotional distress support</p>
+          <a href="tel:988" class="btn btn-primary btn-sm">Call</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .safety-hero {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    color: white;
+    padding: var(--space-4xl) 0;
+    text-align: center;
+  }
+
+  .container {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 var(--space-lg);
+  }
+
+  .safety-hero h1 {
+    color: white;
+    font-size: var(--text-4xl);
+    margin-bottom: var(--space-lg);
+  }
+
+  .hero-desc {
+    font-size: var(--text-lg);
+    max-width: 600px;
+    margin: 0 auto;
+    opacity: 0.95;
+  }
+
+  .choice-section h2 {
+    text-align: center;
+    margin-bottom: var(--space-md);
+  }
+
+  .choice-section > .container > p {
+    text-align: center;
+    color: var(--color-text-light);
+    margin-bottom: var(--space-2xl);
+  }
+
+  .choice-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-xl);
+    margin-bottom: var(--space-2xl);
+  }
+
+  .choice-card {
+    background: white;
+    border: 2px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+
+  .choice-card:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    transform: translateY(-4px);
+  }
+
+  .choice-card.urgent {
+    border-color: var(--color-critical, #b91c1c);
+    border-width: 2px;
+    background: linear-gradient(135deg, rgba(185, 28, 28, 0.05) 0%, rgba(185, 28, 28, 0.02) 100%);
+  }
+
+  .choice-card.safe {
+    border-color: var(--color-success, #16a34a);
+    border-width: 2px;
+    background: linear-gradient(135deg, rgba(22, 163, 74, 0.05) 0%, rgba(22, 163, 74, 0.02) 100%);
+  }
+
+  .choice-icon {
+    font-size: var(--text-5xl);
+    margin-bottom: var(--space-md);
+  }
+
+  .choice-card h3 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-md);
+    margin-top: 0;
+  }
+
+  .choice-card p {
+    color: var(--color-text-light);
+    margin-bottom: var(--space-lg);
+    line-height: 1.6;
+  }
+
+  .reminders {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-lg);
+  }
+
+  .reminder {
+    background: white;
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+  }
+
+  .reminder h4 {
+    margin-top: 0;
+    color: var(--color-primary);
+  }
+
+  .reminder p {
+    margin: 0;
+    color: var(--color-text-light);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+  }
+
+  .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-lg);
+    margin-top: var(--space-xl);
+  }
+
+  .resource-box {
+    background: white;
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    text-align: center;
+  }
+
+  .resource-box h4 {
+    margin-top: 0;
+    margin-bottom: var(--space-xs);
+    color: var(--color-primary);
+  }
+
+  .hotline-num {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--color-primary);
+    margin: var(--space-sm) 0;
+  }
+
+  .resource-box p {
+    margin: var(--space-xs) 0;
+    color: var(--color-text-light);
+    font-size: var(--text-sm);
+  }
+
+  .resource-box .btn {
+    margin-top: var(--space-sm);
+    margin-right: var(--space-xs);
+  }
+
+  .btn-safety {
+    background: var(--color-critical, #b91c1c);
+    color: white;
+    border: none;
+  }
+
+  .btn-safety:hover {
+    background: var(--color-critical-dark, #7f1d1d);
+  }
+
+  @media (max-width: 768px) {
+    .safety-hero h1 {
+      font-size: var(--text-3xl);
+    }
+
+    .choice-cards {
+      grid-template-columns: 1fr;
+    }
+
+    .choice-card {
+      padding: var(--space-lg);
+    }
+  }
+</style>
