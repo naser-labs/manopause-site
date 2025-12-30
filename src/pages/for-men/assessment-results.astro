@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ResultsDisplay from '../../components/assessment/ResultsDisplay';
+import ResultsClient from '../../components/assessment/ResultsClient';
 ---
 
 <BaseLayout 
@@ -10,7 +10,7 @@ import ResultsDisplay from '../../components/assessment/ResultsDisplay';
   <section class="results-section">
     <div class="container">
       <div class="results-wrapper">
-        <ResultsDisplay client:load />
+        <ResultsClient client:only="react" />
       </div>
     </div>
   </section>
@@ -28,19 +28,19 @@ import ResultsDisplay from '../../components/assessment/ResultsDisplay';
           <div class="step-number">2</div>
           <h4>Learn More</h4>
           <p>Read our educational content about relationships, conflict, and support options.</p>
-          <a href="/learn">Learn Section →</a>
+          <a href="/learn/">Learn Section →</a>
         </div>
         <div class="step-card">
           <div class="step-number">3</div>
           <h4>Get Support</h4>
           <p>Access practical tools, resources, and professional support recommendations.</p>
-          <a href="/get-help">Get Help →</a>
+          <a href="/get-help/">Get Help →</a>
         </div>
         <div class="step-card">
           <div class="step-number">4</div>
           <h4>Take Care of Yourself</h4>
           <p>Use our toolkit to implement practical changes in your relationship and life.</p>
-          <a href="/tools">Toolkit →</a>
+          <a href="/tools/">Toolkit →</a>
         </div>
       </div>
     </div>
@@ -50,7 +50,7 @@ import ResultsDisplay from '../../components/assessment/ResultsDisplay';
     <div class="container">
       <h3>Want to Retake the Assessment?</h3>
       <p>You can take the assessment again anytime to track changes in your relationship patterns.</p>
-      <a href="/for-men/assessment" class="btn btn-outline btn-lg">Retake Assessment</a>
+      <a href="/for-men/assessment/" class="btn btn-outline btn-lg">Retake Assessment</a>
     </div>
   </section>
 </BaseLayout>
