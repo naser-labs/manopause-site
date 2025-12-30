@@ -14,6 +14,7 @@ import ProgressIndicator from './ProgressIndicator';
 import ResultsDisplay from './ResultsDisplay';
 import LikertQuestionComponent from '../questions/LikertQuestion';
 import BinaryQuestionComponent from '../questions/BinaryQuestion';
+import TimelineQuestionComponent from '../questions/TimelineQuestion';
 import type { AssessmentResult, AssessmentQuestion } from '../../types/assessment';
 
 interface MLRAPageProps {
@@ -156,6 +157,17 @@ const MLRAPage: React.FC<MLRAPageProps> = ({ onResultsGenerated }) => {
           onChange={(value) => recordResponse(currentQuestion.id, value)}
           error={questionError}
           isSafetyQuestion={binaryQuestion.isSafetyFlag}
+        />
+      );
+    }
+
+    if (currentQuestion.type === 'timeline') {
+      return (
+        <TimelineQuestionComponent
+          question={currentQuestion as any}
+          response={response}
+          onChange={(value) => recordResponse(currentQuestion.id, value)}
+          error={questionError}
         />
       );
     }
