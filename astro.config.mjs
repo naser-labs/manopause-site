@@ -4,7 +4,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://manopause.info',
+  site: 'https://www.manopause.help',
   integrations: [react(), mdx(), sitemap()],
   output: 'static',
   build: {
@@ -15,5 +15,6 @@ export default defineConfig({
       theme: 'github-dark',
       wrap: true
     }
-  }
+  },
+  trailingSlash: 'always'
 });
