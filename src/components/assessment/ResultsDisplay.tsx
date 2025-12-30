@@ -7,7 +7,7 @@
  */
 
 import React from 'react';
-import type { AssessmentResult } from '../types/assessment';
+import type { AssessmentResult } from '../../types/assessment';
 
 interface ResultsDisplayProps {
   result: AssessmentResult;
@@ -16,7 +16,7 @@ interface ResultsDisplayProps {
   onStartOver?: () => void;
 }
 
-export const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
+const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
   result,
   onPrintClick,
   onExportClick,
@@ -498,14 +498,14 @@ export const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
         .resources-grid {
           display: grid;
           grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-          gap: 1rem;
+          gap: 1.25rem;
           margin-top: 1rem;
         }
 
         .resource-card {
           padding: 1.25rem;
           background: white;
-          border: 1px solid #cbd5e0;
+          border: 1px solid #e2e8f0;
           border-radius: 8px;
           transition: all 0.2s ease;
         }
@@ -516,9 +516,9 @@ export const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
         }
 
         .resource-icon {
-          display: block;
           font-size: 1.75rem;
-          margin-bottom: 0.5rem;
+          display: block;
+          margin-bottom: 0.75rem;
         }
 
         .resource-card h4 {
@@ -537,10 +537,10 @@ export const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
 
         .resource-card a {
           display: inline-block;
-          color: #667eea;
-          text-decoration: none;
-          font-weight: 600;
           font-size: 0.9rem;
+          color: #667eea;
+          font-weight: 600;
+          text-decoration: none;
           transition: color 0.2s ease;
         }
 
@@ -552,23 +552,23 @@ export const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
         /* Metadata */
         .metadata-section {
           background-color: #f7fafc;
-          text-align: center;
+          border-left: 2px solid #cbd5e0;
         }
 
         .metadata {
-          font-size: 0.9rem;
+          font-size: 0.85rem;
           color: #718096;
-          margin: 0.5rem 0;
+          margin: 0 0 0.5rem 0;
         }
 
         .metadata-note {
           font-size: 0.85rem;
           color: #a0aec0;
           font-style: italic;
-          margin: 1rem 0 0 0;
+          margin: 0.75rem 0 0 0;
         }
 
-        /* Actions */
+        /* Action Buttons */
         .results-actions {
           display: flex;
           flex-wrap: wrap;
@@ -578,36 +578,47 @@ export const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
         }
 
         .action-button {
-          padding: 0.875rem 1.75rem;
-          border: none;
-          border-radius: 8px;
+          padding: 0.875rem 1.5rem;
           font-size: 1rem;
           font-weight: 600;
+          border: none;
+          border-radius: 8px;
           cursor: pointer;
           transition: all 0.2s ease;
-          text-decoration: none;
         }
 
         .action-button.secondary {
           background: white;
-          border: 2px solid #cbd5e0;
-          color: #2d3748;
+          color: #667eea;
+          border: 2px solid #667eea;
         }
 
         .action-button.secondary:hover {
-          border-color: #667eea;
-          background-color: #f0f4ff;
-          color: #667eea;
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          color: white;
+          border-color: transparent;
         }
 
-        /* Mobile responsiveness */
-        @media (max-width: 640px) {
+        .action-button:active {
+          transform: translateY(1px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
           .results-header {
             padding: 1.5rem;
           }
 
           .results-headline {
-            font-size: 1.6rem;
+            font-size: 1.5rem;
+          }
+
+          .results-tagline {
+            font-size: 0.95rem;
+          }
+
+          .results-section {
+            padding: 1.25rem;
           }
 
           .scores-grid {
@@ -618,16 +629,6 @@ export const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
             grid-template-columns: 1fr;
           }
 
-          .results-section {
-            padding: 1.25rem;
-          }
-
-          .priority-badge {
-            width: 100%;
-            text-align: center;
-            display: block;
-          }
-
           .results-actions {
             flex-direction: column;
           }
@@ -636,7 +637,24 @@ export const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
             width: 100%;
           }
         }
+
+        /* Print Styles */
+        @media print {
+          .results-actions {
+            display: none;
+          }
+
+          .results-container {
+            max-width: 100%;
+          }
+
+          .results-section {
+            page-break-inside: avoid;
+          }
+        }
       `}</style>
     </div>
   );
 };
+
+export default ResultsDisplay;
