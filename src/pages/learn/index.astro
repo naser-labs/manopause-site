@@ -256,7 +256,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   }
 
   .article-content h2 {
-    color: #1e293b;
+    color: #1a202c;
     font-size: 1.25rem;
     margin-bottom: 0.25rem;
   }
@@ -288,9 +288,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
   .quick-info h2 {
     font-size: 1.5rem;
-    color: #1e293b;
+    /* WCAG AA fix: Changed from #1e293b to #0f172a for better contrast on light backgrounds */
+    color: #0f172a;
     margin-bottom: 1.5rem;
     text-align: center;
+    font-weight: 700;
   }
 
   .distinction-grid {
@@ -306,15 +308,18 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   }
 
   .distinction-card h3 {
-    color: #1e293b;
+    /* WCAG AA fix: Changed from #1e293b to #0f172a for better contrast */
+    color: #0f172a;
     font-size: 1.1rem;
     margin-bottom: 1rem;
+    font-weight: 600;
   }
 
   .distinction-card > p {
-    color: #475569;
+    color: #334155;
     line-height: 1.7;
     margin: 0;
+    font-weight: 500;
   }
 
   .comparison {
@@ -369,9 +374,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
   .nav-help h2 {
     font-size: 1.5rem;
-    color: #1e293b;
+    /* WCAG AA fix: Changed from #1e293b to #0f172a for better contrast */
+    color: #0f172a;
     margin-bottom: 1.5rem;
     text-align: center;
+    font-weight: 700;
   }
 
   .help-grid {
@@ -388,13 +395,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   }
 
   .help-card h3 {
-    color: #334155;
+    /* WCAG AA fix: Better contrast for help card headings */
+    color: #0f172a;
     font-size: 1rem;
     margin-bottom: 0.5rem;
+    font-weight: 600;
   }
 
   .help-card p {
-    color: #64748b;
+    color: #475569;
     font-size: 0.9rem;
     margin: 0;
     line-height: 1.5;
@@ -414,13 +423,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   }
 
   .disclaimer-section h2 {
-    color: #92400e;
+    color: #78350f;
     font-size: 1.1rem;
     margin-bottom: 1rem;
+    font-weight: 700;
   }
 
   .disclaimer-section p {
-    color: #a16207;
+    color: #92400e;
     line-height: 1.7;
     margin-bottom: 0.75rem;
     font-size: 0.95rem;
