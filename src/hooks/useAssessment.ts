@@ -8,10 +8,25 @@ import { useState, useCallback, useMemo } from 'react';
 import type {
   AssessmentState,
   AssessmentSection,
-  SECTION_SEQUENCE,
   QuestionResponse,
   AssessmentQuestion,
 } from '../types/assessment';
+
+// ============================================================================
+// SECTION SEQUENCE
+// ============================================================================
+
+/**
+ * Order of assessment sections
+ */
+export const SECTION_SEQUENCE: AssessmentSection[] = [
+  'personal_context',
+  'emotional_state',
+  'stress_control_identity',
+  'relationship_dynamics',
+  'timeline_change',
+  'safety_risk'
+];
 
 // ============================================================================
 // SESSION MANAGEMENT
@@ -81,7 +96,8 @@ export function validateResponse(
   question: AssessmentQuestion
 ): { isValid: boolean; error?: string } {
   if (question.type === 'text') {
-    if (question.optional) return { isValid: true };
+    const textQuestion = question as any;
+    if (textQuestion.optional) return { isValid: true };
     if (!response || response.trim().length === 0) {
       return { isValid: false, error: 'This field is required' };
     }
@@ -116,10 +132,11 @@ export function validateResponse(
     if (!Array.isArray(response) || response.length === 0) {
       return { isValid: false, error: 'Please select at least one option' };
     }
-    if (question.maxSelections && response.length > question.maxSelections) {
+    const checkboxQuestion = question as any;
+    if (checkboxQuestion.maxSelections && response.length > checkboxQuestion.maxSelections) {
       return {
         isValid: false,
-        error: `Please select no more than ${question.maxSelections} options`,
+        error: `Please select no more than ${checkboxQuestion.maxSelections} options`,
       };
     }
     return { isValid: true };
@@ -210,14 +227,15 @@ export function useAssessmentState({
 
   // Calculate progress
   const totalQuestions = useMemo(() => {
-    return allQuestions.filter((q) => q.type !== 'text' && q.section !== 'personal_context').length;
+    return allQuestions.filter((q) => q.type !== 'text' || !(q as any).optional).length;
   }, [allQuestions]);
 
   const completedQuestions = useMemo(() => {
     return Object.values(responses).filter(
-      (r) =>
-        allQuestions.find((q) => q.id === r.questionId)?.type !== 'text' &&
-        allQuestions.find((q) => q.id === r.questionId)?.section !== 'personal_context'
+      (r) => {
+        const question = allQuestions.find((q) => q.id === r.questionId);
+        return question && (question.type !== 'text' || !(question as any).optional);
+      }
     ).length;
   }, [responses, allQuestions]);
 
