@@ -1,51 +1,56 @@
 /**
- * TimelineQuestion Component
- *
- * Renders a timeline selector for change detection questions
- * with clear labels and descriptions for each timeframe.
+ * Timeline Question Component
+ * 
+ * Renders a timeline selection for Section 5 "When did things start changing?"
+ * Visual, accessible timeline picker for change detection questions
  */
 
 import React from 'react';
-import type { TimelineQuestion, TimelineOption } from '../../types/assessment';
+import type { TimelineQuestion } from '../../types/assessment';
 
 interface TimelineQuestionComponentProps {
   question: TimelineQuestion;
-  response?: TimelineOption;
-  onChange: (value: TimelineOption) => void;
+  response?: string;
+  onChange: (value: string) => void;
   error?: string;
-  disabled?: boolean;
 }
 
-const TIMELINE_OPTIONS: { value: TimelineOption; label: string; description: string }[] = [
+const TIMELINE_OPTIONS = [
   {
-    value: 'less_than_3_months',
-    label: 'Within the last 3 months',
-    description: 'Very recent change or onset (highest urgency)',
+    value: 'weeks',
+    label: 'Recent Weeks',
+    description: 'Things changed within the past few weeks',
+    color: '#c53030', // Red - recent/urgent
   },
   {
-    value: '3_to_6_months',
-    label: '3–6 months ago',
-    description: 'Recent change (concerning)',
+    value: 'months',
+    label: '1-3 Months',
+    description: 'Changes began in the last few months',
+    color: '#dd6b20', // Orange
   },
   {
-    value: '6_to_12_months',
-    label: '6–12 months ago',
-    description: 'Established for several months',
+    value: 'six_to_twelve_months',
+    label: '6-12 Months',
+    description: 'Changes occurred over the past 6-12 months',
+    color: '#d69e2e', // Yellow
   },
   {
-    value: 'over_1_year',
-    label: 'Over a year ago',
-    description: 'Long-standing pattern',
+    value: 'one_to_three_years',
+    label: '1-3 Years',
+    description: 'Long-standing pattern over years',
+    color: '#38a169', // Green
   },
   {
-    value: 'gradual_change',
-    label: 'Gradual change',
-    description: 'Slow, progressive shift over time',
+    value: 'longer',
+    label: '3+ Years',
+    description: 'Very long-term ongoing situation',
+    color: '#3182ce', // Blue
   },
   {
-    value: 'no_change',
-    label: 'No significant change',
-    description: 'Feels about the same as before',
+    value: 'not_sure',
+    label: 'Not Sure',
+    description: 'Hard to pinpoint when it started',
+    color: '#718096', // Gray
   },
 ];
 
@@ -54,175 +59,186 @@ const TimelineQuestionComponent: React.FC<TimelineQuestionComponentProps> = ({
   response,
   onChange,
   error,
-  disabled = false,
 }) => {
   return (
-    <fieldset
-      className="timeline-fieldset"
-      disabled={disabled}
-      aria-label={question.question}
-      aria-describedby={error ? `error-${question.id}` : undefined}
-    >
-      <legend className="timeline-legend">
-        <h3 className="timeline-question">{question.question}</h3>
-        {question.description && <p className="timeline-description">{question.description}</p>}
-      </legend>
+    <div className="timeline-question">
+      <div className="question-header">
+        <h3 className="question-text">{question.question}</h3>
+        {question.description && (
+          <p className="question-description">{question.description}</p>
+        )}
+      </div>
 
-      <div className="timeline-options" role="group">
+      <div className="timeline-options" role="radiogroup" aria-labelledby="timeline-question">
         {TIMELINE_OPTIONS.map((option) => (
           <label
             key={option.value}
             className={`timeline-option ${response === option.value ? 'selected' : ''}`}
+            style={{
+              '--option-color': option.color,
+            } as React.CSSProperties}
           >
             <input
               type="radio"
               name={question.id}
               value={option.value}
               checked={response === option.value}
-              onChange={(e) => onChange(e.target.value as TimelineOption)}
-              aria-label={option.label}
-              disabled={disabled}
+              onChange={() => onChange(option.value)}
+              className="timeline-radio"
             />
-            <div className="timeline-content">
-              <span className="timeline-label">{option.label}</span>
-              <span className="timeline-subtext">{option.description}</span>
+            <div className="timeline-card">
+              <div className="timeline-indicator" />
+              <div className="timeline-content">
+                <strong className="timeline-label">{option.label}</strong>
+                <p className="timeline-description">{option.description}</p>
+              </div>
             </div>
           </label>
         ))}
       </div>
 
       {error && (
-        <div id={`error-${question.id}`} className="error-message" role="alert">
+        <div className="error-message" role="alert">
           {error}
         </div>
       )}
 
       <style jsx>{`
-        .timeline-fieldset {
-          border: none;
-          padding: 0;
+        .timeline-question {
           margin: 2rem 0;
         }
 
-        .timeline-fieldset:disabled {
-          opacity: 0.6;
-          cursor: not-allowed;
+        .question-header {
+          margin-bottom: 1.5rem;
         }
 
-        .timeline-legend {
-          padding: 0;
-          margin: 0 0 1.5rem 0;
-        }
-
-        .timeline-question {
-          font-size: 1.1rem;
+        .question-text {
+          font-size: 1.2rem;
           font-weight: 600;
-          margin: 0 0 0.5rem 0;
           color: #1a202c;
-          line-height: 1.4;
+          margin: 0 0 0.5rem 0;
         }
 
-        .timeline-description {
+        .question-description {
           font-size: 0.95rem;
           color: #718096;
-          margin: 0.5rem 0 0 0;
-          font-style: italic;
+          margin: 0;
+          line-height: 1.5;
         }
 
         .timeline-options {
           display: flex;
           flex-direction: column;
-          gap: 0.75rem;
+          gap: 1rem;
         }
 
         .timeline-option {
-          display: flex;
-          align-items: flex-start;
-          gap: 0.75rem;
-          padding: 0.9rem 1rem;
-          border: 2px solid #e2e8f0;
-          border-radius: 10px;
-          background: white;
           cursor: pointer;
+          display: block;
           transition: all 0.2s ease;
         }
 
-        .timeline-option:hover {
-          border-color: #4299e1;
-          background-color: #ebf8ff;
+        .timeline-radio {
+          position: absolute;
+          opacity: 0;
+          pointer-events: none;
         }
 
-        .timeline-option input {
-          appearance: none;
-          -webkit-appearance: none;
-          width: 20px;
-          height: 20px;
-          border: 2px solid #cbd5e0;
+        .timeline-card {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          padding: 1rem 1.25rem;
+          background-color: #f7fafc;
+          border: 2px solid #e2e8f0;
+          border-radius: 10px;
+          transition: all 0.2s ease;
+        }
+
+        .timeline-option:hover .timeline-card {
+          border-color: #cbd5e0;
+          background-color: #edf2f7;
+        }
+
+        .timeline-option.selected .timeline-card {
+          border-color: var(--option-color);
+          background-color: white;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .timeline-indicator {
+          width: 16px;
+          height: 16px;
           border-radius: 50%;
-          cursor: pointer;
-          margin-top: 0.2rem;
+          background-color: #cbd5e0;
           transition: all 0.2s ease;
           flex-shrink: 0;
         }
 
-        .timeline-option input:focus {
-          outline: 2px solid #3182ce;
-          outline-offset: 2px;
-        }
-
-        .timeline-option input:checked {
-          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-          border-color: #5a67d8;
-        }
-
-        .timeline-option.selected {
-          border-color: #667eea;
-          background-color: #f0f4ff;
+        .timeline-option.selected .timeline-indicator {
+          background-color: var(--option-color);
+          box-shadow: 0 0 0 4px rgba(var(--option-color-rgb), 0.2);
         }
 
         .timeline-content {
-          display: flex;
-          flex-direction: column;
-          gap: 0.25rem;
+          flex: 1;
         }
 
         .timeline-label {
-          font-weight: 700;
+          display: block;
+          font-size: 1.05rem;
+          font-weight: 600;
           color: #2d3748;
-          font-size: 1rem;
+          margin-bottom: 0.25rem;
         }
 
-        .timeline-subtext {
+        .timeline-option.selected .timeline-label {
+          color: var(--option-color);
+        }
+
+        .timeline-description {
           font-size: 0.9rem;
-          color: #4a5568;
-          line-height: 1.3;
+          color: #718096;
+          margin: 0;
+          line-height: 1.4;
         }
 
         .error-message {
           color: #c53030;
           font-size: 0.875rem;
-          margin-top: 0.75rem;
-          padding: 0.5rem;
+          margin-top: 1rem;
+          padding: 0.75rem 1rem;
           background-color: #fff5f5;
-          border-left: 3px solid #c53030;
-          border-radius: 2px;
+          border-left: 4px solid #c53030;
+          border-radius: 4px;
         }
 
-        @media (max-width: 480px) {
-          .timeline-option {
-            padding: 1rem;
+        /* Keyboard focus */
+        .timeline-radio:focus + .timeline-card {
+          outline: 2px solid #3182ce;
+          outline-offset: 2px;
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 640px) {
+          .question-text {
+            font-size: 1.1rem;
+          }
+
+          .timeline-card {
+            padding: 0.875rem 1rem;
           }
 
           .timeline-label {
-            font-size: 0.95rem;
+            font-size: 1rem;
           }
 
-          .timeline-subtext {
+          .timeline-description {
             font-size: 0.85rem;
           }
         }
       `}</style>
-    </fieldset>
+    </div>
   );
 };
 
