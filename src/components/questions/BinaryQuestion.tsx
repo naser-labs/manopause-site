@@ -6,7 +6,7 @@
  */
 
 import React from 'react';
-import type { BinaryQuestion, BinaryResponse } from '../types/assessment';
+import type { BinaryQuestion, BinaryResponse } from '../../types/assessment';
 
 interface BinaryQuestionComponentProps {
   question: BinaryQuestion;
@@ -17,7 +17,7 @@ interface BinaryQuestionComponentProps {
   isSafetyQuestion?: boolean;
 }
 
-export const BinaryQuestionComponent: React.FC<BinaryQuestionComponentProps> = ({
+const BinaryQuestionComponent: React.FC<BinaryQuestionComponentProps> = ({
   question,
   response,
   onChange,
@@ -205,3 +205,5 @@ export const BinaryQuestionComponent: React.FC<BinaryQuestionComponentProps> = (
     </fieldset>
   );
 };
+
+export default BinaryQuestionComponent;
