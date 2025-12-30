@@ -13,49 +13,66 @@ import SafetyCallout from '../../components/SafetyCallout.astro';
       <h1>You're Not Alone.<br/>And You're Not Crazy.</h1>
       <p class="hero-desc">If you're walking on eggshells, being accused of things you didn't do, or feeling like nothing you do is ever right—this resource is for you.</p>
       <div class="hero-actions">
-        <a href="/for-men/assessment/" class="btn btn-primary btn-lg">Take the Assessment</a>
-        <a href="#what-brings-you" class="btn btn-outline btn-lg">Learn More</a>
+        <a href="#checklist" class="btn btn-primary btn-lg">View Checklist</a>
+        <a href="/get-help" class="btn btn-outline btn-lg">Get Help</a>
       </div>
     </div>
   </section>
 
-  <section class="section" id="what-brings-you">
+  <!-- CHECKLIST FIRST -->
+  <section class="section" id="checklist">
     <div class="container container-content">
-      <h2>What Brings Men Here</h2>
-      <p>Men come to this site for many reasons. You might recognize some of these:</p>
+      <h2>Men's Checklist: What Brings Men Here</h2>
+      <p>Men come to this site for many reasons. Review this checklist to see if any patterns resonate:</p>
       
-      <div class="reason-grid">
-        <div class="reason-card">
-          <h4>Constant Accusations</h4>
-          <p>"She says I'm cheating, lying, hiding something. I'm not. But nothing I say convinces her."</p>
-        </div>
-        <div class="reason-card">
-          <h4>Walking on Eggshells</h4>
-          <p>"I never know what will set her off. I've learned to be careful about everything I say."</p>
-        </div>
-        <div class="reason-card">
-          <h4>Isolation</h4>
-          <p>"I've lost touch with friends and family. She gets upset if I spend time with anyone else."</p>
-        </div>
-        <div class="reason-card">
-          <h4>Monitoring & Control</h4>
-          <p>"She checks my phone, my email, tracks my location. She says it's because she doesn't trust me."</p>
-        </div>
-        <div class="reason-card">
-          <h4>Nothing Is Ever Enough</h4>
-          <p>"No matter how hard I try, it's never right. The goalposts always move."</p>
-        </div>
-        <div class="reason-card">
-          <h4>Confusion About Reality</h4>
-          <p>"Sometimes I wonder if I'm the problem. Maybe I really am as bad as she says."</p>
-        </div>
+      <div class="checklist-container">
+        <h3>Relationship Patterns</h3>
+        <ul class="checklist">
+          <li>Constant accusations of cheating, lying, or hiding things</li>
+          <li>Walking on eggshells—never knowing what will trigger conflict</li>
+          <li>Isolation from friends and family due to partner's reactions</li>
+          <li>Monitoring and control: phone checks, location tracking, email surveillance</li>
+          <li>Nothing you do is ever enough—goalposts always move</li>
+          <li>Threats (financial, custody, false allegations)</li>
+          <li>Emotional volatility—extreme mood swings or unpredictable reactions</li>
+          <li>Public humiliation or put-downs</li>
+        </ul>
+
+        <h3>Your Emotional Experience</h3>
+        <ul class="checklist">
+          <li>Confusion about reality—questioning if you're the problem</li>
+          <li>Anxiety, hypervigilance, or constant stress</li>
+          <li>Feeling like you've lost touch with yourself</li>
+          <li>Sleep disturbances or exhaustion</li>
+          <li>Shame about being in this situation</li>
+          <li>Difficulty concentrating or making decisions</li>
+        </ul>
+
+        <h3>Common Concerns</h3>
+        <ul class="checklist">
+          <li>Fear of losing custody or access to children</li>
+          <li>Financial dependence or economic entanglement</li>
+          <li>Concern that no one will believe you</li>
+          <li>Uncertainty about whether it "counts" as abuse</li>
+          <li>Cultural expectations to "handle it" or "be a man"</li>
+        </ul>
       </div>
-      
+
       <p class="mt-lg">If these resonate, you're in the right place. This isn't about blame—it's about clarity, safety, and skills.</p>
     </div>
   </section>
 
+  <!-- ASSESSMENT CTA -->
   <section class="section section-alt">
+    <div class="container container-content cta-centered">
+      <h2>Take the Men's Assessment</h2>
+      <p>Our 5-10 minute assessment helps you identify what patterns might be present in your relationship and gives you a personalized starting point.</p>
+      <a href="/assessment/men/" class="btn btn-primary btn-lg">Take the Men's Assessment</a>
+      <p class="cta-note">No account needed. Private. No judgment.</p>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="container container-content">
       <h2>Why Men Often Don't Recognize It</h2>
       <p>Research shows that men in difficult or abusive relationships often don't recognize what's happening. Here's why:</p>
@@ -83,7 +100,7 @@ import SafetyCallout from '../../components/SafetyCallout.astro';
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section-alt">
     <div class="container container-content">
       <h2>What We Offer</h2>
       
@@ -120,7 +137,7 @@ import SafetyCallout from '../../components/SafetyCallout.astro';
     <strong>Are You Safe Right Now?</strong> If you're experiencing threats, intimidation, or fear for your safety, please reach out. The National Domestic Violence Hotline (1-800-799-7233) serves men too. <a href="/get-help/">More resources here</a>.
   </SafetyCallout>
 
-  <section class="section section-alt">
+  <section class="section">
     <div class="container container-content">
       <h2>Common Questions Men Ask</h2>
       
@@ -131,7 +148,7 @@ import SafetyCallout from '../../components/SafetyCallout.astro';
         </div>
         <div class="faq-item">
           <h4>What if she says I'm the abuser?</h4>
-          <p>This is common in high-conflict relationships. It can be genuinely confusing. Our <a href="/for-men/assessment/">assessment tool</a> helps you look at specific behaviors rather than labels. The question isn't "who's the bad guy"—it's "what patterns are present and how do they affect you?"</p>
+          <p>This is common in high-conflict relationships. It can be genuinely confusing. Our <a href="/assessment/men/">assessment tool</a> helps you look at specific behaviors rather than labels. The question isn't "who's the bad guy"—it's "what patterns are present and how do they affect you?"</p>
         </div>
         <div class="faq-item">
           <h4>Is this site anti-women?</h4>
@@ -149,7 +166,7 @@ import SafetyCallout from '../../components/SafetyCallout.astro';
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section-alt">
     <div class="container container-content">
       <h2>What This Site Is Not</h2>
       
@@ -159,15 +176,6 @@ import SafetyCallout from '../../components/SafetyCallout.astro';
         <li><strong>Not about winning.</strong> This isn't ammunition for arguments. It's about your wellbeing and safety.</li>
         <li><strong>Not one-sided.</strong> We encourage self-reflection too. Understanding what's happening doesn't mean you're perfect.</li>
       </ul>
-    </div>
-  </section>
-
-  <section class="cta-section">
-    <div class="container container-content">
-      <h2>Ready to Start?</h2>
-      <p>Our 2-3 minute assessment helps you identify what patterns might be present in your relationship and gives you a personalized starting point.</p>
-      <a href="/for-men/assessment/" class="btn btn-primary btn-lg">Take the Assessment</a>
-      <p class="cta-note">No account needed. Private. No judgment.</p>
     </div>
   </section>
 </BaseLayout>
@@ -219,30 +227,61 @@ import SafetyCallout from '../../components/SafetyCallout.astro';
     border-color: white;
     background: rgba(255,255,255,0.1);
   }
-  
-  .reason-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: var(--space-lg);
-    margin-top: var(--space-xl);
-  }
-  
-  .reason-card {
+
+  .checklist-container {
     background: var(--color-bg-card);
     border: 1px solid var(--color-border-light);
     border-radius: var(--radius-lg);
-    padding: var(--space-lg);
+    padding: var(--space-xl);
+    margin: var(--space-xl) 0;
   }
-  
-  .reason-card h4 {
+
+  .checklist-container h3 {
+    color: var(--color-primary);
+    margin: var(--space-lg) 0 var(--space-md) 0;
+  }
+
+  .checklist-container h3:first-child {
     margin-top: 0;
+  }
+
+  .checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .checklist li {
+    padding: var(--space-sm) 0 var(--space-sm) var(--space-xl);
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .checklist li:before {
+    content: "□";
+    position: absolute;
+    left: 0;
+    font-size: var(--text-lg);
     color: var(--color-primary);
   }
-  
-  .reason-card p {
-    margin: 0;
-    font-style: italic;
-    color: var(--color-text-light);
+
+  .cta-centered {
+    text-align: center;
+  }
+
+  .cta-centered h2 {
+    margin-bottom: var(--space-md);
+  }
+
+  .cta-centered > p {
+    max-width: 600px;
+    margin: 0 auto var(--space-xl);
+  }
+
+  .cta-note {
+    margin-top: var(--space-md) !important;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
   }
   
   .insight-list {
@@ -331,27 +370,6 @@ import SafetyCallout from '../../components/SafetyCallout.astro';
   
   .not-list li:last-child {
     border-bottom: none;
-  }
-  
-  .cta-section {
-    background: var(--color-bg-alt);
-    padding: var(--space-3xl) 0;
-    text-align: center;
-  }
-  
-  .cta-section h2 {
-    margin-bottom: var(--space-md);
-  }
-  
-  .cta-section p {
-    max-width: 500px;
-    margin: 0 auto var(--space-xl);
-  }
-  
-  .cta-note {
-    margin-top: var(--space-md) !important;
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
   }
   
   @media (max-width: 640px) {
