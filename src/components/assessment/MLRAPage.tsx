@@ -5,24 +5,24 @@
  * scoring, and results display. Production-ready component.
  */
 
-'use client'; // For Next.js App Router
+'use client'; // For Next.js App Router (ignored by Astro, safe for compatibility)
 
 import React, { useState, useCallback, useMemo, useEffect } from 'react';
-import { MLRA_CONFIG } from '../config/assessment.config';
-import { scoreAssessment, categorizeResult } from '../lib/scoring';
-import { generateAssessmentResult } from '../lib/results';
-import { useAssessmentState, generateSessionId, getSectionDescription, SECTION_SEQUENCE } from '../hooks/useAssessment';
-import { ProgressIndicator } from '../components/assessment/ProgressIndicator';
-import { ResultsDisplay } from '../components/assessment/ResultsDisplay';
-import { LikertQuestionComponent } from '../components/questions/LikertQuestion';
-import { BinaryQuestionComponent } from '../components/questions/BinaryQuestion';
-import type { AssessmentResult, AssessmentQuestion } from '../types/assessment';
+import { MLRA_CONFIG } from '../../config/assessment.config';
+import { scoreAssessment, categorizeResult } from '../../lib/scoring';
+import { generateAssessmentResult } from '../../lib/results';
+import { useAssessmentState, generateSessionId, getSectionDescription, SECTION_SEQUENCE } from '../../hooks/useAssessment';
+import ProgressIndicator from './ProgressIndicator';
+import ResultsDisplay from './ResultsDisplay';
+import LikertQuestionComponent from '../questions/LikertQuestion';
+import BinaryQuestionComponent from '../questions/BinaryQuestion';
+import type { AssessmentResult, AssessmentQuestion } from '../../types/assessment';
 
 interface MLRAPageProps {
   onResultsGenerated?: (result: AssessmentResult) => void;
 }
 
-export const MLRAPage: React.FC<MLRAPageProps> = ({ onResultsGenerated }) => {
+const MLRAPage: React.FC<MLRAPageProps> = ({ onResultsGenerated }) => {
   // State
   const [sessionId] = useState(() => generateSessionId());
   const [assessmentStartTime] = useState(Date.now());
