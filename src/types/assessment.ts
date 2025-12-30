@@ -137,15 +137,6 @@ export type AssessmentSection =
   | 'timeline_change'
   | 'safety_risk';
 
-export const SECTION_SEQUENCE: AssessmentSection[] = [
-  'personal_context',
-  'emotional_state',
-  'stress_control_identity',
-  'relationship_dynamics',
-  'timeline_change',
-  'safety_risk'
-];
-
 // ============================================================================
 // USER RESPONSES
 // ============================================================================
