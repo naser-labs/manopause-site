@@ -5,8 +5,6 @@
  * scoring, and results display. Production-ready component.
  */
 
-'use client'; // For Next.js App Router (ignored by Astro, safe for compatibility)
-
 import React, { useState, useCallback, useMemo, useEffect } from 'react';
 import { MLRA_CONFIG } from '../../config/assessment.config';
 import { scoreAssessment, categorizeResult } from '../../lib/scoring';
