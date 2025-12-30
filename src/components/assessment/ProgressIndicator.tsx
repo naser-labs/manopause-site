@@ -6,8 +6,8 @@
  */
 
 import React from 'react';
-import type { AssessmentSection } from '../types/assessment';
-import { SECTION_SEQUENCE, getSectionDisplayName } from '../hooks/useAssessment';
+import type { AssessmentSection } from '../../types/assessment';
+import { SECTION_SEQUENCE, getSectionDisplayName } from '../../hooks/useAssessment';
 
 interface ProgressIndicatorProps {
   currentSection: AssessmentSection;
@@ -17,7 +17,7 @@ interface ProgressIndicatorProps {
   onSectionClick?: (section: AssessmentSection) => void;
 }
 
-export const ProgressIndicator: React.FC<ProgressIndicatorProps> = ({
+const ProgressIndicator: React.FC<ProgressIndicatorProps> = ({
   currentSection,
   totalSections,
   completedSections,
@@ -244,3 +244,5 @@ export const ProgressIndicator: React.FC<ProgressIndicatorProps> = ({
     </div>
   );
 };
+
+export default ProgressIndicator;
