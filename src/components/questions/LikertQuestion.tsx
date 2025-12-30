@@ -6,7 +6,7 @@
  */
 
 import React from 'react';
-import type { LikertQuestion, LikertResponse } from '../types/assessment';
+import type { LikertQuestion, LikertResponse } from '../../types/assessment';
 
 interface LikertQuestionComponentProps {
   question: LikertQuestion;
@@ -16,7 +16,7 @@ interface LikertQuestionComponentProps {
   disabled?: boolean;
 }
 
-export const LikertQuestionComponent: React.FC<LikertQuestionComponentProps> = ({
+const LikertQuestionComponent: React.FC<LikertQuestionComponentProps> = ({
   question,
   response,
   onChange,
@@ -208,3 +208,5 @@ export const LikertQuestionComponent: React.FC<LikertQuestionComponentProps> = (
     </fieldset>
   );
 };
+
+export default LikertQuestionComponent;
