@@ -13,9 +13,65 @@ import SafetyCallout from '../../components/SafetyCallout.astro';
       <h1>Your Experience Matters.<br/>Help Is Available.</h1>
       <p class="hero-desc">Whether you're experiencing abuse, navigating a difficult relationship, or supporting someone else—we're here to help.</p>
       <div class="hero-actions">
-        <a href="/start-here" class="btn btn-primary btn-lg">Take the Assessment</a>
+        <a href="#checklist" class="btn btn-primary btn-lg">View Checklist</a>
         <a href="/get-help" class="btn btn-safety btn-lg">Get Help Now</a>
       </div>
+    </div>
+  </section>
+
+  <!-- CHECKLIST FIRST -->
+  <section class="section" id="checklist">
+    <div class="container container-content">
+      <h2>Women's Checklist: Signs to Pay Attention To</h2>
+      
+      <p>If you're in a relationship where you feel controlled, afraid, or unsafe, you're not alone. Review this checklist to help identify patterns:</p>
+      
+      <div class="checklist-container">
+        <h3>Relationship Patterns</h3>
+        <ul class="checklist">
+          <li>Frequent criticism, put-downs, or humiliation (in private or public)</li>
+          <li>Controlling behavior: monitoring your phone, location, money, or who you see</li>
+          <li>Isolation from friends, family, or support networks</li>
+          <li>Blaming you for their problems or emotions</li>
+          <li>Intimidation, threats, or aggressive behavior</li>
+          <li>Walking on eggshells to avoid conflict or anger</li>
+          <li>Making you feel guilty, worthless, or inadequate</li>
+          <li>Physical aggression, pushing, restraining, or sexual coercion</li>
+        </ul>
+
+        <h3>Your Emotional Experience</h3>
+        <ul class="checklist">
+          <li>Constant anxiety, fear, or hypervigilance</li>
+          <li>Feeling like you've lost yourself or your identity</li>
+          <li>Difficulty concentrating or making decisions</li>
+          <li>Sleep disturbances or exhaustion</li>
+          <li>Feelings of hopelessness or worthlessness</li>
+          <li>Relying on unhealthy coping (substance use, avoidance)</li>
+        </ul>
+
+        <h3>Barriers and Support</h3>
+        <ul class="checklist">
+          <li>Financial dependence or economic control</li>
+          <li>Concerns about children or custody</li>
+          <li>Housing insecurity or immigration status</li>
+          <li>Lack of access to support networks</li>
+          <li>Fear of leaving or changing the situation</li>
+        </ul>
+      </div>
+
+      <SafetyCallout type="safety">
+        <strong>Are You Safe Right Now?</strong> If you're in immediate danger, please call 911. If you need support, the National Domestic Violence Hotline (1-800-799-7233) is available 24/7. <a href="/get-help">More resources here</a>.
+      </SafetyCallout>
+    </div>
+  </section>
+
+  <!-- ASSESSMENT CTA -->
+  <section class="section section-alt">
+    <div class="container container-content cta-centered">
+      <h2>Take the Women's Assessment</h2>
+      <p>Get a personalized understanding of your situation with our trauma-informed, confidential assessment. It takes 5-10 minutes and is stored only on your device.</p>
+      <a href="/assessment/women/" class="btn btn-primary btn-lg">Take the Women's Assessment</a>
+      <p class="cta-note">No account needed. Private. No judgment.</p>
     </div>
   </section>
 
@@ -23,11 +79,7 @@ import SafetyCallout from '../../components/SafetyCallout.astro';
     <div class="container container-content">
       <h2>For Women Experiencing Abuse</h2>
       
-      <p>If you're in a relationship where you feel controlled, afraid, or unsafe, you're not alone. Research indicates that approximately 1 in 4 women in the U.S. have experienced severe physical violence by an intimate partner, and rates are even higher when including psychological abuse, coercive control, and stalking.</p>
-      
-      <SafetyCallout type="safety">
-        <strong>Are You Safe Right Now?</strong> If you're in immediate danger, please call 911. If you need support, the National Domestic Violence Hotline (1-800-799-7233) is available 24/7. <a href="/get-help">More resources here</a>.
-      </SafetyCallout>
+      <p>Research indicates that approximately 1 in 4 women in the U.S. have experienced severe physical violence by an intimate partner, and rates are even higher when including psychological abuse, coercive control, and stalking.</p>
       
       <h3>Resources for You</h3>
       
@@ -80,8 +132,6 @@ import SafetyCallout from '../../components/SafetyCallout.astro';
           </ul>
         </div>
       </div>
-      
-      <p>Our <a href="/start-here">assessment tool</a> can help you identify what patterns might be present in your relationship.</p>
       
       <h3>Skills for Healthier Conflict</h3>
       
@@ -151,14 +201,6 @@ import SafetyCallout from '../../components/SafetyCallout.astro';
       </ul>
     </div>
   </section>
-
-  <section class="cta-section">
-    <div class="container container-content">
-      <h2>Not Sure Where to Start?</h2>
-      <p>Our assessment takes 2-3 minutes and helps identify what patterns might be present in your situation.</p>
-      <a href="/start-here" class="btn btn-primary btn-lg">Take the Assessment</a>
-    </div>
-  </section>
 </BaseLayout>
 
 <style>
@@ -197,6 +239,62 @@ import SafetyCallout from '../../components/SafetyCallout.astro';
     gap: var(--space-md);
     justify-content: center;
     flex-wrap: wrap;
+  }
+  
+  .checklist-container {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    margin: var(--space-xl) 0;
+  }
+
+  .checklist-container h3 {
+    color: var(--color-primary);
+    margin: var(--space-lg) 0 var(--space-md) 0;
+  }
+
+  .checklist-container h3:first-child {
+    margin-top: 0;
+  }
+
+  .checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .checklist li {
+    padding: var(--space-sm) 0 var(--space-sm) var(--space-xl);
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .checklist li:before {
+    content: "□";
+    position: absolute;
+    left: 0;
+    font-size: var(--text-lg);
+    color: var(--color-primary);
+  }
+
+  .cta-centered {
+    text-align: center;
+  }
+
+  .cta-centered h2 {
+    margin-bottom: var(--space-md);
+  }
+
+  .cta-centered > p {
+    max-width: 600px;
+    margin: 0 auto var(--space-xl);
+  }
+
+  .cta-note {
+    margin-top: var(--space-md) !important;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
   }
   
   .resource-grid {
@@ -280,21 +378,6 @@ import SafetyCallout from '../../components/SafetyCallout.astro';
   
   .support-tips li {
     margin-bottom: var(--space-md);
-  }
-  
-  .cta-section {
-    background: var(--color-bg-alt);
-    padding: var(--space-3xl) 0;
-    text-align: center;
-  }
-  
-  .cta-section h2 {
-    margin-bottom: var(--space-md);
-  }
-  
-  .cta-section p {
-    max-width: 500px;
-    margin: 0 auto var(--space-xl);
   }
   
   @media (max-width: 640px) {
