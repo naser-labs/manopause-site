@@ -1,17 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SafetyCallout from '../components/SafetyCallout.astro';
-import MLRAPage from '../components/assessment/MLRAPage.tsx';
 ---
 
 <BaseLayout 
-  title="Start Here - Guided Assessment" 
-  description="A guided 5-10 minute assessment to help you understand what's happening and get personalized guidance."
+  title="Start Here - Choose Your Path" 
+  description="Select the assessment that best fits your situation to get personalized guidance."
 >
   <section class="assessment-hero">
     <div class="container container-content">
       <h1>Start Here</h1>
-      <p class="lead">Take 5-10 minutes to work through this guided assessment. Your answers are private and will help you understand what's happening and get personalized next steps.</p>
+      <p class="lead">Choose the assessment that best matches your situation. Each is tailored with specific questions and resources.</p>
       
       <SafetyCallout type="safety" title="Safety First">
         <p>If you are in <strong>immediate physical danger</strong>, please call 911 or leave the situation if you can do so safely. This assessment is for educational purposes and cannot replace emergency services.</p>
@@ -24,28 +23,56 @@ import MLRAPage from '../components/assessment/MLRAPage.tsx';
     </div>
   </section>
 
-  <section class="assessment-content section">
+  <section class="persona-selection section">
     <div class="container container-content">
-      <MLRAPage client:only="react" />
-      
-      <noscript>
-        <div class="no-js-fallback">
-          <h2>JavaScript Required</h2>
-          <p>This assessment requires JavaScript to function. Please enable JavaScript in your browser and refresh the page.</p>
-          <p>If you need immediate guidance without completing the assessment, visit:</p>
-          <ul>
-            <li><a href="/get-help/">Get Help Now</a></li>
-            <li><a href="/learn/what-is-abuse/">Learn About Abuse Patterns</a></li>
-            <li><a href="/tools/">Self-Help Tools</a></li>
-          </ul>
+      <h2>Who is this assessment for?</h2>
+      <p class="selection-intro">Select the option that best describes you or your situation:</p>
+
+      <div class="persona-cards">
+        <a href="/assessment/men/" class="persona-card" data-persona="man">
+          <div class="persona-icon">👨</div>
+          <h3>I'm a Man</h3>
+          <p>Experiencing relationship difficulties, conflict, or control patterns</p>
+          <span class="card-cta">Take Men's Assessment →</span>
+        </a>
+
+        <a href="/assessment/women/" class="persona-card" data-persona="woman">
+          <div class="persona-icon">👩</div>
+          <h3>I'm a Woman</h3>
+          <p>Experiencing abuse, relationship difficulties, or seeking support</p>
+          <span class="card-cta">Take Women's Assessment →</span>
+        </a>
+
+        <a href="/for-families/" class="persona-card" data-persona="supporter">
+          <div class="persona-icon">🤝</div>
+          <h3>I'm Supporting Someone</h3>
+          <p>Child, family member, or friend experiencing relationship difficulties</p>
+          <span class="card-cta">View Support Resources →</span>
+        </a>
+
+        <a href="/for-children/" class="persona-card" data-persona="child">
+          <div class="persona-icon">👶</div>
+          <h3>I'm Concerned About Children</h3>
+          <p>Child safety, impact of conflict, or co-parenting concerns</p>
+          <span class="card-cta">View Child Resources →</span>
+        </a>
+      </div>
+
+      <div class="not-sure-section">
+        <h3>Not sure which to choose?</h3>
+        <p>Both assessments cover similar topics but use gender-specific language and examples. If you're uncertain, either assessment will provide helpful insights. You can also explore our resources directly:</p>
+        <div class="quick-links">
+          <a href="/learn/what-is-abuse/" class="quick-link">Learn About Abuse Patterns</a>
+          <a href="/tools/" class="quick-link">View Self-Help Tools</a>
+          <a href="/get-help/" class="quick-link">Get Immediate Help</a>
         </div>
-      </noscript>
+      </div>
     </div>
   </section>
 
   <section class="alternative-paths section bg-alt">
     <div class="container container-content">
-      <h2>Not ready for the full assessment?</h2>
+      <h2>Not ready for an assessment?</h2>
       <p>You can also:</p>
       <div class="path-cards">
         <a href="/learn/patterns/" class="path-card">
@@ -115,35 +142,119 @@ import MLRAPage from '../components/assessment/MLRAPage.tsx';
     text-decoration: underline;
   }
 
-  .no-js-fallback {
-    background-color: var(--color-bg-card);
-    border: 2px solid var(--color-warning);
-    border-radius: var(--radius-lg);
-    padding: var(--space-2xl);
-    text-align: center;
-    max-width: 600px;
-    margin: var(--space-3xl) auto;
+  .persona-selection {
+    padding: var(--space-3xl) 0;
   }
 
-  .no-js-fallback h2 {
-    color: var(--color-warning);
+  .persona-selection h2 {
+    text-align: center;
+    font-size: var(--text-2xl);
     margin-bottom: var(--space-md);
   }
 
-  .no-js-fallback ul {
-    list-style: none;
-    padding: 0;
-    margin: var(--space-lg) 0 0 0;
+  .selection-intro {
+    text-align: center;
+    color: var(--color-text-light);
+    margin-bottom: var(--space-2xl);
   }
 
-  .no-js-fallback li {
-    margin: var(--space-sm) 0;
+  .persona-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-lg);
+    margin-bottom: var(--space-3xl);
   }
 
-  .no-js-fallback a {
+  .persona-card {
+    background: var(--color-bg-card);
+    border: 2px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-2xl);
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .persona-card:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  .persona-card:focus {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  .persona-icon {
+    font-size: 3.5rem;
+    margin-bottom: var(--space-md);
+  }
+
+  .persona-card h3 {
+    font-size: var(--text-xl);
     color: var(--color-primary);
-    text-decoration: underline;
+    margin-bottom: var(--space-sm);
+  }
+
+  .persona-card p {
+    color: var(--color-text-light);
+    line-height: 1.6;
+    margin-bottom: var(--space-lg);
+    flex-grow: 1;
+  }
+
+  .card-cta {
+    font-weight: 600;
+    color: var(--color-primary);
+    font-size: var(--text-base);
+  }
+
+  .not-sure-section {
+    background: var(--color-bg-alt);
+    border-radius: var(--radius-lg);
+    padding: var(--space-2xl);
+    text-align: center;
+    margin-top: var(--space-3xl);
+  }
+
+  .not-sure-section h3 {
+    color: var(--color-primary);
+    margin-top: 0;
+  }
+
+  .not-sure-section p {
+    color: var(--color-text-light);
+    max-width: 600px;
+    margin: var(--space-md) auto var(--space-xl);
+  }
+
+  .quick-links {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .quick-link {
+    display: inline-block;
+    padding: var(--space-sm) var(--space-lg);
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    color: var(--color-primary);
     font-weight: 500;
+    transition: all 0.2s ease;
+  }
+
+  .quick-link:hover {
+    border-color: var(--color-primary);
+    background: var(--color-bg-card);
   }
 
   .alternative-paths {
@@ -212,8 +323,20 @@ import MLRAPage from '../components/assessment/MLRAPage.tsx';
       font-size: var(--text-base);
     }
 
+    .persona-cards {
+      grid-template-columns: 1fr;
+    }
+
     .path-cards {
       grid-template-columns: 1fr;
+    }
+
+    .quick-links {
+      flex-direction: column;
+    }
+
+    .quick-link {
+      display: block;
     }
   }
 </style>
