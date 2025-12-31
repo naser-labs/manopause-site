@@ -1,0 +1,21 @@
+{
+  "overall": {
+    "low": { "min": 0, "max": 24 },
+    "moderate": { "min": 25, "max": 44 },
+    "high": { "min": 45, "max": 64 },
+    "critical": { "min": 65, "max": 999 }
+  },
+  "theme": {
+    "low": { "min": 0, "max": 8 },
+    "moderate": { "min": 9, "max": 14 },
+    "high": { "min": 15, "max": 999 }
+  },
+  "topThemesCount": 4,
+  "redFlag": {
+    "responseAtOrAbove": 3,
+    "overrideThemeId": "safety_crisis"
+  },
+  "weights": {
+    "defaultScaleMax": 4
+  }
+}

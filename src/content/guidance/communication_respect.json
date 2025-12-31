@@ -1,0 +1,36 @@
+{
+  "themeId": "communication_respect",
+  "displayName": "Respectful Communication",
+  "severityBands": {
+    "low": {
+      "summaryText": "You’re seeing some tension in how conversations are handled. Small adjustments can keep dialogue constructive.",
+      "actions": [
+        { "title": "Set a pause rule", "body": "Agree to pause for 10 minutes when voices rise, then return with calmer tone.", "timeHorizon": "this week" },
+        { "title": "Name respect upfront", "body": "Begin tough talks with an explicit ask: respectful tone, no insults, no interruptions.", "timeHorizon": "today" }
+      ],
+      "resources": [
+        { "label": "De-escalation basics", "url": "/tools/de-escalation" }
+      ]
+    },
+    "moderate": {
+      "summaryText": "Disagreements are slipping into disrespect. Tighten ground rules and practice shorter conversations with clear endings.",
+      "actions": [
+        { "title": "Use short rounds", "body": "Take 2-minute turns, then summarize what you heard before replying.", "timeHorizon": "this week" },
+        { "title": "Close with clarity", "body": "End each hard talk with one agreed next step, even if it’s to pause until tomorrow.", "timeHorizon": "today" }
+      ],
+      "resources": [
+        { "label": "Conversation boundaries", "url": "/tools/boundaries" }
+      ]
+    },
+    "high": {
+      "summaryText": "Respect is breaking down during conflict. Keep interactions brief, protect tone, and postpone non-urgent topics until calmer.",
+      "actions": [
+        { "title": "One-topic rule", "body": "Handle one issue per conversation; park other topics for scheduled times.", "timeHorizon": "today" },
+        { "title": "Exit plan", "body": "If disrespect starts, end the conversation kindly and schedule a retry when calm.", "timeHorizon": "today" }
+      ],
+      "resources": [
+        { "label": "Safety and de-escalation", "url": "/tools/de-escalation" }
+      ]
+    }
+  }
+}

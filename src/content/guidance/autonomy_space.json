@@ -1,0 +1,36 @@
+{
+  "themeId": "autonomy_space",
+  "displayName": "Autonomy & Space",
+  "severityBands": {
+    "low": {
+      "summaryText": "You’re noticing friction around independence. Light structure can protect both connection and space.",
+      "actions": [
+        { "title": "Share plans, not permissions", "body": "Communicate plans proactively without asking for approval.", "timeHorizon": "today" },
+        { "title": "Schedule solo time", "body": "Block regular personal time on the calendar and honor it.", "timeHorizon": "this week" }
+      ],
+      "resources": [
+        { "label": "Healthy independence", "url": "/learn/patterns" }
+      ]
+    },
+    "moderate": {
+      "summaryText": "Autonomy is being tested. Clarify which decisions are yours and which are shared.",
+      "actions": [
+        { "title": "Decision map", "body": "List decisions that are solo vs. joint; share the list and stick to it.", "timeHorizon": "this week" },
+        { "title": "Check-in window", "body": "Set one daily window to align, reducing ad-hoc control or questioning.", "timeHorizon": "today" }
+      ],
+      "resources": [
+        { "label": "Boundaries toolkit", "url": "/tools/boundaries" }
+      ]
+    },
+    "high": {
+      "summaryText": "Independence is constrained or monitored. Protect essentials: movement, time with others, and private space.",
+      "actions": [
+        { "title": "Non-negotiable zones", "body": "Identify one or two non-negotiable areas (time with family, device privacy) and enforce calmly.", "timeHorizon": "today" },
+        { "title": "Reduce monitoring", "body": "Decline location/phone checks; propose agreed check-in times instead.", "timeHorizon": "today" }
+      ],
+      "resources": [
+        { "label": "Safety & autonomy", "url": "/tools/digital-safety" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "sections": [
+    {
+      "id": "emotional_safety",
+      "label": "Emotional Safety",
+      "questions": [
+        {
+          "id": "q_es_1",
+          "text": "Conversations sometimes include yelling, insults, or contempt.",
+          "weight": 5,
+          "scaleMax": 4,
+          "themeId": "communication_respect",
+          "redFlag": true
+        },
+        {
+          "id": "q_es_2",
+          "text": "I feel I must manage another person's emotions to keep the peace.",
+          "weight": 4,
+          "scaleMax": 4,
+          "themeId": "emotional_safety"
+        },
+        {
+          "id": "q_es_3",
+          "text": "I question my own memory of events after disagreements.",
+          "weight": 4,
+          "scaleMax": 4,
+          "themeId": "trust_accountability"
+        }
+      ]
+    },
+    {
+      "id": "relationship_dynamics",
+      "label": "Relationship Dynamics",
+      "questions": [
+        {
+          "id": "q_rd_1",
+          "text": "I feel pressured to justify normal decisions or seek permission for daily activities.",
+          "weight": 4,
+          "scaleMax": 4,
+          "themeId": "autonomy_space"
+        },
+        {
+          "id": "q_rd_2",
+          "text": "Important conversations get revisited after I thought we had agreement.",
+          "weight": 3,
+          "scaleMax": 4,
+          "themeId": "trust_accountability"
+        },
+        {
+          "id": "q_rd_3",
+          "text": "I avoid bringing up topics because they often escalate.",
+          "weight": 4,
+          "scaleMax": 4,
+          "themeId": "conflict_skills"
+        }
+      ]
+    },
+    {
+      "id": "support_balance",
+      "label": "Support & Balance",
+      "questions": [
+        {
+          "id": "q_sb_1",
+          "text": "Time with friends or family is questioned, monitored, or discouraged.",
+          "weight": 4,
+          "scaleMax": 4,
+          "themeId": "autonomy_space",
+          "redFlag": true
+        },
+        {
+          "id": "q_sb_2",
+          "text": "Apologies or accountability are rare when harm happens.",
+          "weight": 3,
+          "scaleMax": 4,
+          "themeId": "trust_accountability"
+        },
+        {
+          "id": "q_sb_3",
+          "text": "We struggle to pause and reset when conflict heats up.",
+          "weight": 3,
+          "scaleMax": 4,
+          "themeId": "conflict_skills"
+        }
+      ]
+    }
+  ]
+}

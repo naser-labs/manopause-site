@@ -1,0 +1,11 @@
+---
+// Redirect /for-men/assessment/ to /assessment/men/
+// This ensures backward compatibility with old links
+
+if (typeof window !== 'undefined') {
+  window.location.replace('/assessment/men/');
+} else {
+  // Server-side redirect for SSG
+  return Astro.redirect('/assessment/men/', 301);
+}
+---

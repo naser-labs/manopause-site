@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import WomenMLRAPage from '../../../components/assessment/WomenMLRAPage.tsx';
+import SafetyCallout from '../../../components/SafetyCallout.astro';
+---
+
+<BaseLayout 
+  title="Women's Assessment" 
+  description="A trauma-informed assessment to help women understand relationship patterns, emotional wellbeing, safety, and access to support."
+>
+  <section class="assessment-hero">
+    <div class="container container-content">
+      <h1>Women's Life & Relationship Assessment</h1>
+      <p class="lead">
+        Take 5-10 minutes to complete this confidential, trauma-informed assessment. Your answers help identify patterns and connect you with appropriate resources.
+      </p>
+      
+      <SafetyCallout type="safety" title="Safety First">
+        <p>If you are in <strong>immediate physical danger</strong>, please call 911 or the National Domestic Violence Hotline at <strong>1-800-799-7233</strong>. You can also text START to 88788.</p>
+      </SafetyCallout>
+
+      <div class="privacy-note">
+        <h3>🔒 Your Privacy</h3>
+        <p><strong>All responses are stored only in your browser.</strong> Nothing is sent to any server. You can clear your responses at any time. If you're concerned about device monitoring, use a safe computer or delete your browser history. <a href="/privacy/">Learn more about privacy</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="assessment-content section">
+    <div class="container container-content">
+      <WomenMLRAPage client:only="react" />
+      
+      <noscript>
+        <div class="no-js-fallback">
+          <h2>JavaScript Required</h2>
+          <p>This assessment requires JavaScript to function. Please enable JavaScript in your browser and refresh the page.</p>
+          <p>If you need immediate guidance without completing the assessment, visit:</p>
+          <ul>
+            <li><a href="/get-help/">Get Help Now</a></li>
+            <li><a href="/learn/what-is-abuse/">Learn About Abuse Patterns</a></li>
+            <li><a href="/tools/digital-safety/">Digital Safety</a></li>
+          </ul>
+        </div>
+      </noscript>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .assessment-hero {
+    background: linear-gradient(135deg, #faf5ff 0%, #f5f3ff 100%);
+    padding: var(--space-3xl) 0;
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  .assessment-hero h1 {
+    margin-bottom: var(--space-md);
+    font-size: var(--text-3xl);
+    color: #7c3aed;
+  }
+
+  .lead {
+    font-size: var(--text-lg);
+    color: #1f2937;
+    line-height: 1.65;
+    max-width: 720px;
+    margin-bottom: var(--space-xl);
+  }
+
+  .privacy-note {
+    background-color: var(--color-bg-card);
+    border: 2px solid #e9d5ff;
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    margin-top: var(--space-xl);
+    max-width: 700px;
+  }
+
+  .privacy-note h3 {
+    margin: 0 0 var(--space-sm) 0;
+    font-size: var(--text-lg);
+    color: #7c3aed;
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .privacy-note p {
+    margin: 0;
+    font-size: var(--text-base);
+    line-height: 1.6;
+  }
+
+  .privacy-note a {
+    color: #7c3aed;
+    text-decoration: underline;
+  }
+
+  .no-js-fallback {
+    background-color: var(--color-bg-card);
+    border: 2px solid var(--color-warning);
+    border-radius: var(--radius-lg);
+    padding: var(--space-2xl);
+    text-align: center;
+    max-width: 600px;
+    margin: var(--space-3xl) auto;
+  }
+
+  .no-js-fallback h2 {
+    color: var(--color-warning);
+    margin-bottom: var(--space-md);
+  }
+
+  .no-js-fallback ul {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-lg) 0 0 0;
+  }
+
+  .no-js-fallback li {
+    margin: var(--space-sm) 0;
+  }
+
+  .no-js-fallback a {
+    color: #7c3aed;
+    text-decoration: underline;
+    font-weight: 500;
+  }
+
+  @media (max-width: 768px) {
+    .assessment-hero h1 {
+      font-size: var(--text-2xl);
+    }
+
+    .lead {
+      font-size: var(--text-base);
+      line-height: 1.7;
+    }
+  }
+</style>

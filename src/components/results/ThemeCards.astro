@@ -1,0 +1,77 @@
+---
+interface Theme {
+  themeId: string;
+  displayName: string;
+  severityBand: 'low' | 'moderate' | 'high';
+  score: number;
+  summaryText: string;
+}
+
+interface Props {
+  themes: Theme[];
+}
+
+const { themes = [] } = Astro.props;
+
+const severityLabel = {
+  low: 'Low',
+  moderate: 'Moderate',
+  high: 'High',
+};
+---
+
+<section aria-labelledby="theme-cards-heading" class="theme-section">
+  <div class="section-header">
+    <h3 id="theme-cards-heading">Top Themes</h3>
+    <p class="helper">Based on your answers, focus on these areas first.</p>
+  </div>
+  <div class="theme-grid">
+    {themes.map((theme) => (
+      <article class="theme-card" aria-label={`Theme: ${theme.displayName}`}>
+        <div class="card-header">
+          <h4>{theme.displayName}</h4>
+          <span class={`pill pill-${theme.severityBand}`}>{severityLabel[theme.severityBand]}</span>
+        </div>
+        <p class="score">Score: {Math.round(theme.score)}</p>
+        <p class="summary">{theme.summaryText}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .theme-section { display: grid; gap: var(--space-md); }
+  .section-header h3 { margin: 0; }
+  .helper { margin: 0; color: var(--color-text-light); }
+  .theme-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-md);
+  }
+  .theme-card {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    display: grid;
+    gap: var(--space-sm);
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+  h4 { margin: 0; font-size: var(--text-base); }
+  .summary { margin: 0; color: var(--color-text-light); line-height: 1.5; }
+  .score { margin: 0; font-size: var(--text-sm); color: var(--color-text-muted); }
+  .pill {
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    font-size: var(--text-xs);
+    font-weight: 700;
+  }
+  .pill-low { background: #e0f2fe; color: #075985; }
+  .pill-moderate { background: #fef9c3; color: #854d0e; }
+  .pill-high { background: #fee2e2; color: #991b1b; }
+</style>

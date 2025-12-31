@@ -13,7 +13,7 @@ const {
   noindex = false 
 } = Astro.props;
 
-const siteTitle = title ? `${title} | manopause.info` : "manopause.info | Clarity, Calm, and Boundaries";
+const siteTitle = title ? `${title} | manopause.help` : "manopause.help | Clarity, Calm, and Boundaries";
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -59,20 +59,20 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      "name": "manopause.info",
+      "name": "manopause.help",
       "description": "Educational resources for understanding relationship conflict, recognizing harmful patterns, and building boundaries with calm and clarity.",
-      "url": "https://manopause.info",
+      "url": "https://manopause.help",
       "publisher": {
         "@type": "Organization",
-        "name": "manopause.info",
+        "name": "manopause.help",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://manopause.info/logo.png"
+          "url": "https://manopause.help/logo.png"
         }
       },
       "potentialAction": {
         "@type": "SearchAction",
-        "target": "https://manopause.info/search?q={search_term_string}",
+        "target": "https://manopause.help/search?q={search_term_string}",
         "query-input": "required name=search_term_string"
       }
     }
@@ -102,7 +102,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <div class="container">
       <nav class="main-nav" aria-label="Main navigation">
         <a href="/" class="logo">
-          <span class="logo-text">manopause<span class="logo-dot">.info</span></span>
+          <span class="logo-text">manopause<span class="logo-dot">.help</span></span>
         </a>
         
         <button class="mobile-menu-toggle" aria-expanded="false" aria-controls="main-menu" aria-label="Toggle menu">
@@ -172,7 +172,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="/" class="logo">
-            <span class="logo-text">manopause<span class="logo-dot">.info</span></span>
+            <span class="logo-text">manopause<span class="logo-dot">.help</span></span>
           </a>
           <p class="footer-tagline">Clarity, calm, and boundaries — without blame.</p>
           <p class="footer-mission">Educational resources for understanding relationship conflict and building healthier patterns.</p>
@@ -220,7 +220,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       </div>
       
       <div class="footer-bottom">
-        <p>&copy; {new Date().getFullYear()} manopause.info. All rights reserved.</p>
+        <p>&copy; {new Date().getFullYear()} manopause.help. All rights reserved.</p>
         <p class="footer-legal">
           <a href="/privacy">Privacy Policy</a> · 
           <a href="/terms">Terms of Use</a> · 
@@ -500,9 +500,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     color: var(--color-primary);
   }
   
+  /* Footer Bottom */
   .footer-bottom {
-    border-top: 1px solid var(--color-border-light);
     padding-top: var(--space-xl);
+    border-top: 1px solid var(--color-border-light);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -513,28 +514,57 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   .footer-legal a {
     color: var(--color-text-muted);
     text-decoration: none;
+    transition: color var(--transition-fast);
   }
   
   .footer-legal a:hover {
     color: var(--color-primary);
   }
   
-  /* Sticky Help Button */
+  /* Sticky Help Button (Mobile) */
   .sticky-help-btn {
     position: fixed;
     bottom: var(--space-lg);
     right: var(--space-lg);
     z-index: 40;
+    display: none;
   }
   
   .sticky-help-btn .btn {
-    box-shadow: var(--shadow-xl);
     display: flex;
     align-items: center;
     gap: var(--space-sm);
+    box-shadow: var(--shadow-xl);
   }
   
-  /* Mobile Styles */
+  /* Skip Link */
+  .skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background-color: var(--color-primary);
+    color: white;
+    padding: var(--space-sm) var(--space-md);
+    text-decoration: none;
+    z-index: 100;
+  }
+  
+  .skip-link:focus {
+    top: 0;
+  }
+  
+  /* Responsive Adjustments */
+  @media (max-width: 1024px) {
+    .footer-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .footer-brand {
+      grid-column: 1 / -1;
+      max-width: 100%;
+    }
+  }
+  
   @media (max-width: 768px) {
     .mobile-menu-toggle {
       display: block;
@@ -546,30 +576,30 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       left: 0;
       right: 0;
       background-color: var(--color-bg-card);
-      border-bottom: 1px solid var(--color-border);
+      border-top: 1px solid var(--color-border-light);
       flex-direction: column;
+      align-items: flex-start;
       padding: var(--space-lg);
-      gap: var(--space-sm);
-      display: none;
+      gap: var(--space-md);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: all var(--transition-fast);
     }
     
     .nav-menu.is-active {
-      display: flex;
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
     }
     
     .nav-menu li {
       width: 100%;
     }
     
-    .nav-menu a {
-      display: block;
-      padding: var(--space-sm) 0;
-    }
-    
     .nav-cta {
-      margin-left: 0;
-      margin-top: var(--space-md);
       width: 100%;
+      margin-left: 0;
       text-align: center;
     }
     
@@ -580,8 +610,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       transform: none;
       box-shadow: none;
       border: none;
-      background: none;
-      padding-left: var(--space-md);
+      padding-left: var(--space-lg);
+      margin-top: var(--space-sm);
       display: none;
     }
     
@@ -590,12 +620,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     }
     
     .footer-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-    
-    .footer-brand {
-      grid-column: 1 / -1;
-      max-width: none;
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
     }
     
     .footer-bottom {
@@ -603,18 +629,15 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       gap: var(--space-sm);
       text-align: center;
     }
-  }
-  
-  @media (max-width: 480px) {
-    .footer-grid {
-      grid-template-columns: 1fr;
+    
+    .sticky-help-btn {
+      display: block;
     }
   }
   
-  /* Hide sticky button on desktop */
-  @media (min-width: 769px) {
-    .sticky-help-btn {
-      display: none;
+  @media print {
+    .no-print {
+      display: none !important;
     }
   }
 </style>

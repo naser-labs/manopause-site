@@ -1,0 +1,39 @@
+{
+  "themeId": "safety_crisis",
+  "displayName": "Safety First",
+  "severityBands": {
+    "low": {
+      "summaryText": "Safety concerns detected. Prioritize immediate safety steps before other guidance.",
+      "actions": [
+        { "title": "Pause non-urgent talks", "body": "Do not continue contentious conversations right now.", "timeHorizon": "now" },
+        { "title": "Reach safe support", "body": "Contact a trusted person or hotline from a safe device if possible.", "timeHorizon": "now" }
+      ],
+      "resources": [
+        { "label": "Get Help Now", "url": "/get-help" },
+        { "label": "Digital Safety", "url": "/tools/digital-safety" }
+      ]
+    },
+    "moderate": {
+      "summaryText": "Safety concerns detected. Prioritize immediate safety steps before other guidance.",
+      "actions": [
+        { "title": "Pause non-urgent talks", "body": "Do not continue contentious conversations right now.", "timeHorizon": "now" },
+        { "title": "Reach safe support", "body": "Contact a trusted person or hotline from a safe device if possible.", "timeHorizon": "now" }
+      ],
+      "resources": [
+        { "label": "Get Help Now", "url": "/get-help" },
+        { "label": "Digital Safety", "url": "/tools/digital-safety" }
+      ]
+    },
+    "high": {
+      "summaryText": "Safety concerns detected. Prioritize immediate safety steps before other guidance.",
+      "actions": [
+        { "title": "Pause non-urgent talks", "body": "Do not continue contentious conversations right now.", "timeHorizon": "now" },
+        { "title": "Reach safe support", "body": "Contact a trusted person or hotline from a safe device if possible.", "timeHorizon": "now" }
+      ],
+      "resources": [
+        { "label": "Get Help Now", "url": "/get-help" },
+        { "label": "Digital Safety", "url": "/tools/digital-safety" }
+      ]
+    }
+  }
+}

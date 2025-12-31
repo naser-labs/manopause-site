@@ -1,0 +1,126 @@
+---
+export const prerender = false;
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ResultsSummary from '../../components/results/ResultsSummary.astro';
+import ThemeCards from '../../components/results/ThemeCards.astro';
+import NextSteps from '../../components/results/NextSteps.astro';
+import Resources from '../../components/results/Resources.astro';
+import { hasSteps, hasResources } from '../../lib/resultsVisibility';
+
+const sampleResponses = {
+  q_es_1: 1,
+  q_es_2: 2,
+  q_es_3: 1,
+  q_rd_1: 1,
+  q_rd_2: 1,
+  q_rd_3: 2,
+  q_sb_1: 1,
+  q_sb_2: 1,
+  q_sb_3: 1,
+};
+
+let payload: any = null;
+let errorMessage = '';
+
+try {
+  const apiUrl = new URL('/api/assessmentResult', Astro.request.url);
+  const response = await fetch(apiUrl.toString(), {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ responses: sampleResponses }),
+  });
+
+  if (!response.ok) {
+    errorMessage = 'Unable to load results from the rules engine.';
+  } else {
+    payload = await response.json();
+  }
+} catch (err) {
+  errorMessage = 'Unable to load results from the rules engine.';
+}
+
+const showSteps = hasSteps(payload);
+const showResources = hasResources(payload);
+---
+
+<BaseLayout
+  title="Assessment Results"
+  description="Preview of the rules-based assessment output: summary, themes, actions, and resources."
+>
+  <section class="results-page">
+    <div class="container container-content">
+      <header class="page-header">
+        <p class="eyebrow">Rules-based assessment</p>
+        <h1>Results preview</h1>
+        <p class="lead">
+          This page renders the JSON returned by <code>/api/assessmentResult</code> using sample responses.
+          Wire your real responses to the same endpoint to display live results.
+        </p>
+      </header>
+
+      {errorMessage ? (
+        <div class="error-box" role="alert">{errorMessage}</div>
+      ) : payload ? (
+        <div class="results-stack">
+          <ResultsSummary
+            summaryHeadline={payload.summaryHeadline}
+            summaryBody={payload.summaryBody}
+            severityLevel={payload.severityLevel}
+          />
+
+          <ThemeCards themes={payload.topThemes} />
+
+          {(showSteps || showResources) && (
+            <div class="actions-grid">
+              {showSteps && <NextSteps steps={payload.nextSteps} />}
+              {showResources && <Resources resources={payload.resources} />}
+            </div>
+          )}
+
+          <p class="disclaimer">{payload.disclaimer}</p>
+        </div>
+      ) : (
+        <p class="helper">Loading results…</p>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .results-page { padding: var(--space-3xl) 0; }
+  .page-header { display: grid; gap: var(--space-sm); margin-bottom: var(--space-2xl); }
+  .eyebrow {
+    margin: 0;
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    font-weight: 700;
+  }
+  h1 { margin: 0; font-size: var(--text-3xl); }
+  .lead { margin: 0; max-width: 720px; color: var(--color-text-light); line-height: 1.6; }
+  .results-stack { display: grid; gap: var(--space-xl); }
+  .actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--space-lg);
+  }
+  .disclaimer {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-text-light);
+    border-left: 3px solid var(--color-border);
+    padding-left: var(--space-md);
+  }
+  .helper { color: var(--color-text-light); }
+  .error-box {
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-card);
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    color: #b91c1c;
+    font-weight: 600;
+  }
+  code { background: var(--color-bg-alt); padding: 0.1rem 0.35rem; border-radius: 4px; }
+</style>

@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ResultsClient from '../components/assessment/ResultsClient.tsx';
+---
+
+<BaseLayout 
+  title="For You - Personalized Guidance" 
+  description="Your personalized guidance based on your assessment responses"
+>
+  <section class="for-you-hero">
+    <div class="container container-content">
+      <h1>For You</h1>
+      <p class="lead">Personalized guidance based on your assessment</p>
+    </div>
+  </section>
+
+  <section class="for-you-content section">
+    <div class="container container-content">
+      <ResultsClient client:only="react" />
+      
+      <noscript>
+        <div class="no-js-message">
+          <h2>JavaScript Required</h2>
+          <p>This page requires JavaScript to display your personalized results. Please enable JavaScript in your browser and refresh the page.</p>
+          <p>If you need immediate help, visit our <a href="/get-help/">Get Help</a> page.</p>
+        </div>
+      </noscript>
+    </div>
+  </section>
+
+  <section class="next-steps section bg-alt">
+    <div class="container container-content">
+      <h2>Explore More Resources</h2>
+      <div class="resource-grid">
+        <a href="/learn/" class="resource-card">
+          <h3>Learn</h3>
+          <p>Understand patterns, warning signs, and what healthy relationships look like</p>
+        </a>
+        
+        <a href="/tools/" class="resource-card">
+          <h3>Tools</h3>
+          <p>Practical de-escalation techniques, boundary scripts, and safety planning</p>
+        </a>
+        
+        <a href="/get-help/" class="resource-card">
+          <h3>Get Help</h3>
+          <p>Connect with professional support, hotlines, and local resources</p>
+        </a>
+        
+        <a href="/for-families/" class="resource-card">
+          <h3>For Families</h3>
+          <p>Guidance for loved ones who want to support someone in difficulty</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .for-you-hero {
+    background-color: var(--color-bg-alt);
+    padding: var(--space-3xl) 0;
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  .for-you-hero h1 {
+    margin-bottom: var(--space-md);
+    color: var(--color-primary);
+  }
+
+  .lead {
+    font-size: var(--text-lg);
+    color: var(--color-text-light);
+    max-width: 600px;
+  }
+
+  .no-js-message {
+    background-color: var(--color-bg-card);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    text-align: center;
+    max-width: 600px;
+    margin: var(--space-3xl) auto;
+  }
+
+  .no-js-message h2 {
+    color: var(--color-warning);
+    margin-bottom: var(--space-md);
+  }
+
+  .no-js-message a {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--space-lg);
+    margin-top: var(--space-xl);
+  }
+
+  .resource-card {
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s ease;
+  }
+
+  .resource-card:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .resource-card h3 {
+    color: var(--color-primary);
+    margin-bottom: var(--space-sm);
+    font-size: var(--text-xl);
+  }
+
+  .resource-card p {
+    color: var(--color-text-light);
+    margin: 0;
+  }
+
+  .bg-alt {
+    background-color: var(--color-bg-alt);
+  }
+</style>
