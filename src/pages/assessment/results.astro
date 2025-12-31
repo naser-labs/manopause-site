@@ -1,12 +1,11 @@
 ---
-export const prerender = false;
-
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ResultsSummary from '../../components/results/ResultsSummary.astro';
 import ThemeCards from '../../components/results/ThemeCards.astro';
 import NextSteps from '../../components/results/NextSteps.astro';
 import Resources from '../../components/results/Resources.astro';
 import { hasSteps, hasResources } from '../../lib/resultsVisibility';
+import { computeAssessmentResult } from '../../lib/assessmentEngine';
 
 const sampleResponses = {
   q_es_1: 1,
@@ -24,18 +23,7 @@ let payload: any = null;
 let errorMessage = '';
 
 try {
-  const apiUrl = new URL('/api/assessmentResult', Astro.request.url);
-  const response = await fetch(apiUrl.toString(), {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ responses: sampleResponses }),
-  });
-
-  if (!response.ok) {
-    errorMessage = 'Unable to load results from the rules engine.';
-  } else {
-    payload = await response.json();
-  }
+  payload = await computeAssessmentResult(sampleResponses);
 } catch (err) {
   errorMessage = 'Unable to load results from the rules engine.';
 }
@@ -54,8 +42,8 @@ const showResources = hasResources(payload);
         <p class="eyebrow">Rules-based assessment</p>
         <h1>Results preview</h1>
         <p class="lead">
-          This page renders the JSON returned by <code>/api/assessmentResult</code> using sample responses.
-          Wire your real responses to the same endpoint to display live results.
+          This page demonstrates the rules engine output using sample responses.
+          The computation runs at build time for static deployment.
         </p>
       </header>
 
