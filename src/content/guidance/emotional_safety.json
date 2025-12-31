@@ -1,0 +1,36 @@
+{
+  "themeId": "emotional_safety",
+  "displayName": "Emotional Safety",
+  "severityBands": {
+    "low": {
+      "summaryText": "Emotional load is noticeable but manageable. Build small habits that keep conversations safe and predictable.",
+      "actions": [
+        { "title": "Name your need", "body": "Before hard talks, state one need (calm tone, no interruptions) and agree to it.", "timeHorizon": "today" },
+        { "title": "Close with reassurance", "body": "End tough topics with one reaffirming statement to reduce lingering anxiety.", "timeHorizon": "this week" }
+      ],
+      "resources": [
+        { "label": "Emotional safety basics", "url": "/learn/trauma-responses" }
+      ]
+    },
+    "moderate": {
+      "summaryText": "Emotional safety is inconsistent. Add predictable routines that limit volatility and restore calm.",
+      "actions": [
+        { "title": "Use time-boxed talks", "body": "Limit charged conversations to 15–20 minutes, then pause by agreement.", "timeHorizon": "this week" },
+        { "title": "Check-in / check-out", "body": "Begin with a calm check-in, end with a brief recap and appreciation.", "timeHorizon": "today" }
+      ],
+      "resources": [
+        { "label": "Boundary phrases", "url": "/tools/boundaries" }
+      ]
+    },
+    "high": {
+      "summaryText": "Emotional safety is frequently disrupted. Keep interactions brief, predictable, and anchored to clear limits.",
+      "actions": [
+        { "title": "One limit, one consequence", "body": "State a single limit (no yelling). If crossed, end the conversation and reschedule.", "timeHorizon": "today" },
+        { "title": "Reduce exposure", "body": "Shorten duration of high-intensity topics; prioritize calm mediums (written summaries, scheduled calls).", "timeHorizon": "today" }
+      ],
+      "resources": [
+        { "label": "Safety planning", "url": "/get-help" }
+      ]
+    }
+  }
+}
