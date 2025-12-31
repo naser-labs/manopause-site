@@ -1,0 +1,70 @@
+---
+interface NextStep {
+  title: string;
+  body: string;
+  timeHorizon: string;
+}
+
+interface Props {
+  steps: NextStep[];
+}
+
+const { steps = [] } = Astro.props;
+---
+
+<section aria-labelledby="next-steps-heading" class="next-steps">
+  <div class="section-header">
+    <h3 id="next-steps-heading">Next Steps</h3>
+    <p class="helper">Practical actions you can start right away.</p>
+  </div>
+  {steps.length === 0 ? (
+    <p class="helper">No next steps available. If you feel unsafe, visit <a href="/get-help">Get Help</a>.</p>
+  ) : (
+    <ol class="steps-list">
+      {steps.map((step) => (
+        <li>
+          <div class="step-card">
+            <div class="step-top">
+              <h4>{step.title}</h4>
+              <span class="time">{step.timeHorizon}</span>
+            </div>
+            <p>{step.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  )}
+</section>
+
+<style>
+  .next-steps { display: grid; gap: var(--space-md); }
+  .section-header h3 { margin: 0; }
+  .helper { margin: 0; color: var(--color-text-light); }
+  .steps-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-md);
+  }
+  .step-card {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    display: grid;
+    gap: var(--space-sm);
+  }
+  .step-top { display: flex; justify-content: space-between; gap: var(--space-sm); align-items: center; }
+  h4 { margin: 0; font-size: var(--text-base); }
+  .time {
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: var(--color-bg-alt);
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  p { margin: 0; line-height: 1.5; color: var(--color-text-light); }
+</style>
