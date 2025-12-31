@@ -257,6 +257,18 @@ const RelationshipCheckIn: React.FC = () => {
           display: grid;
           gap: 1.5rem;
           margin-top: 1rem;
+          color: #1f2f2a;
+          font-size: 1rem;
+          line-height: 1.6;
+        }
+
+        .checkin p,
+        .checkin li,
+        .checkin label,
+        .checkin span {
+          font-size: 1rem;
+          line-height: 1.6;
+          color: #1f2f2a;
         }
 
         .checkin-top {
@@ -276,7 +288,8 @@ const RelationshipCheckIn: React.FC = () => {
         }
 
         .meta {
-          font-size: 0.95rem;
+          font-size: 1rem;
+          color: #2c3e3a;
         }
 
         .progress {
@@ -299,6 +312,7 @@ const RelationshipCheckIn: React.FC = () => {
           border-radius: 14px;
           padding: 1.25rem;
           box-shadow: 0 8px 18px rgba(0,0,0,0.04);
+          line-height: 1.6;
         }
 
         fieldset {
@@ -312,11 +326,13 @@ const RelationshipCheckIn: React.FC = () => {
           font-weight: 700;
           margin-bottom: 0.5rem;
           color: #1f2f2a;
+          line-height: 1.4;
         }
 
         .helper, .helper-text {
-          color: #5a6b66;
-          font-size: 0.95rem;
+          color: #2c3e3a;
+          font-size: 1rem;
+          line-height: 1.55;
           margin: 0.25rem 0 0.75rem;
         }
 
@@ -342,6 +358,7 @@ const RelationshipCheckIn: React.FC = () => {
           border: 1px solid #e0ddd8;
           border-radius: 10px;
           background: #fafafa;
+          color: #1f2f2a;
         }
 
         .option input {
@@ -351,7 +368,7 @@ const RelationshipCheckIn: React.FC = () => {
         .option-skip {
           background: #f5f4f1;
           border-style: dashed;
-          color: #5a6b66;
+          color: #2c3e3a;
         }
 
         .nav-row {
@@ -374,7 +391,7 @@ const RelationshipCheckIn: React.FC = () => {
           padding: 0.65rem 1rem;
           font-weight: 600;
           cursor: pointer;
-          transition: background 150ms ease, color 150ms ease, border 150ms ease;
+          transition: background 150ms ease, color 150ms ease, border 150ms ease, box-shadow 150ms ease;
         }
 
         .btn-primary {
@@ -397,6 +414,15 @@ const RelationshipCheckIn: React.FC = () => {
           border: 1px dashed #d9e4dd;
         }
 
+        .btn-primary:focus-visible,
+        .btn-secondary:focus-visible,
+        .btn-ghost:focus-visible,
+        .next-card:focus-visible {
+          outline: 2px solid #2d5a47;
+          outline-offset: 2px;
+          box-shadow: 0 0 0 3px rgba(45, 90, 71, 0.2);
+        }
+
         .privacy-row {
           display: flex;
           justify-content: space-between;
@@ -410,8 +436,9 @@ const RelationshipCheckIn: React.FC = () => {
           display: flex;
           gap: 0.5rem;
           align-items: center;
-          font-size: 0.95rem;
+          font-size: 1rem;
           color: #2c3e3a;
+          line-height: 1.55;
         }
 
         .results {
@@ -421,6 +448,7 @@ const RelationshipCheckIn: React.FC = () => {
           padding: 1.25rem;
           display: grid;
           gap: 1rem;
+          line-height: 1.6;
         }
 
         .results-header {
@@ -446,6 +474,8 @@ const RelationshipCheckIn: React.FC = () => {
           background: #fafafa;
           display: grid;
           gap: 0.35rem;
+          line-height: 1.55;
+          color: #1f2f2a;
         }
 
         .domain-top { display: flex; justify-content: space-between; align-items: center; }
@@ -455,7 +485,9 @@ const RelationshipCheckIn: React.FC = () => {
         .bar { height: 8px; background: #e3ece6; border-radius: 999px; overflow: hidden; }
         .bar-fill { height: 100%; background: linear-gradient(90deg, #c17f59 0%, #2d5a47 100%); }
 
-        .answered { font-size: 0.85rem; color: #5a6b66; margin: 0; }
+        .answered { font-size: 0.95rem; color: #2c3e3a; margin: 0; }
+
+        .domain-desc { color: #1f2f2a; line-height: 1.55; }
 
         .insight-grid {
           display: grid;
@@ -470,6 +502,7 @@ const RelationshipCheckIn: React.FC = () => {
           background: #fff;
           display: grid;
           gap: 0.35rem;
+          line-height: 1.55;
         }
 
         .insight-card .insight-top { display: flex; align-items: center; gap: 0.5rem; }
@@ -478,7 +511,7 @@ const RelationshipCheckIn: React.FC = () => {
         .insight-card.high .dot { background: #b8533e; }
 
         .insight-title { font-weight: 700; margin: 0; color: #1f2f2a; }
-        .insight-copy { margin: 0; color: #2c3e3a; }
+        .insight-copy { margin: 0; color: #1f2f2a; }
 
         .safety-callout {
           background: #e8d5d0;
@@ -497,10 +530,10 @@ const RelationshipCheckIn: React.FC = () => {
           border-radius: 10px;
           background: #f5f4f1;
           text-decoration: none;
-          color: #2d5a47;
+          color: #1f2f2a;
           font-weight: 700;
         }
-        .next-card:hover { border-color: #2d5a47; }
+        .next-card:hover { border-color: #2d5a47; text-decoration: underline; }
 
         .badge {
           display: inline-flex;

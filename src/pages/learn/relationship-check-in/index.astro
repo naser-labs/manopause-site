@@ -56,6 +56,7 @@ import RelationshipCheckIn from '../../../components/relationship-check-in/Relat
     background: linear-gradient(135deg, var(--color-bg-alt) 0%, var(--color-bg) 100%);
     padding: var(--space-3xl) 0 var(--space-2xl);
     border-bottom: 1px solid var(--color-border-light);
+    color: var(--color-text);
   }
 
   .eyebrow {
@@ -72,10 +73,11 @@ import RelationshipCheckIn from '../../../components/relationship-check-in/Relat
   }
 
   .subhead {
-    color: var(--color-text-light);
+    color: var(--color-text);
     font-size: var(--text-lg);
-    max-width: 640px;
+    max-width: 680px;
     margin-bottom: var(--space-md);
+    line-height: 1.6;
   }
 
   .disclaimers {
@@ -87,6 +89,7 @@ import RelationshipCheckIn from '../../../components/relationship-check-in/Relat
     padding: var(--space-md);
     font-weight: 600;
     color: var(--color-text);
+    line-height: 1.55;
   }
 
   .disclaimer-line { margin: 0; }
@@ -104,17 +107,33 @@ import RelationshipCheckIn from '../../../components/relationship-check-in/Relat
     font-weight: 700;
     cursor: pointer;
     list-style: none;
+    color: var(--color-text);
   }
 
   .safety-note summary::marker { display: none; }
 
   .safety-body {
     padding: 0 var(--space-md) var(--space-md);
-    color: var(--color-text-light);
+    color: var(--color-text);
+    line-height: 1.65;
+  }
+
+  .safety-body a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+
+  .safety-body a:hover,
+  .safety-body a:focus-visible {
+    color: var(--color-text);
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
   }
 
   .assessment-section {
     background: var(--color-bg);
+    color: var(--color-text);
   }
 
   .intro-box {
@@ -124,11 +143,26 @@ import RelationshipCheckIn from '../../../components/relationship-check-in/Relat
     padding: var(--space-xl);
     box-shadow: var(--shadow-sm);
     margin-bottom: var(--space-lg);
+    line-height: 1.65;
   }
 
-  .intro-box h2 { margin-top: 0; }
-  .intro-box p { margin-bottom: var(--space-sm); }
-  .intro-box .small { color: var(--color-text-muted); }
+  .intro-box h2 {
+    margin-top: 0;
+    margin-bottom: var(--space-sm);
+    color: var(--color-text);
+  }
+
+  .intro-box p {
+    margin-bottom: var(--space-sm);
+    color: var(--color-text);
+    font-size: var(--text-md);
+  }
+
+  .intro-box .small {
+    color: var(--color-text-light);
+    font-size: var(--text-sm);
+    line-height: 1.55;
+  }
 
   /* Accessibility enhancements for the embedded check-in */
   :global(.checkin .btn:focus-visible),
