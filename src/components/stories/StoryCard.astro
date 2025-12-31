@@ -1,0 +1,280 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  patternLabel: string;
+  whoItCanHappenTo: string;
+  whatItLooksLike: string;
+  redFlags: string[];
+  whatHelps: string[];
+  safetyNote?: string;
+}
+
+const {
+  id,
+  title,
+  patternLabel,
+  whoItCanHappenTo,
+  whatItLooksLike,
+  redFlags,
+  whatHelps,
+  safetyNote,
+} = Astro.props;
+---
+
+<article class="story-card" id={`story-${id}`} data-story-id={id}>
+  <header class="story-header">
+    <span class="pattern-label">{patternLabel}</span>
+    <h3>{title}</h3>
+    <p class="who-it-affects">{whoItCanHappenTo}</p>
+  </header>
+
+  <div class="story-content">
+    <!-- What It Looks Like -->
+    <section class="content-section">
+      <button
+        class="section-trigger"
+        aria-expanded="false"
+        aria-controls={`what-${id}`}
+      >
+        <span class="trigger-label">What It Looks Like</span>
+        <span class="trigger-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="section-body" id={`what-${id}`} hidden>
+        <div class="section-text">{whatItLooksLike}</div>
+      </div>
+    </section>
+
+    <!-- Red Flags -->
+    <section class="content-section">
+      <button
+        class="section-trigger"
+        aria-expanded="false"
+        aria-controls={`flags-${id}`}
+      >
+        <span class="trigger-label">Red Flags</span>
+        <span class="trigger-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="section-body" id={`flags-${id}`} hidden>
+        <ul class="red-flags-list">
+          {redFlags.map((flag) => (
+            <li>{flag}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- What Helps -->
+    <section class="content-section">
+      <button
+        class="section-trigger"
+        aria-expanded="false"
+        aria-controls={`helps-${id}`}
+      >
+        <span class="trigger-label">What Helps</span>
+        <span class="trigger-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="section-body" id={`helps-${id}`} hidden>
+        <ul class="helps-list">
+          {whatHelps.map((help) => (
+            <li>{help}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    {safetyNote && (
+      <section class="content-section safety-section">
+        <div class="safety-note">
+          <strong>Safety Note:</strong> {safetyNote}
+        </div>
+      </section>
+    )}
+  </div>
+
+  <script>
+    const card = document.querySelector(`#story-${id}`);
+    if (card) {
+      const triggers = card.querySelectorAll('.section-trigger');
+      triggers.forEach((trigger: Element) => {
+        trigger.addEventListener('click', function (this: HTMLElement) {
+          const isExpanded = this.getAttribute('aria-expanded') === 'true';
+          const controlsId = this.getAttribute('aria-controls');
+          const body = document.getElementById(controlsId || '');
+
+          if (body) {
+            body.hidden = isExpanded;
+            this.setAttribute('aria-expanded', String(!isExpanded));
+            const icon = this.querySelector('.trigger-icon');
+            if (icon) {
+              icon.textContent = isExpanded ? '+' : '−';
+            }
+          }
+        });
+      });
+    }
+  </script>
+</article>
+
+<style>
+  .story-card {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  .story-header {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  .pattern-label {
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    font-weight: 700;
+  }
+
+  .story-header h3 {
+    margin: 0;
+    font-size: var(--text-lg);
+    color: #1f2937;
+  }
+
+  .who-it-affects {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-text-light);
+    font-style: italic;
+  }
+
+  .story-content {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  .content-section {
+    border-top: 1px solid var(--color-border-light);
+    padding-top: var(--space-md);
+  }
+
+  .content-section:first-child {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .section-trigger {
+    background: none;
+    border: none;
+    padding: 0;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-md);
+    font-weight: 600;
+    color: #1f2937;
+    font-size: var(--text-base);
+    transition: color 120ms ease;
+  }
+
+  .section-trigger:hover {
+    color: #7c3aed;
+  }
+
+  .section-trigger:focus {
+    outline: 2px solid #7c3aed;
+    outline-offset: 2px;
+  }
+
+  .trigger-label {
+    flex: 1;
+  }
+
+  .trigger-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    background: var(--color-bg-alt);
+    border-radius: 4px;
+    font-weight: bold;
+    color: #7c3aed;
+    flex-shrink: 0;
+  }
+
+  .section-body {
+    padding-top: var(--space-md);
+  }
+
+  .section-text {
+    color: var(--color-text-light);
+    line-height: 1.65;
+    white-space: pre-wrap;
+  }
+
+  .red-flags-list,
+  .helps-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-sm);
+  }
+
+  .red-flags-list li,
+  .helps-list li {
+    padding-left: 1.5rem;
+    position: relative;
+    color: var(--color-text-light);
+    line-height: 1.6;
+  }
+
+  .red-flags-list li:before {
+    content: '⚠';
+    position: absolute;
+    left: 0;
+    color: #dc2626;
+    font-weight: bold;
+  }
+
+  .helps-list li:before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #16a34a;
+    font-weight: bold;
+  }
+
+  .safety-section {
+    border-top: 2px solid #f97316;
+    padding-top: var(--space-md);
+    background: #fef3c7;
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+    border-top: none;
+  }
+
+  .safety-note {
+    color: #92400e;
+    font-size: var(--text-sm);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 640px) {
+    .story-card {
+      padding: var(--space-md);
+    }
+
+    .story-header h3 {
+      font-size: var(--text-base);
+    }
+  }
+</style>

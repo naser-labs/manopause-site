@@ -1,0 +1,273 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StoryCard from '../../components/stories/StoryCard.astro';
+import StoryFilters from '../../components/stories/StoryFilters.astro';
+import HelpBox from '../../components/stories/HelpBox.astro';
+import storiesData from '../../content/stories/stories.json';
+
+// Extract all unique tags
+const allTags = Array.from(
+  new Set(
+    storiesData.stories.flatMap((story: any) => story.tags || [])
+  )
+).sort();
+---
+
+<BaseLayout
+  title="Common Stories & Patterns"
+  description="Educational stories about relationship patterns, abuse, coercion, and control. Learn to recognize patterns and find support."
+>
+  <section class="stories-page">
+    <div class="container">
+      <header class="page-header">
+        <h1>Common Stories & Patterns</h1>
+        <div class="intro-text">
+          <p>
+            Recognizing patterns is the first step. These are real-world examples of how abuse, coercion, and control show up in relationships. <strong>Reading these stories does not mean you are diagnosing anyone or yourself.</strong> Rather, they offer validation and help you understand dynamics that might feel confusing or isolating.
+          </p>
+          <div class="disclaimer-box">
+            <p>
+              <strong>Important:</strong> This is educational information only, not medical or legal advice. Anyone can experience abuse, regardless of gender or relationship type. If you are in immediate danger, contact emergency services or the National Domestic Violence Hotline: <a href="tel:1-800-799-7233">1-800-799-7233</a> or text START to 88788.
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <div class="stories-layout">
+        <aside class="stories-sidebar">
+          <StoryFilters allTags={allTags} selectedTags={[]} />
+          <HelpBox />
+        </aside>
+
+        <main class="stories-main">
+          <div class="search-container">
+            <input
+              type="search"
+              id="story-search"
+              placeholder="Search stories by title or pattern..."
+              class="search-input"
+              aria-label="Search stories"
+            />
+          </div>
+
+          <div id="stories-grid" class="stories-grid">
+            {storiesData.stories.map((story: any) => (
+              <StoryCard
+                id={story.id}
+                title={story.title}
+                patternLabel={story.patternLabel}
+                whoItCanHappenTo={story.whoItCanHappenTo}
+                whatItLooksLike={story.whatItLooksLike}
+                redFlags={story.redFlags}
+                whatHelps={story.whatHelps}
+                safetyNote={story.safetyNote}
+              />
+            ))}
+          </div>
+
+          <div id="no-results" class="no-results-message" hidden>
+            <p>No stories match your search or filters. Try adjusting your criteria.</p>
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ storiesData: JSON.stringify(storiesData) }}>
+    const stories = window.storiesData.stories;
+    const searchInput = document.getElementById('story-search');
+    const storiesGrid = document.getElementById('stories-grid');
+    const noResults = document.getElementById('no-results');
+    const storyCards = document.querySelectorAll('.story-card');
+
+    let activeFilters = new Set();
+
+    function filterStories() {
+      let visibleCount = 0;
+
+      storyCards.forEach((card) => {
+        const storyId = card.getAttribute('data-story-id');
+        const story = stories.find((s) => s.id === storyId);
+
+        // Check search
+        const searchTerm = (searchInput?.value || '').toLowerCase();
+        const matchesSearch =
+          !searchTerm ||
+          story.title.toLowerCase().includes(searchTerm) ||
+          story.patternLabel.toLowerCase().includes(searchTerm) ||
+          story.tags.some((tag) => tag.toLowerCase().includes(searchTerm));
+
+        // Check filters
+        const matchesFilters =
+          activeFilters.size === 0 ||
+          story.tags.some((tag) => activeFilters.has(tag));
+
+        const isVisible = matchesSearch && matchesFilters;
+        card.style.display = isVisible ? '' : 'none';
+
+        if (isVisible) visibleCount++;
+      });
+
+      noResults.hidden = visibleCount > 0;
+    }
+
+    // Search listener
+    searchInput?.addEventListener('input', filterStories);
+
+    // Filter listener
+    window.addEventListener('storiesFilterChanged', (event) => {
+      activeFilters = new Set(event.detail.tags);
+      filterStories();
+    });
+
+    // Initial render
+    filterStories();
+  </script>
+</BaseLayout>
+
+<style>
+  .stories-page {
+    padding: var(--space-3xl) 0;
+  }
+
+  .page-header {
+    display: grid;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-3xl);
+    max-width: 800px;
+  }
+
+  .page-header h1 {
+    margin: 0;
+    font-size: var(--text-3xl);
+    color: #1f2937;
+  }
+
+  .intro-text {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  .intro-text p {
+    margin: 0;
+    font-size: var(--text-base);
+    color: var(--color-text-light);
+    line-height: 1.7;
+  }
+
+  .disclaimer-box {
+    background: #f0f9ff;
+    border: 1px solid #0284c7;
+    border-left: 4px solid #0284c7;
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+  }
+
+  .disclaimer-box p {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: #0c4a6e;
+    line-height: 1.7;
+  }
+
+  .disclaimer-box a {
+    color: #0284c7;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .disclaimer-box a:hover {
+    text-decoration: underline;
+  }
+
+  .stories-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: var(--space-2xl);
+  }
+
+  .stories-sidebar {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  .search-container {
+    margin-bottom: var(--space-lg);
+  }
+
+  .search-input {
+    width: 100%;
+    padding: var(--space-md) var(--space-lg);
+    font-size: var(--text-base);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-card);
+    color: var(--color-text);
+    transition: border-color 120ms ease, box-shadow 120ms ease;
+  }
+
+  .search-input:focus {
+    outline: none;
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+  }
+
+  .search-input::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  .stories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--space-lg);
+  }
+
+  .no-results-message {
+    text-align: center;
+    padding: var(--space-3xl) var(--space-lg);
+    background: var(--color-bg-card);
+    border-radius: var(--radius-lg);
+    color: var(--color-text-light);
+    grid-column: 1 / -1;
+  }
+
+  .no-results-message p {
+    margin: 0;
+    font-size: var(--text-base);
+  }
+
+  @media (max-width: 1024px) {
+    .stories-layout {
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+
+    .stories-sidebar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-lg);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .stories-page {
+      padding: var(--space-2xl) 0;
+    }
+
+    .page-header {
+      margin-bottom: var(--space-2xl);
+    }
+
+    .page-header h1 {
+      font-size: var(--text-2xl);
+    }
+
+    .stories-sidebar {
+      grid-template-columns: 1fr;
+    }
+
+    .stories-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

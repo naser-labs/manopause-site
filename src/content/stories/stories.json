@@ -1,0 +1,350 @@
+{
+  "stories": [
+    {
+      "id": "walking-on-eggshells",
+      "title": "Walking on Eggshells",
+      "whoItCanHappenTo": "Anyone can find themselves managing another person's moods constantly.",
+      "whatItLooksLike": "You feel like you are always monitoring your tone, what you say, or even what you wear—because you never know what will set off anger or silence. You might change your plans, avoid certain topics, or ask permission before doing normal things. Over time, you start to believe that if you just get it right, the peace will last. This pattern teaches you to blame yourself for their reactions.\n\nEven small things feel high-stakes. You rehearse conversations in your head, apologize for things that are not your fault, or stay quiet to keep the peace. This exhaustion is real—constantly adjusting your behavior to avoid conflict is emotionally draining and isolating.",
+      "patternLabel": "Hypervigilance & Walking on Eggshells",
+      "redFlags": [
+        "You feel anxious about their mood or reactions before they even happen",
+        "You apologize frequently, even when you have not done anything wrong",
+        "You avoid bringing up things you care about because conversations often escalate",
+        "Others comment that you seem anxious, stressed, or too careful around this person",
+        "You feel relief when they leave or sleep, or tension returns when they come home"
+      ],
+      "whatHelps": [
+        "Name the pattern: I am managing their emotions instead of living my life",
+        "Talk to a trusted friend or counselor—they can help you see what is normal",
+        "Write down specific situations where you felt anxious or blamed yourself",
+        "Practice saying no or disagreeing on a small, low-stakes topic to see what happens",
+        "Create a safety plan that includes people and places you can go if things escalate"
+      ],
+      "safetyNote": "If you feel in danger, contact the National Domestic Violence Hotline: 1-800-799-7233 or text START to 88788.",
+      "tags": ["emotional-abuse", "control", "boundaries"]
+    },
+    {
+      "id": "blame-reversal",
+      "title": "\"You Made Me Do It\" — Blame Reversal",
+      "whoItCanHappenTo": "Anyone can be blamed for another person's harmful behavior.",
+      "whatItLooksLike": "When someone harms you—whether with words, actions, or exclusion—they explain that you caused it. 'If you hadn't made me angry, I wouldn't have yelled.' 'You drove me to cheat.' 'This is your fault for not understanding me.' This pattern teaches you that you're responsible for their behavior, their feelings, and their choices. Over time, you may start apologizing for things they did or trying to prevent their harmful actions by changing yourself.\n\nYou become hypervigilant about 'triggering' them. You might tell yourself, 'If I just do better, they won't hurt me.' This is a lie. You are not responsible for their choices.",
+      "patternLabel": "Blame Reversal & Responsibility Shifting",
+      "redFlags": [
+        "When they behave harmfully, the conversation becomes about what you did 'wrong'",
+        "They rarely take responsibility or apologize; instead, they explain why you caused it",
+        "You find yourself saying, 'I made them do it' or apologizing for their behavior",
+        "They bring up past mistakes whenever you raise a concern",
+        "You feel guilty for 'making' them upset, angry, or unfaithful"
+      ],
+      "whatHelps": [
+        "Remember: You are not responsible for another person's choices or emotions",
+        "Notice when conversations shift from 'what they did' to 'what you did'—that's a red flag",
+        "Practice responding with: 'That was your choice. I didn't make you do it'",
+        "Document specific incidents with dates and what was actually said or done",
+        "Seek support from a therapist or counselor who understands this dynamic"
+      ],
+      "safetyNote": "If conversations become threatening or unsafe, step away and reach out to a support person.",
+      "tags": ["emotional-abuse", "gaslighting", "accountability"]
+    },
+    {
+      "id": "isolation",
+      "title": "Isolation From Friends and Family",
+      "whoItCanHappenTo": "Anyone can be gradually cut off from their support network.",
+      "whatItLooksLike": "At first, it might seem loving: 'I just want you all to myself.' Over time, it becomes control. Your partner questions why you need to see friends, makes you feel guilty for family time, or creates conflict whenever you try to leave. They might say things like: 'Your friends don't understand us,' 'Your family is bad for you,' or 'If you cared about me, you'd stay in.' You may find that seeing others requires elaborate explanations, arguments, or sneaking around. Gradually, you see fewer people, you're ashamed to talk about your relationship, and you lose the outside perspective that would help you see what's happening.\n\nIsolation is one of the most dangerous patterns because it removes your safety net. Without friends or family to check in on you, no one can notice warning signs or offer help.",
+      "patternLabel": "Isolation & Control of Relationships",
+      "redFlags": [
+        "Your partner questions, monitors, or discourages time with friends or family",
+        "They create conflict or drama when you try to spend time with others",
+        "You feel you need to hide or lie about seeing people",
+        "Your partner speaks negatively about your friends or family to drive a wedge",
+        "You've gradually stopped doing things you used to enjoy with other people"
+      ],
+      "whatHelps": [
+        "Maintain contact with people you trust, even in small ways (texts, quick calls)",
+        "Be honest with one trusted person about what's happening",
+        "Plan specific times to see friends or family, and keep those commitments",
+        "Recognize that a loving partner supports your relationships, not controls them",
+        "Develop a code word with a friend you can use if you need help"
+      ],
+      "safetyNote": "Isolation increases danger. Even casual contact with supportive people can be life-saving.",
+      "tags": ["coercive-control", "isolation", "safety"]
+    },
+    {
+      "id": "financial-control",
+      "title": "Financial Control and Gatekeeping",
+      "whoItCanHappenTo": "Anyone can lose economic independence and freedom.",
+      "whatItLooksLike": "Money is used as a tool of control. Your partner might control your paycheck, refuse to share finances, prevent you from working, or make all financial decisions without your input. You might have to ask permission to buy groceries, pay bills, or see a doctor. Some people are given an allowance like a child. Others are kept in the dark about household finances, debts, or assets. This pattern ensures economic dependence—if you can't access money, you can't leave.\n\nFinancial abuse often starts subtly: 'Let me handle the finances—you'll just stress.' Over time, you lose track of your money, can't build credit in your name, and feel trapped because you don't have resources to leave.",
+      "patternLabel": "Financial Control & Economic Abuse",
+      "redFlags": [
+        "Your partner controls your paycheck or access to money",
+        "You must ask permission before spending money or making purchases",
+        "You don't know the household finances, debts, or assets",
+        "They've prevented you from working or limited your job choices",
+        "You feel unable to leave because you don't have financial resources"
+      ],
+      "whatHelps": [
+        "Open a separate bank account in your name at a different bank if possible",
+        "Document all financial information (debts, accounts, property) you can access",
+        "Apply for credit in your own name to build independent credit history",
+        "Tell one trusted person about your situation—sometimes a co-worker or family member can help",
+        "Research local resources for financial independence and economic support"
+      ],
+      "safetyNote": "Economic independence is essential for safety. Even small steps toward financial autonomy matter.",
+      "tags": ["coercive-control", "financial-abuse", "independence"]
+    },
+    {
+      "id": "interrogations",
+      "title": "Interrogations and Forced Confessions",
+      "whoItCanHappenTo": "Anyone can be subjected to aggressive questioning and demands for 'truth.'",
+      "whatItLooksLike": "Your partner interrogates you about your day, your friendships, your thoughts, or your past. The questions feel accusatory: 'Who were you talking to? Why were you smiling at them? Why didn't you tell me that?' You're asked to 'confess' to things you didn't do, or to explain yourself over and over until they're satisfied—which may never happen. These sessions can last hours. You might feel like you're being accused of cheating, lying, or disloyalty constantly, even when you've done nothing wrong.\n\nThe goal is to extract a confession or forced agreement that confirms their suspicions. You may start confessing to things that never happened, just to make the interrogation stop. This leaves you exhausted, doubting your own memory, and hypervigilant about saying the 'right' thing.",
+      "patternLabel": "Interrogation & Forced Confessions",
+      "redFlags": [
+        "You're frequently accused of things you didn't do or can't recall",
+        "Conversations feel like interrogations rather than dialogue",
+        "You're asked to confess repeatedly until you agree with their version of events",
+        "You've started lying or hiding things to avoid the questioning",
+        "These sessions leave you exhausted, confused about what actually happened, or doubting yourself"
+      ],
+      "whatHelps": [
+        "You don't owe anyone a confession or continuous explanation of yourself",
+        "Practice responses like: 'I'm not going to continue this conversation' or 'I'm not comfortable with this line of questioning'",
+        "Write down what actually happened (events, conversations, timelines) while you remember them clearly",
+        "Notice if your own memory conflicts with their version—that's a sign of manipulation",
+        "Seek support from a therapist who can help you trust your own perception again"
+      ],
+      "safetyNote": "If interrogations become aggressive or threatening, remove yourself from the situation.",
+      "tags": ["emotional-abuse", "control", "gaslighting"]
+    },
+    {
+      "id": "jealousy-as-love",
+      "title": "Jealousy Framed as Love",
+      "whoItCanHappenTo": "Anyone can be isolated under the guise of being 'loved' too much.",
+      "whatItLooksLike": "At first, constant checking in can feel flattering: 'I miss you so much,' 'I just want to know where you are.' But it escalates. Your partner monitors your location, checks your phone, accuses you of cheating with coworkers, friends, or anyone of your preferred gender. They might say, 'If you loved me, you wouldn't need friends,' or 'Why do you need to go to the gym when I'm here?' This intense jealousy is reframed as love or protectiveness: 'I'm just worried about you,' 'I only want to protect you,' 'No one will love you like I do.'\n\nOver time, you avoid situations that trigger their jealousy, dress differently, or apologize for simply existing in public. You internalize that their jealousy is proof of how much they care. It's not. It's control.",
+      "patternLabel": "Possessiveness Disguised as Love",
+      "redFlags": [
+        "They monitor your location, phone, social media, or who you talk to",
+        "They accuse you of cheating or being attracted to others frequently",
+        "They check your phone, emails, or digital accounts without permission",
+        "They isolate you from the opposite gender or specific people",
+        "They frame this surveillance as love, protection, or necessary because 'you're worth it'"
+      ],
+      "whatHelps": [
+        "Recognize that love does not equal monitoring or control",
+        "You have a right to privacy, friendships, and a life outside the relationship",
+        "Notice whether their jealousy decreases when you accommodate it—it usually doesn't; it escalates",
+        "Talk to someone you trust about whether this feels normal or comfortable",
+        "Set boundaries: 'I will not share my passwords' or 'I'm not answering location checks'"
+      ],
+      "safetyNote": "Extreme jealousy and monitoring are high-risk warning signs of escalating abuse.",
+      "tags": ["coercive-control", "possessiveness", "isolation"]
+    },
+    {
+      "id": "reputation-threats",
+      "title": "Reputation Threats and Fear of Smearing",
+      "whoItCanHappenTo": "Anyone can be threatened with public humiliation or reputation damage.",
+      "whatItLooksLike": "You're told that if you leave, speak up, or don't comply, your partner will tell people lies about you—or truths you're ashamed of. They might threaten to out you, tell your family about your mental health, post intimate images, or tell your workplace false stories about you. They use this threat to keep you silent and trapped. Some people are told: 'If you report me, I'll tell them you abused me,' 'I'll tell everyone you're crazy,' or 'I'll say you cheated.' This keeps you from reaching out for help, reporting abuse, or leaving.\n\nThe threat itself is a form of abuse. Even if they never act on it, the fear of social or professional consequences keeps you compliant.",
+      "patternLabel": "Reputation Control & Blackmail",
+      "redFlags": [
+        "They threaten to reveal embarrassing, private, or sensitive information about you",
+        "They threaten to tell your family, workplace, or community false or damaging stories",
+        "They control what you can tell others about your relationship",
+        "You avoid reporting abuse or reaching out for help because of these threats",
+        "They hold something over your head—a secret, a mistake, or sensitive information"
+      ],
+      "whatHelps": [
+        "Remember: Threatening to damage your reputation is itself abuse and often illegal",
+        "Talk to a confidential resource (therapist, hotline, advocate) who you can trust with sensitive information",
+        "Document the threats if you can do so safely",
+        "Reach out to people you trust; most good friends and family will support you, not believe lies",
+        "Research what you can safely share vs. what needs to stay private for now"
+      ],
+      "safetyNote": "Reputation threats are a significant barrier to safety. Confidential support is essential.",
+      "tags": ["coercive-control", "blackmail", "isolation"]
+    },
+    {
+      "id": "reality-distortion",
+      "title": "Reality Distortion and Minimization",
+      "whoItCanHappenTo": "Anyone can be made to doubt their own perception of events.",
+      "whatItLooksLike": "You remember something happening one way; they insist it happened differently. When you bring up something hurtful they said or did, they deny it or reframe it: 'I never said that,' 'You're too sensitive,' 'That was a joke—you can't take a joke,' 'You're making it up.' Over time, you stop trusting your memory. You might ask yourself: 'Did that really happen? Am I overreacting? Maybe I'm the problem.' This is called gaslighting.\n\nMinimization often goes with it: 'It was just a small thing,' 'You're blowing this out of proportion,' 'Other people have it worse.' These responses make you feel foolish for being hurt or angry. You start keeping quiet about harmful behavior because you've internalized that your reaction is the problem, not their behavior.",
+      "patternLabel": "Gaslighting & Reality Distortion",
+      "redFlags": [
+        "You frequently question your own memory or perception of events",
+        "When you bring up something hurtful, they deny it happened or twist the story",
+        "You're told you're 'too sensitive,' 'crazy,' or 'overreacting' when you express hurt",
+        "You apologize for being upset about their behavior",
+        "You feel confused about what's real or what actually happened"
+      ],
+      "whatHelps": [
+        "Write down events, what was said, and how you felt—do this contemporaneously if possible",
+        "Share your account with a trusted person and ask them what they think",
+        "Notice a pattern: If you're always 'wrong' about what happened, that's a red flag",
+        "Trust your body: If something feels wrong, disrespectful, or hurtful, it is—regardless of what they say",
+        "Consider that you don't need their agreement or acknowledgment to know the truth"
+      ],
+      "safetyNote": "Trusting yourself is the first step toward safety. Your reality is real.",
+      "tags": ["emotional-abuse", "gaslighting", "manipulation"]
+    },
+    {
+      "id": "abuse-cycle",
+      "title": "The Abuse Cycle: Charm, Tension, Explosion, Apology",
+      "whoItCanHappenTo": "Anyone can experience the repeating cycle of abuse and reconciliation.",
+      "whatItLooksLike": "The pattern often follows this cycle: **Charm & Honeymoon Phase** — Your partner is attentive, loving, romantic. You feel cherished and hope this is who they truly are. **Building Tension** — Small things upset them. You feel their mood shift. You try harder to please them or predict what they need. **The Explosion** — A major incident happens: yelling, insults, controlling behavior, aggression, or worse. It feels sudden to outsiders but you saw it coming. **The Apology** — They apologize, sometimes profusely. They cry, promise to change, blame stress or their past, or minimize what happened. The cycle repeats, often getting worse over time.\n\nThis cycle is designed to keep you attached and hopeful. Each apology feels like your partner is 'really seeing you' and things will change. They often do—briefly. Then the cycle returns.",
+      "patternLabel": "The Abuse Cycle",
+      "redFlags": [
+        "The relationship cycles between kindness and harm",
+        "After a major incident, your partner apologizes and promises it won't happen again",
+        "You feel hopeful after apologies, but the behavior returns",
+        "The 'explosion' phase escalates in frequency or severity over time",
+        "You stay because you remember the good phase and believe it can last"
+      ],
+      "whatHelps": [
+        "Track the cycle: Write down when charm phases, tensions, explosions, and apologies occur",
+        "Notice whether the time between cycles gets shorter or the explosions more severe",
+        "Recognize that apologies without change are just words",
+        "Talk to someone outside the relationship about whether this pattern feels normal",
+        "Understand that you can't prevent the cycle by changing yourself—only they can break it"
+      ],
+      "safetyNote": "The cycle often escalates. Leave during the calm phase if you decide to go.",
+      "tags": ["domestic-violence", "pattern", "cycle"]
+    },
+    {
+      "id": "children-as-leverage",
+      "title": "Children Used as Leverage or Hostages",
+      "whoItCanHappenTo": "Any parent can be controlled through their children.",
+      "whatItLooksLike": "Your partner uses children as a tool of control: 'If you leave, I'll take the kids,' 'If you don't do what I say, you'll never see them,' 'I'll tell them you abandoned us,' or 'I'll make sure you look bad in court.' They might involve children in conflicts ('Tell your mom what you saw'), force you to hear about parenting decisions made without you, or use access to children as reward or punishment. Some use parenting obligations as an excuse for isolation: 'You can't go out; the kids need you.'\n\nChildren can also be used as messengers ('Tell Dad I'm not paying him money'), put in the middle of conflicts, or told they're the reason the parent is staying or leaving. This harms both parent and child.",
+      "patternLabel": "Children as Control Mechanism",
+      "redFlags": [
+        "Threats involving custody, visitation, or taking children away are used to control you",
+        "Children are involved in adult conflicts or made messengers",
+        "Your partner uses parenting decisions as leverage over you",
+        "Children are told they're the reason you must stay or are responsible for the parent's happiness",
+        "You're isolated from your children or made to feel they prefer the other parent"
+      ],
+      "whatHelps": [
+        "Document all threats involving children and parenting",
+        "Consult with a family law attorney about custody, visitation, and protection orders",
+        "Tell your children, age-appropriately: 'Adult problems are not your fault. We both love you.'",
+        "Build a co-parenting plan with professional support that doesn't allow them leverage",
+        "Seek support from a family mediator or parenting coach"
+      ],
+      "safetyNote": "Children's safety and wellbeing are paramount. Abuse affects them even if it's 'not directed at them.'",
+      "tags": ["coercive-control", "children", "family"]
+    },
+    {
+      "id": "sexual-pressure",
+      "title": "Sexual Pressure Framed as Obligation",
+      "whoItCanHappenTo": "Anyone can be pressured into sexual activity against their comfort.",
+      "whatItLooksLike": "You're pressured into sexual activity because 'you owe it,' 'a good partner would,' 'you said yes before,' or 'everyone does this.' You might be told that saying no is betrayal, rejection, or abuse. Your boundaries are ignored: 'You'll want it once we start,' 'You're being selfish,' 'If you loved me, you'd do this.' Some partners use coercion: 'If you don't, I'll find someone who will.' Others use pressure: endless asking, pouting, or withholding affection until you comply.\n\nYou might freeze, dissociate, or go along with it to avoid conflict or further harm. This is not consent. Sexual activity without enthusiastic, ongoing consent is abuse—even in a relationship.",
+      "patternLabel": "Sexual Coercion",
+      "redFlags": [
+        "You feel pressured, obligated, or afraid to say no to sexual activity",
+        "Your partner becomes angry, sad, or punitive when you decline",
+        "They pressure you into activities you're not comfortable with",
+        "They ignore your 'no' or keep asking until you give in",
+        "You feel you must comply to maintain the relationship or avoid harm"
+      ],
+      "whatHelps": [
+        "You have the right to say no to any sexual activity, anytime, for any reason—even in a relationship",
+        "If you've frozen or complied under pressure, that is not consent—that is coercion",
+        "Talk to a trusted person or a therapist who specializes in sexual trauma",
+        "Understand that your body's lack of enthusiastic participation is a clear sign something is wrong",
+        "Know that support is available—you're not alone"
+      ],
+      "safetyNote": "Sexual coercion is abuse. You deserve a partner who respects your body and boundaries.",
+      "tags": ["sexual-abuse", "coercion", "boundaries"]
+    },
+    {
+      "id": "religious-manipulation",
+      "title": "Religious or Moral Manipulation",
+      "whoItCanHappenTo": "Anyone with religious or moral beliefs can be manipulated through them.",
+      "whatItLooksLike": "Your partner uses religious teachings, scripture, or moral values to justify control: 'The Bible says wives should obey,' 'God wants you to stay and make it work,' 'A good Christian/Muslim/etc. wouldn't question me,' or 'Your faith teaches you to forgive.' They might claim special authority or understanding of spiritual teachings that only they can interpret. They use shame tied to religion: 'You'll go to hell if you leave,' 'God will punish you for disobeying me,' or 'Your faith community will reject you.'\n\nThey separate you from healthy religious community members and isolate you with only themselves as your spiritual guide. Your own faith, which was meant to bring peace, becomes a tool of control and fear.",
+      "patternLabel": "Religious or Spiritual Abuse",
+      "redFlags": [
+        "Religious teachings are used to justify their control or harmful behavior",
+        "They claim special spiritual authority that can't be questioned",
+        "They isolate you from healthy members of your faith community",
+        "You're shamed using religious language or theology for normal boundaries",
+        "You're told that leaving, reporting, or seeking help violates your faith"
+      ],
+      "whatHelps": [
+        "Speak with a trusted religious leader or mentor outside the relationship (if safe)",
+        "Research healthy theology and teachings from your own tradition",
+        "Recognize that authentic faith teaches love, safety, and respect—not control and fear",
+        "Know that most religious traditions have resources for those experiencing abuse",
+        "Seek counseling from someone who understands both faith and trauma"
+      ],
+      "safetyNote": "Your faith is personal to you. No one has the right to weaponize it.",
+      "tags": ["spiritual-abuse", "manipulation", "control"]
+    },
+    {
+      "id": "false-accusations",
+      "title": "False Accusations and Paranoid Episodes",
+      "whoItCanHappenTo": "Anyone can be accused of things they didn't do to keep them off-balance.",
+      "whatItLooksLike": "You're accused of cheating, abuse, lying, or betrayal—often with little or no evidence. These accusations feel random and shocking. You might be accused of cheating with people you've never met, or abuse you never committed. When you defend yourself, it's used as 'proof' you're hiding something: 'Only a cheater would deny it so hard.' You're interrogated endlessly, asked to 'prove' your innocence (which is impossible), and made to feel like something is deeply wrong with you for being upset at the accusation.\n\nSome partners have episodes where they convince themselves of false stories, or they use accusations to create conflict so they have an excuse to withdraw or be hurtful. The goal is to keep you focused on defending yourself instead of noticing their behavior.",
+      "patternLabel": "False Accusations & Paranoia",
+      "redFlags": [
+        "You're frequently accused of things you didn't do",
+        "The accusations feel random or without evidence",
+        "When you defend yourself, it's used against you as 'proof' you're guilty",
+        "You can't convince them, no matter what evidence you offer",
+        "These accusations are used as justification for their hurtful behavior"
+      ],
+      "whatHelps": [
+        "You don't have to keep defending yourself to someone determined not to believe you",
+        "Recognize that this pattern is about control, not about finding truth",
+        "Set a boundary: 'I've explained this. I won't continue to defend myself.'",
+        "Document false accusations and your responses, especially if they might be used later",
+        "Talk to someone outside the relationship who can help you see this pattern"
+      ],
+      "safetyNote": "Baseless accusations can escalate. Consider your safety if accusations become aggressive.",
+      "tags": ["emotional-abuse", "gaslighting", "paranoia"]
+    },
+    {
+      "id": "silent-treatment",
+      "title": "Silent Treatment as Punishment",
+      "whoItCanHappenTo": "Anyone can be punished with withdrawal of communication.",
+      "whatItLooksLike": "Your partner stops talking to you as punishment—hours or days of silence. They won't answer questions, respond to your bids for connection, or acknowledge you. You might be ignored at meals, in bed, or during family time. The silence is deafening and anxiety-producing. You often don't even know what you did 'wrong,' or the infraction seems minor compared to the punishment. You find yourself frantically trying to figure out what's wrong and how to fix it, just to restore normal communication.\n\nSilent treatment is emotional punishment. It denies you basic human connection and forces you to chase them for answers. Over time, you become desperate to avoid triggering the silence, changing your behavior to keep them 'happy.'",
+      "patternLabel": "Silent Treatment & Emotional Withdrawal",
+      "redFlags": [
+        "Your partner gives you the silent treatment as punishment",
+        "You don't know what caused the silence or how long it will last",
+        "You feel anxious during silence and try frantically to restore communication",
+        "You change your behavior to prevent future silent treatments",
+        "The silent treatment is used to control your behavior or emotions"
+      ],
+      "whatHelps": [
+        "Recognize that silent treatment is a form of emotional punishment and control",
+        "Don't chase them or try to fix things when they withdraw",
+        "Use the time to check in with yourself: What do you need? How are you feeling?",
+        "Practice saying: 'I'm not available for this dynamic. I'll give you space, but I won't chase you.'",
+        "Spend time with supportive people; don't wait for them to decide to talk again"
+      ],
+      "safetyNote": "Repeated silent treatment erodes self-worth. Seek support to maintain perspective.",
+      "tags": ["emotional-abuse", "punishment", "control"]
+    },
+    {
+      "id": "escalation-on-boundary",
+      "title": "Escalation During Separation or Boundary Setting",
+      "whoItCanHappenTo": "Anyone can face escalated abuse when they try to leave or set limits.",
+      "whatItLooksLike": "The abuse often intensifies when you try to leave, set a boundary, or assert independence. You mention needing space—and suddenly they're devastated, angry, or threatening. You say you want to talk to a therapist—and they accuse you of planning to leave. You mention leaving—and the abuse escalates to threats, property damage, or physical violence. This is one of the most dangerous times in an abusive relationship. Abusers often escalate because they sense losing control.\n\nSome escalate subtly: increased monitoring, more frequent accusations, withdrawal of financial support, or threats to harm themselves. Others escalate dramatically: aggression, threats to harm you or children, or attempts to prevent you from leaving.",
+      "patternLabel": "Escalation on Boundary Setting",
+      "redFlags": [
+        "Abuse intensifies when you mention leaving, needing space, or setting a boundary",
+        "They threaten harm to you, children, pets, or themselves if you leave",
+        "They suddenly become extremely angry or aggressive when you assert independence",
+        "They increase monitoring, control, or threats when they sense you slipping away",
+        "The most dangerous moment is when you're actively trying to leave"
+      ],
+      "whatHelps": [
+        "Plan your exit carefully if you decide to leave—this is the highest-risk time",
+        "Don't tell them you're leaving until you're ready to go",
+        "Tell a trusted person your plan and check in regularly",
+        "Contact a domestic violence advocate or hotline to create a safety plan",
+        "Have important documents, money, and a bag packed somewhere safe",
+        "Know where you can go immediately (shelter, safe house, trusted person)"
+      ],
+      "safetyNote": "This is the most dangerous phase. Safety planning and professional support are critical.",
+      "tags": ["domestic-violence", "escalation", "safety", "leaving"]
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+---
+interface Props {
+  allTags: string[];
+  selectedTags: string[];
+  onTagChange?: (tags: string[]) => void;
+}
+
+const { allTags, selectedTags = [] } = Astro.props;
+---
+
+<div class="filters-container">
+  <div class="filters-header">
+    <h3>Filter by Pattern</h3>
+    {selectedTags.length > 0 && (
+      <button
+        class="clear-filters-btn"
+        aria-label="Clear all filters"
+        data-action="clear-filters"
+      >
+        Clear all ({selectedTags.length})
+      </button>
+    )}
+  </div>
+
+  <div class="filter-tags">
+    {allTags.map((tag) => {
+      const isSelected = selectedTags.includes(tag);
+      return (
+        <label class={`filter-tag ${isSelected ? 'selected' : ''}`}>
+          <input
+            type="checkbox"
+            value={tag}
+            checked={isSelected}
+            data-tag-filter
+            aria-label={`Filter by ${tag}`}
+          />
+          <span class="tag-label">{tag.replace(/-/g, ' ')}</span>
+          <span class="tag-check">✓</span>
+        </label>
+      );
+    })}
+  </div>
+
+  <script>
+    const checkboxes = document.querySelectorAll(
+      '[data-tag-filter]'
+    ) as NodeListOf<HTMLInputElement>;
+    const clearBtn = document.querySelector('[data-action="clear-filters"]');
+
+    function updateFilters() {
+      const selected = Array.from(checkboxes)
+        .filter((cb) => cb.checked)
+        .map((cb) => cb.value);
+
+      // Dispatch custom event for parent to listen
+      window.dispatchEvent(
+        new CustomEvent('storiesFilterChanged', {
+          detail: { tags: selected },
+        })
+      );
+    }
+
+    checkboxes.forEach((checkbox) => {
+      checkbox.addEventListener('change', updateFilters);
+    });
+
+    clearBtn?.addEventListener('click', () => {
+      checkboxes.forEach((cb) => (cb.checked = false));
+      updateFilters();
+    });
+  </script>
+</div>
+
+<style>
+  .filters-container {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  .filters-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-md);
+  }
+
+  .filters-header h3 {
+    margin: 0;
+    font-size: var(--text-base);
+    color: #1f2937;
+  }
+
+  .clear-filters-btn {
+    background: none;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    padding: 0.35rem 0.75rem;
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: all 120ms ease;
+  }
+
+  .clear-filters-btn:hover {
+    background: var(--color-bg-alt);
+    color: #7c3aed;
+  }
+
+  .filter-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  .filter-tag {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: 0.5rem 0.75rem;
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border-light);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 120ms ease;
+    user-select: none;
+  }
+
+  .filter-tag:hover {
+    border-color: #7c3aed;
+    background: #f5f3ff;
+  }
+
+  .filter-tag.selected {
+    background: #ede9fe;
+    border-color: #7c3aed;
+    font-weight: 600;
+  }
+
+  .filter-tag input[type='checkbox'] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 0;
+    height: 0;
+    margin: 0;
+    opacity: 0;
+  }
+
+  .tag-label {
+    font-size: var(--text-sm);
+    color: var(--color-text);
+    text-transform: capitalize;
+  }
+
+  .tag-check {
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #7c3aed;
+    opacity: 0;
+    transition: opacity 120ms ease;
+  }
+
+  .filter-tag.selected .tag-check {
+    opacity: 1;
+  }
+
+  @media (max-width: 640px) {
+    .filters-container {
+      padding: var(--space-md);
+    }
+
+    .filters-header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .filter-tags {
+      gap: var(--space-xs);
+    }
+  }
+</style>
