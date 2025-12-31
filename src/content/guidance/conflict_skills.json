@@ -1,0 +1,36 @@
+{
+  "themeId": "conflict_skills",
+  "displayName": "Calm Conflict Skills",
+  "severityBands": {
+    "low": {
+      "summaryText": "Conflict sometimes drifts off-course. Use light structure to keep it productive.",
+      "actions": [
+        { "title": "Single-issue rule", "body": "Handle one issue per conversation; capture others in a parking lot.", "timeHorizon": "today" },
+        { "title": "Summaries", "body": "After each exchange, reflect back what you heard before rebutting.", "timeHorizon": "today" }
+      ],
+      "resources": [
+        { "label": "De-escalation toolkit", "url": "/tools/de-escalation" }
+      ]
+    },
+    "moderate": {
+      "summaryText": "Conflict often escalates. Shorten discussions and add clear stop points.",
+      "actions": [
+        { "title": "20-minute cap", "body": "Limit difficult talks to 20 minutes, then pause and schedule a follow-up.", "timeHorizon": "today" },
+        { "title": "Agree on next action", "body": "End with one next step and owner; avoid rehashing.", "timeHorizon": "today" }
+      ],
+      "resources": [
+        { "label": "Boundaries for conversations", "url": "/tools/boundaries" }
+      ]
+    },
+    "high": {
+      "summaryText": "Conflict is regularly heated. Protect safety by reducing intensity and channeling to safer formats.",
+      "actions": [
+        { "title": "Switch medium", "body": "Move hot topics to written form or scheduled calls to reduce volatility.", "timeHorizon": "today" },
+        { "title": "Stop on escalation", "body": "If tone shifts to blame or contempt, pause and reschedule with clear ground rules.", "timeHorizon": "today" }
+      ],
+      "resources": [
+        { "label": "Safety & pacing", "url": "/tools/de-escalation" }
+      ]
+    }
+  }
+}
