@@ -6,7 +6,7 @@
       "summaryText": "Trust wavers at times. Clarify expectations and make small accountability habits visible.",
       "actions": [
         { "title": "Micro-agreements", "body": "Set one small commitment per day and confirm when done.", "timeHorizon": "today" },
-        { "title": "Use facts-first", "body": "Start concerns with observations, not accusations ("I noticed...", "I’m concerned...").", "timeHorizon": "today" }
+        { "title": "Use facts-first", "body": "Start concerns with observations, not accusations (\"I noticed...\", \"I’m concerned...\").", "timeHorizon": "today" }
       ],
       "resources": [
         { "label": "Accountability basics", "url": "/tools/documentation" }

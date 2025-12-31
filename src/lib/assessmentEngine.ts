@@ -9,6 +9,11 @@ import questionsData from '../rules/questions.json';
 import thresholdsData from '../rules/thresholds.json';
 import themesData from '../rules/themes.json';
 
+const guidanceModules = import.meta.glob('../content/guidance/*.json', {
+  eager: true,
+  import: 'default'
+});
+
 interface Question {
   id: string;
   text: string;
@@ -82,8 +87,9 @@ const themes = (themesData as unknown as { themes: ThemeDefinition[] }).themes;
 async function loadGuidance(themeId: string): Promise<GuidanceTemplate | null> {
   const entry = themes.find((t) => t.id === themeId);
   if (!entry) return null;
-  const module = await import(`../content/guidance/${entry.guidance}`);
-  return (module as any).default || (module as any);
+  const key = `../content/guidance/${entry.guidance}`;
+  const module = guidanceModules[key];
+  return (module as any) ?? null;
 }
 
 function clamp(value: number, min: number, max: number) {
