@@ -92,27 +92,29 @@ const {
     )}
   </div>
 
-  <script>
-    const card = document.querySelector(`#story-${id}`);
-    if (card) {
-      const triggers = card.querySelectorAll('.section-trigger');
-      triggers.forEach((trigger: Element) => {
-        trigger.addEventListener('click', function (this: HTMLElement) {
-          const isExpanded = this.getAttribute('aria-expanded') === 'true';
-          const controlsId = this.getAttribute('aria-controls');
-          const body = document.getElementById(controlsId || '');
+  <script define:vars={{ storyId: id }}>
+    document.addEventListener('DOMContentLoaded', () => {
+      const card = document.querySelector(`#story-${storyId}`);
+      if (card) {
+        const triggers = card.querySelectorAll('.section-trigger');
+        triggers.forEach((trigger) => {
+          trigger.addEventListener('click', function () {
+            const isExpanded = this.getAttribute('aria-expanded') === 'true';
+            const controlsId = this.getAttribute('aria-controls');
+            const body = document.getElementById(controlsId || '');
 
-          if (body) {
-            body.hidden = isExpanded;
-            this.setAttribute('aria-expanded', String(!isExpanded));
-            const icon = this.querySelector('.trigger-icon');
-            if (icon) {
-              icon.textContent = isExpanded ? '+' : '−';
+            if (body) {
+              body.hidden = isExpanded;
+              this.setAttribute('aria-expanded', String(!isExpanded));
+              const icon = this.querySelector('.trigger-icon');
+              if (icon) {
+                icon.textContent = isExpanded ? '+' : '−';
+              }
             }
-          }
+          });
         });
-      });
-    }
+      }
+    });
   </script>
 </article>
 

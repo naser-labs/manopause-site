@@ -73,55 +73,60 @@ const allTags = Array.from(
     </div>
   </section>
 
-  <script is:inline define:vars={{ storiesData: JSON.stringify(storiesData) }}>
-    const stories = window.storiesData.stories;
-    const searchInput = document.getElementById('story-search');
-    const storiesGrid = document.getElementById('stories-grid');
-    const noResults = document.getElementById('no-results');
-    const storyCards = document.querySelectorAll('.story-card');
+  <script is:inline define:vars={{ stories: storiesData.stories }}>
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchInput = document.getElementById('story-search');
+      const storiesGrid = document.getElementById('stories-grid');
+      const noResults = document.getElementById('no-results');
+      const storyCards = document.querySelectorAll('.story-card');
 
-    let activeFilters = new Set();
+      let activeFilters = new Set();
 
-    function filterStories() {
-      let visibleCount = 0;
+      function filterStories() {
+        let visibleCount = 0;
 
-      storyCards.forEach((card) => {
-        const storyId = card.getAttribute('data-story-id');
-        const story = stories.find((s) => s.id === storyId);
+        storyCards.forEach((card) => {
+          const storyId = card.getAttribute('data-story-id');
+          const story = stories.find((s) => s.id === storyId);
 
-        // Check search
-        const searchTerm = (searchInput?.value || '').toLowerCase();
-        const matchesSearch =
-          !searchTerm ||
-          story.title.toLowerCase().includes(searchTerm) ||
-          story.patternLabel.toLowerCase().includes(searchTerm) ||
-          story.tags.some((tag) => tag.toLowerCase().includes(searchTerm));
+          if (!story) return;
 
-        // Check filters
-        const matchesFilters =
-          activeFilters.size === 0 ||
-          story.tags.some((tag) => activeFilters.has(tag));
+          // Check search
+          const searchTerm = (searchInput?.value || '').toLowerCase();
+          const matchesSearch =
+            !searchTerm ||
+            story.title.toLowerCase().includes(searchTerm) ||
+            story.patternLabel.toLowerCase().includes(searchTerm) ||
+            (story.tags || []).some((tag) => tag.toLowerCase().includes(searchTerm));
 
-        const isVisible = matchesSearch && matchesFilters;
-        card.style.display = isVisible ? '' : 'none';
+          // Check filters
+          const matchesFilters =
+            activeFilters.size === 0 ||
+            (story.tags || []).some((tag) => activeFilters.has(tag));
 
-        if (isVisible) visibleCount++;
+          const isVisible = matchesSearch && matchesFilters;
+          card.style.display = isVisible ? '' : 'none';
+
+          if (isVisible) visibleCount++;
+        });
+
+        if (noResults) {
+          noResults.hidden = visibleCount > 0;
+        }
+      }
+
+      // Search listener
+      searchInput?.addEventListener('input', filterStories);
+
+      // Filter listener
+      window.addEventListener('storiesFilterChanged', (event) => {
+        activeFilters = new Set(event.detail.tags);
+        filterStories();
       });
 
-      noResults.hidden = visibleCount > 0;
-    }
-
-    // Search listener
-    searchInput?.addEventListener('input', filterStories);
-
-    // Filter listener
-    window.addEventListener('storiesFilterChanged', (event) => {
-      activeFilters = new Set(event.detail.tags);
+      // Initial render
       filterStories();
     });
-
-    // Initial render
-    filterStories();
   </script>
 </BaseLayout>
 

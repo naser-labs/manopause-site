@@ -41,32 +41,31 @@ const { allTags, selectedTags = [] } = Astro.props;
     })}
   </div>
 
-  <script>
-    const checkboxes = document.querySelectorAll(
-      '[data-tag-filter]'
-    ) as NodeListOf<HTMLInputElement>;
-    const clearBtn = document.querySelector('[data-action="clear-filters"]');
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', () => {
+      const checkboxes = document.querySelectorAll('[data-tag-filter]');
+      const clearBtn = document.querySelector('[data-action="clear-filters"]');
 
-    function updateFilters() {
-      const selected = Array.from(checkboxes)
-        .filter((cb) => cb.checked)
-        .map((cb) => cb.value);
+      function updateFilters() {
+        const selected = Array.from(checkboxes)
+          .filter((cb) => cb.checked)
+          .map((cb) => cb.value);
 
-      // Dispatch custom event for parent to listen
-      window.dispatchEvent(
-        new CustomEvent('storiesFilterChanged', {
-          detail: { tags: selected },
-        })
-      );
-    }
+        window.dispatchEvent(
+          new CustomEvent('storiesFilterChanged', {
+            detail: { tags: selected },
+          })
+        );
+      }
 
-    checkboxes.forEach((checkbox) => {
-      checkbox.addEventListener('change', updateFilters);
-    });
+      checkboxes.forEach((checkbox) => {
+        checkbox.addEventListener('change', updateFilters);
+      });
 
-    clearBtn?.addEventListener('click', () => {
-      checkboxes.forEach((cb) => (cb.checked = false));
-      updateFilters();
+      clearBtn?.addEventListener('click', () => {
+        checkboxes.forEach((cb) => (cb.checked = false));
+        updateFilters();
+      });
     });
   </script>
 </div>
