@@ -37,6 +37,12 @@ const allTags = Array.from(
         <aside class="stories-sidebar">
           <StoryFilters allTags={allTags} selectedTags={[]} />
           <HelpBox />
+          <div class="checkin-cta">
+            <p class="eyebrow">Self-reflection</p>
+            <h3>Want to check in on your own relationship?</h3>
+            <p class="cta-copy">Take the Relationship Check-In to spot patterns in conflict, safety, and connection — without blame.</p>
+            <a class="btn btn-secondary" href="/learn/relationship-check-in">Relationship Check-In</a>
+          </div>
         </aside>
 
         <main class="stories-main">
@@ -67,6 +73,12 @@ const allTags = Array.from(
 
           <div id="no-results" class="no-results-message" hidden>
             <p>No stories match your search or filters. Try adjusting your criteria.</p>
+          </div>
+
+          <div class="bottom-cta">
+            <h3>Want to check in on your own relationship?</h3>
+            <p>Use the Relationship Check-In to reflect on patterns across emotional safety, conflict, boundaries, repair, and stress.</p>
+            <a class="btn btn-secondary" href="/learn/relationship-check-in">Relationship Check-In</a>
           </div>
         </main>
       </div>
@@ -251,6 +263,44 @@ const allTags = Array.from(
   .no-results-message p {
     margin: 0;
     font-size: 1rem;
+  }
+
+  .checkin-cta {
+    padding: 1rem;
+    border: 1px solid #e0ddd8;
+    border-radius: 12px;
+    background: #fafafa;
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .checkin-cta .eyebrow {
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.8rem;
+    color: #475569;
+  }
+
+  .checkin-cta h3 {
+    margin: 0;
+    color: #0f172a;
+    font-size: 1.05rem;
+  }
+
+  .checkin-cta .cta-copy {
+    margin: 0;
+    color: #475569;
+  }
+
+  .bottom-cta {
+    margin-top: 2rem;
+    padding: 1.25rem;
+    border: 1px solid #e0ddd8;
+    border-radius: 12px;
+    background: #f8fafc;
+    display: grid;
+    gap: 0.35rem;
   }
 
   @media (max-width: 1024px) {
