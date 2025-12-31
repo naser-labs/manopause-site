@@ -58,6 +58,15 @@ import SafetyCallout from '../components/SafetyCallout.astro';
         </a>
       </div>
 
+      <div class="relationship-checkin-card">
+        <div>
+          <p class="eyebrow">New</p>
+          <h3>Want to reflect on your relationship patterns?</h3>
+          <p class="text-muted">Take the Relationship Check-In to spot patterns in conflict, safety, and connection — without blame.</p>
+        </div>
+        <a class="btn btn-secondary" href="/learn/relationship-check-in">Relationship Check-In</a>
+      </div>
+
       <div class="not-sure-section">
         <h3>Not sure which to choose?</h3>
         <p>Both assessments cover similar topics but use gender-specific language and examples. If you're uncertain, either assessment will provide helpful insights. You can also explore our resources directly:</p>
@@ -162,7 +171,7 @@ import SafetyCallout from '../components/SafetyCallout.astro';
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: var(--space-lg);
-    margin-bottom: var(--space-3xl);
+    margin-bottom: var(--space-2xl);
   }
 
   .persona-card {
@@ -212,6 +221,36 @@ import SafetyCallout from '../components/SafetyCallout.astro';
     font-weight: 600;
     color: var(--color-primary);
     font-size: var(--text-base);
+  }
+
+  .relationship-checkin-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-alt);
+    margin-bottom: var(--space-3xl);
+    flex-wrap: wrap;
+  }
+
+  .relationship-checkin-card .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    margin: 0 0 var(--space-xs) 0;
+  }
+
+  .relationship-checkin-card h3 {
+    margin: 0 0 var(--space-xs) 0;
+  }
+
+  .relationship-checkin-card .text-muted {
+    margin: 0;
+    color: var(--color-text-light);
   }
 
   .not-sure-section {
@@ -315,28 +354,13 @@ import SafetyCallout from '../components/SafetyCallout.astro';
 
   /* Responsive adjustments */
   @media (max-width: 768px) {
-    .assessment-hero h1 {
-      font-size: var(--text-2xl);
-    }
-
-    .lead {
-      font-size: var(--text-base);
-    }
-
-    .persona-cards {
-      grid-template-columns: 1fr;
-    }
-
-    .path-cards {
-      grid-template-columns: 1fr;
-    }
-
-    .quick-links {
-      flex-direction: column;
-    }
-
-    .quick-link {
-      display: block;
-    }
+    .assessment-hero h1 { font-size: var(--text-2xl); }
+    .lead { font-size: var(--text-base); }
+    .persona-cards { grid-template-columns: 1fr; }
+    .path-cards { grid-template-columns: 1fr; }
+    .quick-links { flex-direction: column; }
+    .quick-link { display: block; }
+    .relationship-checkin-card { align-items: flex-start; }
+    .relationship-checkin-card .btn { width: 100%; text-align: center; }
   }
 </style>
