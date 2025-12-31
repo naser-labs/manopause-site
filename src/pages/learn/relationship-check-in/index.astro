@@ -130,6 +130,30 @@ import RelationshipCheckIn from '../../../components/relationship-check-in/Relat
   .intro-box p { margin-bottom: var(--space-sm); }
   .intro-box .small { color: var(--color-text-muted); }
 
+  /* Accessibility enhancements for the embedded check-in */
+  :global(.checkin .btn:focus-visible),
+  :global(.checkin .next-card:focus-visible) {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px rgba(45, 90, 71, 0.25);
+  }
+
+  :global(.checkin .option:focus-within) {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(45, 90, 71, 0.15);
+    background: #ffffff;
+  }
+
+  :global(.checkin .result-actions .btn),
+  :global(.checkin .nav-row .btn) {
+    min-height: 44px;
+  }
+
+  :global(.checkin .domain-card),
+  :global(.checkin .insight-card) {
+    border-color: #d6d1c9;
+  }
+
   @media (max-width: 768px) {
     .hero {
       padding: var(--space-2xl) 0 var(--space-xl);
