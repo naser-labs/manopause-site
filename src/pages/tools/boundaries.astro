@@ -131,6 +131,13 @@ import ScriptBlock from '../../components/ScriptBlock.astro';
   <div class="formula-box">
     <p><strong>"When [specific behavior], I feel/need [impact]. Going forward, I will [consequence]."</strong></p>
   </div>
+
+  <h2>Example Boundary Script</h2>
+  <p class="section-subtext">A calm, respectful way to express a boundary without escalating conflict.</p>
+  <ScriptBlock title="Example Boundary Script">
+    <p slot="script">"I want to be clear and respectful. When my decisions are questioned or dismissed, I feel undermined. I'm open to discussion, but I won't continue conversations where I'm spoken to with disrespect. I'm willing to work through this together."</p>
+  </ScriptBlock>
+  <p class="script-note">You can adjust the wording to fit your situation. The goal is clarity, not control.</p>
   
   <ScriptBlock title="Boundary Examples">
     <p slot="script">"When conversations turn into yelling, I can't engage productively. Going forward, I'm going to leave the room if that happens, and we can try again when things are calmer."</p>
@@ -236,27 +243,50 @@ import ScriptBlock from '../../components/ScriptBlock.astro';
     <strong>When boundaries increase danger:</strong> In situations involving intimidation, threats, or violence, announcing boundaries can trigger escalation. If you're in an unsafe relationship, work with a professional to develop a safety plan before setting limits. <a href="/get-help">Find resources here</a>.
   </SafetyCallout>
 
-  <h2>Common Boundaries in Relationships</h2>
-  
-  <ScriptBlock title="Privacy">
-    <p slot="script">"I need my phone and computer to be private. I'm happy to share things voluntarily, but I won't be okay with my devices being checked."</p>
-  </ScriptBlock>
+  <h2>Common Healthy Boundaries in Relationships</h2>
+  <p>Healthy boundaries are not punishments. They are guidelines for how we treat each other and protect mutual respect.</p>
 
-  <ScriptBlock title="Tone & Respect">
-    <p slot="script">"I need to be spoken to without yelling, insults, or contempt. When that happens, I'm going to disengage until we can be respectful."</p>
-  </ScriptBlock>
-
-  <ScriptBlock title="Accusations">
-    <p slot="script">"When I'm accused of things without evidence, I feel mistrusted and defensive. I need concerns brought to me as 'I noticed' or 'I'm worried about' rather than accusations."</p>
-  </ScriptBlock>
-
-  <ScriptBlock title="Time & Space">
-    <p slot="script">"I need time with friends/family that isn't questioned or monitored. I'll always be reachable for emergencies, but I need this independence respected."</p>
-  </ScriptBlock>
-
-  <ScriptBlock title="Children">
-    <p slot="script">"I won't continue adult arguments in front of the kids. If a conversation is escalating, I'm going to pause it until we're alone."</p>
-  </ScriptBlock>
+  <div class="boundary-groups">
+    <div class="boundary-group">
+      <h3>Communication Boundaries</h3>
+      <ul>
+        <li>"I won't continue conversations where I'm being insulted or mocked."</li>
+        <li>"I'm willing to talk about disagreements, but I expect respect."</li>
+        <li>"It's okay to pause a conversation if emotions escalate."</li>
+      </ul>
+    </div>
+    <div class="boundary-group">
+      <h3>Emotional Boundaries</h3>
+      <ul>
+        <li>"I'm responsible for my actions, not for managing someone else's emotions."</li>
+        <li>"I won't accept blame for feelings I didn't cause."</li>
+        <li>"I need emotional safety to stay engaged."</li>
+      </ul>
+    </div>
+    <div class="boundary-group">
+      <h3>Time &amp; Space Boundaries</h3>
+      <ul>
+        <li>"I'm allowed to take time to think before responding."</li>
+        <li>"I don't need permission to spend time with friends or family."</li>
+        <li>"Taking space is sometimes necessary to reset."</li>
+      </ul>
+    </div>
+    <div class="boundary-group">
+      <h3>Decision-Making Boundaries</h3>
+      <ul>
+        <li>"I'm open to input, but I expect my decisions to be respected."</li>
+        <li>"I won't justify every choice I make."</li>
+        <li>"Collaboration doesn't mean control."</li>
+      </ul>
+    </div>
+    <div class="boundary-group">
+      <h3>Consequence-Based Boundaries</h3>
+      <ul>
+        <li>"If a conversation becomes disrespectful, I will end it and revisit it later."</li>
+        <li>"If boundaries aren't respected, I'll take space to protect my well-being."</li>
+      </ul>
+    </div>
+  </div>
 
   <h2>Starting Small</h2>
   
@@ -428,6 +458,17 @@ import ScriptBlock from '../../components/ScriptBlock.astro';
     margin: 0;
     font-size: var(--text-lg);
   }
+
+  .section-subtext {
+    margin-top: var(--space-xs);
+    color: var(--color-text-light);
+  }
+
+  .script-note {
+    margin-top: var(--space-sm);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
   
   .delivery-tips {
     background: var(--color-bg-alt);
@@ -475,6 +516,30 @@ import ScriptBlock from '../../components/ScriptBlock.astro';
     color: var(--color-primary);
   }
   
+  .boundary-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--space-lg);
+    margin: var(--space-lg) 0 var(--space-xl);
+  }
+
+  .boundary-group {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+  }
+
+  .boundary-group h3 {
+    margin-top: 0;
+    color: var(--color-primary);
+  }
+
+  .boundary-group ul {
+    margin: 0;
+    padding-left: var(--space-lg);
+  }
+  
   .practice-list li {
     margin-bottom: var(--space-md);
   }
@@ -498,16 +563,4 @@ import ScriptBlock from '../../components/ScriptBlock.astro';
     margin: 0;
   }
   
-  .quick-reference li {
-    margin-bottom: var(--space-sm);
-    padding-left: var(--space-md);
-    position: relative;
-  }
-  
-  .quick-reference li::before {
-    content: "→";
-    position: absolute;
-    left: 0;
-    opacity: 0.7;
-  }
 </style>
