@@ -6,6 +6,7 @@ import ResultsSummary from '../../components/results/ResultsSummary.astro';
 import ThemeCards from '../../components/results/ThemeCards.astro';
 import NextSteps from '../../components/results/NextSteps.astro';
 import Resources from '../../components/results/Resources.astro';
+import { hasSteps, hasResources } from '../../lib/resultsVisibility';
 
 const sampleResponses = {
   q_es_1: 1,
@@ -38,6 +39,9 @@ try {
 } catch (err) {
   errorMessage = 'Unable to load results from the rules engine.';
 }
+
+const showSteps = hasSteps(payload);
+const showResources = hasResources(payload);
 ---
 
 <BaseLayout
@@ -67,10 +71,12 @@ try {
 
           <ThemeCards themes={payload.topThemes} />
 
-          <div class="actions-grid">
-            <NextSteps steps={payload.nextSteps} />
-            <Resources resources={payload.resources} />
-          </div>
+          {(showSteps || showResources) && (
+            <div class="actions-grid">
+              {showSteps && <NextSteps steps={payload.nextSteps} />}
+              {showResources && <Resources resources={payload.resources} />}
+            </div>
+          )}
 
           <p class="disclaimer">{payload.disclaimer}</p>
         </div>
