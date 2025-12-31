@@ -1,0 +1,79 @@
+---
+interface Resource {
+  label: string;
+  url: string;
+}
+
+interface Props {
+  resources: Resource[];
+}
+
+const { resources = [] } = Astro.props;
+---
+
+<section aria-labelledby="resources-heading" class="resources">
+  <div class="section-header">
+    <h3 id="resources-heading">Resources</h3>
+    <p class="helper">Links to learn, plan, and get support.</p>
+  </div>
+
+  {resources.length === 0 ? (
+    <p class="helper">
+      No specific resources matched. If you need support right now, visit <a href="/get-help">Get Help</a>.
+    </p>
+  ) : (
+    <ul class="resource-list">
+      {resources.map((resource) => {
+        const isExternal = resource.url.startsWith('http');
+        return (
+          <li>
+            <a
+              href={resource.url}
+              target={isExternal ? '_blank' : undefined}
+              rel={isExternal ? 'noopener noreferrer' : undefined}
+              class="resource-card"
+            >
+              <span class="label">{resource.label}</span>
+              <span aria-hidden="true" class="arrow">→</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  )}
+</section>
+
+<style>
+  .resources { display: grid; gap: var(--space-md); }
+  .section-header h3 { margin: 0; }
+  .helper { margin: 0; color: var(--color-text-light); }
+  .resource-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-sm);
+  }
+  .resource-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border-light);
+    background: var(--color-bg-card);
+    text-decoration: none;
+    color: var(--color-text);
+    transition: transform 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
+  }
+  .resource-card:hover,
+  .resource-card:focus-visible {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+    border-color: var(--color-border);
+    outline: none;
+  }
+  .label { font-weight: 600; font-size: var(--text-base); }
+  .arrow { font-size: var(--text-lg); color: var(--color-text-muted); }
+</style>
