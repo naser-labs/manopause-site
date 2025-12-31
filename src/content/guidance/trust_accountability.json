@@ -1,0 +1,36 @@
+{
+  "themeId": "trust_accountability",
+  "displayName": "Trust & Accountability",
+  "severityBands": {
+    "low": {
+      "summaryText": "Trust wavers at times. Clarify expectations and make small accountability habits visible.",
+      "actions": [
+        { "title": "Micro-agreements", "body": "Set one small commitment per day and confirm when done.", "timeHorizon": "today" },
+        { "title": "Use facts-first", "body": "Start concerns with observations, not accusations ("I noticed...", "I’m concerned...").", "timeHorizon": "today" }
+      ],
+      "resources": [
+        { "label": "Accountability basics", "url": "/tools/documentation" }
+      ]
+    },
+    "moderate": {
+      "summaryText": "Follow-through and repair are inconsistent. Standardize how issues are raised and closed.",
+      "actions": [
+        { "title": "Issue log", "body": "Track issues with owner, next step, and due date. Close the loop explicitly.", "timeHorizon": "this week" },
+        { "title": "Repair script", "body": "Use a 3-part repair: name the impact, own your part, state the fix.", "timeHorizon": "today" }
+      ],
+      "resources": [
+        { "label": "Repair and follow-through", "url": "/learn/patterns" }
+      ]
+    },
+    "high": {
+      "summaryText": "Trust is frequently broken. Keep interactions documented and focus on specific, time-bound repair steps.",
+      "actions": [
+        { "title": "Document agreements", "body": "Write agreements down and restate them before ending a discussion.", "timeHorizon": "today" },
+        { "title": "Proof of follow-through", "body": "Share visible proof when commitments are met; keep scope small.", "timeHorizon": "this week" }
+      ],
+      "resources": [
+        { "label": "When trust is low", "url": "/tools/documentation" }
+      ]
+    }
+  }
+}
