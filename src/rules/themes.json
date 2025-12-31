@@ -1,0 +1,10 @@
+{
+  "themes": [
+    { "id": "communication_respect", "displayName": "Respectful Communication", "guidance": "communication_respect.json" },
+    { "id": "emotional_safety", "displayName": "Emotional Safety", "guidance": "emotional_safety.json" },
+    { "id": "autonomy_space", "displayName": "Autonomy & Space", "guidance": "autonomy_space.json" },
+    { "id": "trust_accountability", "displayName": "Trust & Accountability", "guidance": "trust_accountability.json" },
+    { "id": "conflict_skills", "displayName": "Calm Conflict Skills", "guidance": "conflict_skills.json" },
+    { "id": "safety_crisis", "displayName": "Safety First", "guidance": "safety_crisis.json" }
+  ]
+}
