@@ -176,7 +176,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="quick-start-box">
         <h2>Not sure where to start?</h2>
         <p>Our guided triage takes 2-3 minutes and helps you identify what's happening, assess intensity, and get a personalized 24-hour plan with specific scripts and boundaries.</p>
-        <a href="/start-here" class="btn btn-primary btn-lg">Take the Guided Assessment</a>
+        <div class="quick-start-actions">
+          <a href="/start-here" class="btn btn-primary btn-lg">Take the Guided Assessment</a>
+          <a href="/learn/relationship-check-in" class="btn btn-secondary btn-lg">Relationship Check-In</a>
+        </div>
       </div>
     </div>
   </section>
@@ -378,12 +381,29 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     margin: 0 auto var(--space-xl);
   }
   
+  .quick-start-actions {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
   .quick-start-box .btn {
+    border: none;
+  }
+
+  .quick-start-box .btn-secondary {
+    background-color: white;
+    color: var(--color-primary-dark);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+  }
+  
+  .quick-start-box .btn-primary {
     background-color: white;
     color: var(--color-primary-dark);
   }
   
-  .quick-start-box .btn:hover {
+  .quick-start-box .btn-primary:hover {
     background-color: var(--color-bg);
   }
   
