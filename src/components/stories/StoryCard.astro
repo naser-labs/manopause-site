@@ -22,146 +22,116 @@ const {
 } = Astro.props;
 ---
 
-<article class="story-card" id={`story-${id}`} data-story-id={id}>
+<article class="story-card" data-story-id={id}>
   <header class="story-header">
     <span class="pattern-label">{patternLabel}</span>
-    <h3>{title}</h3>
+    <h2 class="story-title">{title}</h2>
     <p class="who-it-affects">{whoItCanHappenTo}</p>
   </header>
 
   <div class="story-content">
     <!-- What It Looks Like -->
-    <section class="content-section">
-      <button
-        class="section-trigger"
-        aria-expanded="false"
-        aria-controls={`what-${id}`}
-      >
+    <details class="content-section">
+      <summary class="section-trigger">
         <span class="trigger-label">What It Looks Like</span>
         <span class="trigger-icon" aria-hidden="true">+</span>
-      </button>
-      <div class="section-body" id={`what-${id}`} hidden>
+      </summary>
+      <div class="section-body">
         <div class="section-text">{whatItLooksLike}</div>
       </div>
-    </section>
+    </details>
 
     <!-- Red Flags -->
-    <section class="content-section">
-      <button
-        class="section-trigger"
-        aria-expanded="false"
-        aria-controls={`flags-${id}`}
-      >
+    <details class="content-section">
+      <summary class="section-trigger">
         <span class="trigger-label">Red Flags</span>
         <span class="trigger-icon" aria-hidden="true">+</span>
-      </button>
-      <div class="section-body" id={`flags-${id}`} hidden>
+      </summary>
+      <div class="section-body">
         <ul class="red-flags-list">
           {redFlags.map((flag) => (
             <li>{flag}</li>
           ))}
         </ul>
       </div>
-    </section>
+    </details>
 
     <!-- What Helps -->
-    <section class="content-section">
-      <button
-        class="section-trigger"
-        aria-expanded="false"
-        aria-controls={`helps-${id}`}
-      >
+    <details class="content-section">
+      <summary class="section-trigger">
         <span class="trigger-label">What Helps</span>
         <span class="trigger-icon" aria-hidden="true">+</span>
-      </button>
-      <div class="section-body" id={`helps-${id}`} hidden>
+      </summary>
+      <div class="section-body">
         <ul class="helps-list">
           {whatHelps.map((help) => (
             <li>{help}</li>
           ))}
         </ul>
       </div>
-    </section>
+    </details>
 
     {safetyNote && (
-      <section class="content-section safety-section">
+      <div class="safety-section">
         <div class="safety-note">
           <strong>Safety Note:</strong> {safetyNote}
         </div>
-      </section>
+      </div>
     )}
   </div>
-
-  <script define:vars={{ storyId: id }}>
-    document.addEventListener('DOMContentLoaded', () => {
-      const card = document.querySelector(`#story-${storyId}`);
-      if (card) {
-        const triggers = card.querySelectorAll('.section-trigger');
-        triggers.forEach((trigger) => {
-          trigger.addEventListener('click', function () {
-            const isExpanded = this.getAttribute('aria-expanded') === 'true';
-            const controlsId = this.getAttribute('aria-controls');
-            const body = document.getElementById(controlsId || '');
-
-            if (body) {
-              body.hidden = isExpanded;
-              this.setAttribute('aria-expanded', String(!isExpanded));
-              const icon = this.querySelector('.trigger-icon');
-              if (icon) {
-                icon.textContent = isExpanded ? '+' : '−';
-              }
-            }
-          });
-        });
-      }
-    });
-  </script>
 </article>
 
 <style>
   .story-card {
-    background: var(--color-bg-card);
-    border: 1px solid var(--color-border-light);
-    border-radius: var(--radius-lg);
-    padding: var(--space-lg);
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 1.5rem;
     display: grid;
-    gap: var(--space-lg);
+    gap: 1.25rem;
+    transition: box-shadow 200ms ease;
+  }
+
+  .story-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   }
 
   .story-header {
     display: grid;
-    gap: var(--space-xs);
+    gap: 0.5rem;
   }
 
   .pattern-label {
-    font-size: var(--text-xs);
+    font-size: 0.75rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--color-text-muted);
+    color: #64748b;
     font-weight: 700;
   }
 
-  .story-header h3 {
+  .story-title {
     margin: 0;
-    font-size: var(--text-lg);
-    color: #1f2937;
+    font-size: 1.25rem;
+    color: #0f172a;
+    font-weight: 600;
+    line-height: 1.4;
   }
 
   .who-it-affects {
     margin: 0;
-    font-size: var(--text-sm);
-    color: var(--color-text-light);
+    font-size: 0.875rem;
+    color: #475569;
     font-style: italic;
   }
 
   .story-content {
     display: grid;
-    gap: var(--space-md);
+    gap: 1rem;
   }
 
   .content-section {
-    border-top: 1px solid var(--color-border-light);
-    padding-top: var(--space-md);
+    border-top: 1px solid #e2e8f0;
+    padding-top: 1rem;
   }
 
   .content-section:first-child {
@@ -170,20 +140,22 @@ const {
   }
 
   .section-trigger {
-    background: none;
-    border: none;
-    padding: 0;
+    cursor: pointer;
     width: 100%;
     text-align: left;
-    cursor: pointer;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: var(--space-md);
+    gap: 1rem;
     font-weight: 600;
-    color: #1f2937;
-    font-size: var(--text-base);
+    color: #1e293b;
+    font-size: 1rem;
     transition: color 120ms ease;
+    list-style: none;
+  }
+
+  .section-trigger::-webkit-details-marker {
+    display: none;
   }
 
   .section-trigger:hover {
@@ -193,6 +165,7 @@ const {
   .section-trigger:focus {
     outline: 2px solid #7c3aed;
     outline-offset: 2px;
+    border-radius: 4px;
   }
 
   .trigger-label {
@@ -205,19 +178,25 @@ const {
     justify-content: center;
     width: 1.5rem;
     height: 1.5rem;
-    background: var(--color-bg-alt);
+    background: #f1f5f9;
     border-radius: 4px;
     font-weight: bold;
     color: #7c3aed;
     flex-shrink: 0;
+    transition: transform 150ms ease;
+  }
+
+  details[open] .trigger-icon {
+    content: '−';
+    transform: rotate(45deg);
   }
 
   .section-body {
-    padding-top: var(--space-md);
+    padding-top: 1rem;
   }
 
   .section-text {
-    color: var(--color-text-light);
+    color: #334155;
     line-height: 1.65;
     white-space: pre-wrap;
   }
@@ -228,14 +207,14 @@ const {
     padding: 0;
     margin: 0;
     display: grid;
-    gap: var(--space-sm);
+    gap: 0.75rem;
   }
 
   .red-flags-list li,
   .helps-list li {
     padding-left: 1.5rem;
     position: relative;
-    color: var(--color-text-light);
+    color: #334155;
     line-height: 1.6;
   }
 
@@ -256,27 +235,31 @@ const {
   }
 
   .safety-section {
-    border-top: 2px solid #f97316;
-    padding-top: var(--space-md);
-    background: #fef3c7;
-    padding: var(--space-md);
-    border-radius: var(--radius-md);
     border-top: none;
+    padding-top: 0;
+    background: #fef3c7;
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 4px solid #f97316;
   }
 
   .safety-note {
     color: #92400e;
-    font-size: var(--text-sm);
+    font-size: 0.875rem;
     line-height: 1.6;
+  }
+
+  .safety-note strong {
+    color: #78350f;
   }
 
   @media (max-width: 640px) {
     .story-card {
-      padding: var(--space-md);
+      padding: 1rem;
     }
 
-    .story-header h3 {
-      font-size: var(--text-base);
+    .story-title {
+      font-size: 1.125rem;
     }
   }
 </style>
