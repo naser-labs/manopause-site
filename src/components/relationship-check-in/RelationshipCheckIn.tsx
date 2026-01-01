@@ -472,15 +472,25 @@ const RelationshipCheckIn: React.FC = () => {
         :global(.checkin h2),
         :global(.checkin h3),
         :global(.checkin h4) {
-          color: #020617;
+          color: #0f1720;
           font-weight: 700;
         }
 
         .results h3,
         .insights h4,
         .next-steps h4 {
-          color: #020617;
+          color: #0f1720;
           font-weight: 700;
+        }
+
+        .results p,
+        .insight-title,
+        .insight-copy,
+        .answered,
+        .domain-desc,
+        .helper,
+        .helper-text {
+          color: #334155;
         }
 
         .results a {
@@ -601,69 +611,67 @@ const RelationshipCheckIn: React.FC = () => {
           .meta-row { flex-direction: column; align-items: flex-start; }
         }
 
-        @media (prefers-color-scheme: dark) {
-          .results {
-            background: #0b1220;
-            border-color: #334155;
-            color: #cbd5e1;
-          }
-
-          :global(.checkin h2),
-          :global(.checkin h3),
-          :global(.checkin h4),
-          .results h3,
-          .insights h4,
-          .next-steps h4 {
-            color: #f8fafc;
-          }
-
-          .helper,
-          .helper-text,
-          .results p,
-          .insight-title,
-          .insight-copy,
-          .answered,
-          .domain-desc {
-            color: #e2e8f0;
-          }
-
-          .results a {
-            color: #e2e8f0;
-          }
-
-          .domain-card {
-            background: #111827;
-            border-color: #1f2937;
-            color: #e5e7eb;
-          }
-
-          .score { color: #c7f9cc; }
-          .bar { background: #1f2937; }
-          .bar-fill { background: linear-gradient(90deg, #fbbf24 0%, #34d399 100%); }
-
-          .insight-card {
-            background: #111827;
-            border-color: #1f2937;
-            color: #e5e7eb;
-          }
-
-          .insight-card .dot { background: #34d399; }
-          .insight-card.elevated .dot { background: #fbbf24; }
-          .insight-card.high .dot { background: #fb7185; }
-
-          .safety-callout {
-            background: #3f1d1b;
-            border-color: #fb7185;
-            color: #fee2e2;
-          }
-
-          .next-card {
-            background: #0f1720;
-            border-color: #1f2937;
-            color: #f8fafc;
-          }
-          .next-card:hover { border-color: #34d399; }
+        :global(.dark .checkin .results) {
+          background: #0b1220;
+          border-color: #334155;
+          color: #cbd5e1;
         }
+
+        :global(.dark .checkin h2),
+        :global(.dark .checkin h3),
+        :global(.dark .checkin h4),
+        :global(.dark .checkin .results h3),
+        :global(.dark .checkin .insights h4),
+        :global(.dark .checkin .next-steps h4) {
+          color: #f8fafc;
+        }
+
+        :global(.dark .checkin .helper),
+        :global(.dark .checkin .helper-text),
+        :global(.dark .checkin .results p),
+        :global(.dark .checkin .insight-title),
+        :global(.dark .checkin .insight-copy),
+        :global(.dark .checkin .answered),
+        :global(.dark .checkin .domain-desc) {
+          color: #e2e8f0;
+        }
+
+        :global(.dark .checkin .results a) {
+          color: #e2e8f0;
+        }
+
+        :global(.dark .checkin .domain-card) {
+          background: #111827;
+          border-color: #1f2937;
+          color: #e5e7eb;
+        }
+
+        :global(.dark .checkin .score) { color: #c7f9cc; }
+        :global(.dark .checkin .bar) { background: #1f2937; }
+        :global(.dark .checkin .bar-fill) { background: linear-gradient(90deg, #fbbf24 0%, #34d399 100%); }
+
+        :global(.dark .checkin .insight-card) {
+          background: #111827;
+          border-color: #1f2937;
+          color: #e5e7eb;
+        }
+
+        :global(.dark .checkin .insight-card .dot) { background: #34d399; }
+        :global(.dark .checkin .insight-card.elevated .dot) { background: #fbbf24; }
+        :global(.dark .checkin .insight-card.high .dot) { background: #fb7185; }
+
+        :global(.dark .checkin .safety-callout) {
+          background: #3f1d1b;
+          border-color: #fb7185;
+          color: #fee2e2;
+        }
+
+        :global(.dark .checkin .next-card) {
+          background: #0f1720;
+          border-color: #1f2937;
+          color: #f8fafc;
+        }
+        :global(.dark .checkin .next-card:hover) { border-color: #34d399; }
 
         @media print {
           .no-print, .btn { display: none !important; }
