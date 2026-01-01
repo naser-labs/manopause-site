@@ -10,14 +10,14 @@
 // ============================================================================
 
 // app/assessment/page.tsx
-import { MLRAPage } from '@/components/assessment/MLRAPage';
+import MLRAPage from '@/components/assessment/MLRAPage';
 
 export const metadata = {
   title: 'Men\'s Life & Relationship Assessment',
   description: 'Take a free, anonymous assessment of your wellbeing, identity, and relationships.',
 };
 
-export default function AssessmentPage() {
+export function AssessmentPage() {
   return (
     <main>
       <MLRAPage
@@ -380,5 +380,3 @@ export function AssessmentWithErrorHandling() {
     </div>
   );
 }
-
-export default MLRAPage;

@@ -460,7 +460,7 @@ const RelationshipCheckIn: React.FC = () => {
 
         .results {
           background: #ffffff;
-          border: 1px solid #e0ddd8;
+          border: 1px solid #d6d1c9;
           border-radius: 14px;
           padding: 1.25rem;
           display: grid;
@@ -468,19 +468,18 @@ const RelationshipCheckIn: React.FC = () => {
           line-height: 1.6;
         }
 
-        .results h3,
-        .insights h4,
-        .next-steps h4 {
-          color: #0f1720;
+        :global(.checkin h2),
+        :global(.checkin h3),
+        :global(.checkin h4) {
+          color: #020617;
           font-weight: 700;
         }
 
-        @media (prefers-color-scheme: dark) {
-          .results h3,
-          .insights h4,
-          .next-steps h4 {
-            color: #f8fafc;
-          }
+        .results h3,
+        .insights h4,
+        .next-steps h4 {
+          color: #020617;
+          font-weight: 700;
         }
 
         .results-header {
@@ -593,6 +592,65 @@ const RelationshipCheckIn: React.FC = () => {
           .result-actions { width: 100%; }
           .result-actions .btn { width: 100%; }
           .meta-row { flex-direction: column; align-items: flex-start; }
+        }
+
+        @media (prefers-color-scheme: dark) {
+          .results {
+            background: #0f1720;
+            border-color: #1f2937;
+          }
+
+          :global(.dark .checkin h2),
+          :global(.dark .checkin h3),
+          :global(.dark .checkin h4),
+          .results h3,
+          .insights h4,
+          .next-steps h4 {
+            color: #f8fafc;
+          }
+
+          .helper,
+          .helper-text,
+          .results p,
+          .insight-title,
+          .insight-copy,
+          .answered,
+          .domain-desc {
+            color: #e5e7eb;
+          }
+
+          .domain-card {
+            background: #111827;
+            border-color: #1f2937;
+            color: #e5e7eb;
+          }
+
+          .score { color: #c7f9cc; }
+          .bar { background: #1f2937; }
+          .bar-fill { background: linear-gradient(90deg, #fbbf24 0%, #34d399 100%); }
+
+          .insight-card {
+            background: #111827;
+            border-color: #1f2937;
+            color: #e5e7eb;
+          }
+
+          .insight-card .dot { background: #34d399; }
+          .insight-card.elevated .dot { background: #fbbf24; }
+          .insight-card.high .dot { background: #fb7185; }
+
+          .safety-callout {
+            background: #3f1d1b;
+            border-color: #fb7185;
+            color: #fee2e2;
+          }
+
+          .next-card {
+            background: #0f1720;
+            border-color: #1f2937;
+            color: #f8fafc;
+          }
+          .next-card:hover { border-color: #34d399; }
         }
 
         @media print {
