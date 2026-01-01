@@ -468,6 +468,21 @@ const RelationshipCheckIn: React.FC = () => {
           line-height: 1.6;
         }
 
+        .results h3,
+        .insights h4,
+        .next-steps h4 {
+          color: #0f1720;
+          font-weight: 700;
+        }
+
+        @media (prefers-color-scheme: dark) {
+          .results h3,
+          .insights h4,
+          .next-steps h4 {
+            color: #f8fafc;
+          }
+        }
+
         .results-header {
           display: flex;
           justify-content: space-between;
