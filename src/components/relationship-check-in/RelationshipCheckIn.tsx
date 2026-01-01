@@ -355,20 +355,37 @@ const RelationshipCheckIn: React.FC = () => {
           align-items: center;
           gap: 0.5rem;
           padding: 0.75rem 0.85rem;
-          border: 1px solid #e0ddd8;
+          border: 1px solid #d1cbc3;
           border-radius: 10px;
-          background: #fafafa;
-          color: #1f2f2a;
+          background: #ffffff;
+          color: #0f1720;
+          transition: border-color 120ms ease, box-shadow 120ms ease, background 120ms ease;
+        }
+
+        .option:hover {
+          border-color: #2d5a47;
+          background: #f6f9f7;
+        }
+
+        .option:focus-within {
+          border-color: #2d5a47;
+          box-shadow: 0 0 0 3px rgba(45, 90, 71, 0.2);
+          background: #f6f9f7;
         }
 
         .option input {
           accent-color: #2d5a47;
         }
 
+        .option input:checked + span {
+          font-weight: 700;
+          color: #0b141c;
+        }
+
         .option-skip {
           background: #f5f4f1;
           border-style: dashed;
-          color: #2c3e3a;
+          color: #1f2f2a;
         }
 
         .nav-row {
