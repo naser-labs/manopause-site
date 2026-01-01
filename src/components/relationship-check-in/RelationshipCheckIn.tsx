@@ -460,12 +460,13 @@ const RelationshipCheckIn: React.FC = () => {
 
         .results {
           background: #ffffff;
-          border: 1px solid #d6d1c9;
+          border: 1px solid #e5e7eb;
           border-radius: 14px;
           padding: 1.25rem;
           display: grid;
           gap: 1rem;
           line-height: 1.6;
+          color: #334155;
         }
 
         :global(.checkin h2),
@@ -480,6 +481,12 @@ const RelationshipCheckIn: React.FC = () => {
         .next-steps h4 {
           color: #020617;
           font-weight: 700;
+        }
+
+        .results a {
+          color: #0f1720;
+          text-decoration: underline;
+          text-underline-offset: 3px;
         }
 
         .results-header {
@@ -596,13 +603,14 @@ const RelationshipCheckIn: React.FC = () => {
 
         @media (prefers-color-scheme: dark) {
           .results {
-            background: #0f1720;
-            border-color: #1f2937;
+            background: #0b1220;
+            border-color: #334155;
+            color: #cbd5e1;
           }
 
-          :global(.dark .checkin h2),
-          :global(.dark .checkin h3),
-          :global(.dark .checkin h4),
+          :global(.checkin h2),
+          :global(.checkin h3),
+          :global(.checkin h4),
           .results h3,
           .insights h4,
           .next-steps h4 {
@@ -616,7 +624,11 @@ const RelationshipCheckIn: React.FC = () => {
           .insight-copy,
           .answered,
           .domain-desc {
-            color: #e5e7eb;
+            color: #e2e8f0;
+          }
+
+          .results a {
+            color: #e2e8f0;
           }
 
           .domain-card {
