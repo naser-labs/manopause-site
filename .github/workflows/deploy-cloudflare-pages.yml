@@ -1,0 +1,79 @@
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+# Minimal permissions following least-privilege principle
+permissions:
+  contents: read
+  deployments: write # Required for Cloudflare Pages deployment
+
+# Configuration variables - customize these for your project
+env:
+  PROJECT_NAME: manopause
+  NODE_VERSION: '20'
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    name: Build and Deploy to Cloudflare Pages
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+      
+      - name: Install dependencies
+        run: npm ci
+      
+      - name: Build Astro site
+        run: npm run build
+        env:
+          NODE_ENV: production
+      
+      - name: Verify build output
+        run: |
+          if [ ! -f "dist/index.html" ]; then
+            echo "❌ ERROR: Build failed - dist/index.html not found"
+            echo "Expected build output in 'dist/' directory"
+            echo "Contents of current directory:"
+            ls -la
+            if [ -d "dist" ]; then
+              echo "Contents of dist/:"
+              ls -la dist/
+            fi
+            exit 1
+          fi
+          echo "✅ Build verification passed - dist/index.html exists"
+          echo "Build output summary:"
+          du -sh dist/
+          echo "Total files in dist:"
+          find dist -type f | wc -l
+      
+      - name: Deploy to Cloudflare Pages
+        id: deploy-cloudflare
+        uses: cloudflare/pages-action@v1
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          projectName: ${{ env.PROJECT_NAME }}
+          directory: dist
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          # Use branch name for environment (main -> production)
+          branch: ${{ github.ref_name }}
+      
+      - name: Deployment summary
+        run: |
+          echo "🚀 Deployment completed successfully!"
+          echo "Project: ${{ env.PROJECT_NAME }}"
+          echo "Environment: ${{ steps.deploy-cloudflare.outputs.environment }}"
+          echo "URL: ${{ steps.deploy-cloudflare.outputs.url }}"
+          echo "Alias: ${{ steps.deploy-cloudflare.outputs.alias }}"
