@@ -1,0 +1,87 @@
+name: Deploy to Azure Static Web Apps
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+    branches:
+      - main
+  workflow_dispatch:
+
+# Minimal permissions following least-privilege principle
+permissions:
+  contents: read
+  pull-requests: write # Required for PR preview environment comments
+
+jobs:
+  build-and-deploy:
+    # Skip deployment on PR close events (cleanup happens automatically)
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.action != 'closed')
+    runs-on: ubuntu-latest
+    name: Build and Deploy
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          submodules: false
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      
+      - name: Install dependencies
+        run: npm ci
+      
+      - name: Build Astro site
+        run: npm run build
+        env:
+          NODE_ENV: production
+      
+      - name: Verify build output
+        run: |
+          if [ ! -f "dist/index.html" ]; then
+            echo "❌ ERROR: Build failed - dist/index.html not found"
+            echo "Expected build output in 'dist/' directory"
+            echo "Contents of current directory:"
+            ls -la
+            if [ -d "dist" ]; then
+              echo "Contents of dist/:"
+              ls -la dist/
+            fi
+            exit 1
+          fi
+          echo "✅ Build verification passed - dist/index.html exists"
+          echo "Build output size:"
+          du -sh dist/
+      
+      - name: Deploy to Azure Static Web Apps
+        id: deploy-swa
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_SWA_API_TOKEN }}
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          action: "upload"
+          app_location: "/" # Root of the repo
+          output_location: "dist" # Astro build output
+          skip_app_build: true # We already built in previous step
+          skip_api_build: true # No API functions
+
+  close-pull-request:
+    # Cleanup PR preview environment when PR is closed
+    if: github.event_name == 'pull_request' && github.event.action == 'closed'
+    runs-on: ubuntu-latest
+    name: Close Pull Request
+    permissions:
+      pull-requests: write
+    
+    steps:
+      - name: Close Azure Static Web Apps PR environment
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_SWA_API_TOKEN }}
+          action: "close"
