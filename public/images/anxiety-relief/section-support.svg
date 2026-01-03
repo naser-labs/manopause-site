@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Hands cupping a calm light</title>
+  <desc id="desc">Abstract hands gently holding a soft glowing sphere.</desc>
+  <defs>
+    <radialGradient id="light" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#f6f3ff" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#d9edf5" stop-opacity="0.2" />
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="#f5f9fb" />
+  <circle cx="800" cy="440" r="220" fill="url(#light)" />
+  <path d="M620 520 Q700 460 780 490 Q860 520 940 490 Q1020 460 1080 520" fill="none" stroke="#bcdde5" stroke-width="38" stroke-linecap="round" />
+  <path d="M640 560 Q740 620 820 600 Q900 580 1000 560" fill="none" stroke="#a6cfd8" stroke-width="34" stroke-linecap="round" opacity="0.9" />
+  <circle cx="800" cy="460" r="90" fill="#d6e9f8" opacity="0.65" />
+  <circle cx="800" cy="460" r="60" fill="#c9e0f3" opacity="0.6" />
+</svg>

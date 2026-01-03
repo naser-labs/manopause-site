@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const heroAlt = 'Rounded steps moving forward in calm, clear layers.';
+const supportAlt = 'Simple, organized shapes laid out neatly like helpful tools.';
+const guidanceAlt = 'A softly glowing path curving forward, guiding the way.';
+---
+
+<BaseLayout 
+  title="Guidance & Tools" 
+  description="Clear, gentle resources and exercises you can use without pressure."
+>
+  <section class="hero">
+    <div class="container container-content hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Clarity • Structure • Ease</p>
+        <h1>Small, steady steps you can choose.</h1>
+        <p class="lead">A calm toolkit of practices, templates, and scripts—organized so you can pick only what you need right now.</p>
+        <ul class="calm-list">
+          <li>Short, printable guides you can save or share discreetly.</li>
+          <li>Plain-language scripts for hard conversations and boundary setting.</li>
+          <li>Step-by-step safety and grounding tools you can pace yourself with.</li>
+        </ul>
+      </div>
+      <div class="hero-media">
+        <picture>
+          <!-- TODO: replace hero.webp with generated asset -->
+          <source srcset="/images/guidance-tools/hero.webp" type="image/webp" />
+          <img src="/images/guidance-tools/hero.svg" alt={heroAlt} loading="lazy" decoding="async" />
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-soft">
+    <div class="container container-content content-grid">
+      <div class="visual">
+        <picture>
+          <!-- TODO: replace section-support.webp with generated asset -->
+          <source srcset="/images/guidance-tools/section-support.webp" type="image/webp" />
+          <img src="/images/guidance-tools/section-support.svg" alt={supportAlt} loading="lazy" decoding="async" />
+        </picture>
+      </div>
+      <div class="copy">
+        <p class="eyebrow">Organized resources</p>
+        <h2>Find just the tool you need.</h2>
+        <p>Everything is grouped by goal—de-escalation, planning, talking points—so you can move calmly through one piece at a time.</p>
+        <ul class="calm-list">
+          <li>Downloadable checklists with discreet titles.</li>
+          <li>Copy-paste scripts for reaching out to friends, family, or providers.</li>
+          <li>Decision aids with no jargon and clear next steps.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container-content content-grid reverse">
+      <div class="copy">
+        <p class="eyebrow">Guided pacing</p>
+        <h2>Move forward without urgency.</h2>
+        <p>Set a calm tempo—one small action today, another later. The goal is steadiness, not speed.</p>
+        <ul class="calm-list">
+          <li>Create a “next-three” list: one tiny action, one supportive reach-out, one rest.</li>
+          <li>Pair each task with a regulating pause—slow breaths, stretch, sip water.</li>
+          <li>Save resources offline in case you need them without connectivity.</li>
+        </ul>
+      </div>
+      <div class="visual">
+        <picture>
+          <!-- TODO: replace section-guidance.webp with generated asset -->
+          <source srcset="/images/guidance-tools/section-guidance.webp" type="image/webp" />
+          <img src="/images/guidance-tools/section-guidance.svg" alt={guidanceAlt} loading="lazy" decoding="async" />
+        </picture>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    background: linear-gradient(150deg, var(--color-bg-alt) 0%, var(--color-bg) 100%);
+    padding: var(--space-3xl) 0;
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-xl);
+    align-items: center;
+  }
+
+  .hero-copy h1 { margin: var(--space-sm) 0; font-size: var(--text-3xl); }
+  .hero-copy .lead { color: var(--color-text-light); margin-bottom: var(--space-md); }
+
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: var(--text-xs);
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+
+  .calm-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-sm);
+  }
+
+  .calm-list li {
+    padding: var(--space-sm);
+    border-radius: var(--radius-md);
+    background: rgba(15, 23, 42, 0.03);
+    border: 1px solid var(--color-border-light);
+  }
+
+  .hero-media picture,
+  .visual picture {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .hero-media img,
+  .visual img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .section { padding: var(--space-2xl) 0; }
+
+  .bg-soft { background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); }
+
+  .content-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-xl);
+    align-items: center;
+  }
+
+  .content-grid.reverse { direction: rtl; }
+  .content-grid.reverse .copy,
+  .content-grid.reverse .visual { direction: ltr; }
+
+  @media (max-width: 768px) {
+    .hero { padding: var(--space-2xl) 0; }
+    .hero-copy h1 { font-size: var(--text-2xl); }
+  }
+</style>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Flowing ribbons like breath</title>
+  <desc id="desc">Layered ribbons suggesting slow, steady breathing.</desc>
+  <defs>
+    <linearGradient id="ribbon1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d7e6ff" />
+      <stop offset="100%" stop-color="#c7d9f2" />
+    </linearGradient>
+    <linearGradient id="ribbon2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#cde8e0" />
+      <stop offset="100%" stop-color="#b5d8ce" />
+    </linearGradient>
+    <linearGradient id="ribbon3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e3d8ff" />
+      <stop offset="100%" stop-color="#d8c7ff" />
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="#f6f9fb" />
+  <path d="M-40 360 C220 280, 480 360, 760 340 C1040 320, 1260 240, 1660 320 L1660 440 C1260 360, 1040 460, 760 440 C480 420, 220 520, -40 440 Z" fill="url(#ribbon1)" opacity="0.75" />
+  <path d="M-20 470 C240 410, 520 470, 780 460 C1060 450, 1280 400, 1660 430 L1660 560 C1280 520, 1060 600, 780 580 C520 560, 240 640, -20 560 Z" fill="url(#ribbon2)" opacity="0.7" />
+  <path d="M-60 570 C240 510, 520 590, 820 560 C1120 530, 1320 500, 1680 520 L1680 660 C1320 630, 1120 700, 820 680 C520 660, 240 740, -60 660 Z" fill="url(#ribbon3)" opacity="0.65" />
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Calm outline with heart light</title>
+  <desc id="desc">Abstract figure holding near the heart with soft radiating light.</desc>
+  <defs>
+    <radialGradient id="halo" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#f6f0ff" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#e3e9ff" stop-opacity="0.1" />
+    </radialGradient>
+    <linearGradient id="figure" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d9d8ff" />
+      <stop offset="100%" stop-color="#bfe0eb" />
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="#f4f6fb" />
+  <circle cx="800" cy="450" r="360" fill="url(#halo)" />
+  <path d="M780 640 Q720 600 700 540 Q660 440 700 360 Q760 260 850 260 Q930 260 980 320 Q1040 400 1010 500 Q980 590 900 640 Q860 670 820 680 Q800 684 780 640 Z" fill="url(#figure)" opacity="0.92" />
+  <path d="M820 500 C780 520 760 560 780 600 C800 640 860 640 900 600 C940 560 920 520 880 500 C850 488 840 488 820 500 Z" fill="#f8f2ff" opacity="0.9" />
+  <circle cx="840" cy="520" r="42" fill="#e8d8ff" opacity="0.9" />
+  <circle cx="820" cy="520" r="22" fill="#f2e7ff" />
+  <circle cx="860" cy="520" r="22" fill="#d7f0f0" />
+</svg>

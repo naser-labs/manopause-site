@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Gentle supportive circle</title>
+  <desc id="desc">Overlapping translucent shapes forming a calm circle of support.</desc>
+  <defs>
+    <radialGradient id="softGlow" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#fffaf5" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#f2f6ff" stop-opacity="0.2" />
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="#f6f8fb" />
+  <circle cx="800" cy="450" r="380" fill="url(#softGlow)" />
+  <circle cx="720" cy="430" r="210" fill="#e3d5ff" opacity="0.45" />
+  <circle cx="880" cy="420" r="220" fill="#cde7df" opacity="0.5" />
+  <circle cx="800" cy="520" r="200" fill="#f0e6d8" opacity="0.55" />
+  <circle cx="670" cy="530" r="130" fill="#d9e4f7" opacity="0.5" />
+  <circle cx="950" cy="540" r="140" fill="#cddff6" opacity="0.45" />
+  <path d="M640 500 Q800 620 960 500" fill="none" stroke="#c1d4eb" stroke-width="26" stroke-linecap="round" opacity="0.7" />
+  <path d="M700 470 Q800 560 900 470" fill="none" stroke="#c9b8ea" stroke-width="18" stroke-linecap="round" opacity="0.9" />
+  <path d="M760 450 Q800 500 840 450" fill="none" stroke="#a6c8b7" stroke-width="16" stroke-linecap="round" opacity="0.9" />
+</svg>

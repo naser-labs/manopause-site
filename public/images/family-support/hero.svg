@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Calm family silhouettes in a warm space</title>
+  <desc id="desc">Soft abstract silhouettes of a family sitting together in a gentle, safe environment.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5f8fc" />
+      <stop offset="100%" stop-color="#e6f1ff" />
+    </linearGradient>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fefbf5" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#f1f5f9" stop-opacity="0.0" />
+    </linearGradient>
+    <filter id="grain" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.05" />
+      </feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)" />
+  <rect x="200" y="140" width="1200" height="620" rx="64" fill="#ffffff" opacity="0.55" />
+  <ellipse cx="800" cy="640" rx="520" ry="160" fill="#dfeafb" opacity="0.55" />
+  <ellipse cx="800" cy="660" rx="420" ry="120" fill="#cfdff6" opacity="0.35" />
+  <rect x="520" y="360" width="560" height="240" rx="120" fill="#f6f0e8" opacity="0.9" />
+  <rect x="540" y="380" width="520" height="200" rx="110" fill="url(#glow)" />
+  <circle cx="650" cy="380" r="70" fill="#d8e6f8" />
+  <circle cx="760" cy="360" r="62" fill="#d7e9e2" />
+  <circle cx="910" cy="370" r="68" fill="#e9dbff" />
+  <circle cx="1020" cy="390" r="58" fill="#d4e4ff" />
+  <rect x="590" y="430" width="120" height="170" rx="60" fill="#c8d7f2" />
+  <rect x="720" y="430" width="130" height="170" rx="60" fill="#cde8df" />
+  <rect x="870" y="430" width="130" height="170" rx="60" fill="#e3d5ff" />
+  <rect x="990" y="440" width="100" height="150" rx="55" fill="#cfdff6" />
+  <path d="M600 520 Q650 470 700 520 T800 520" fill="none" stroke="#b7c8ea" stroke-width="20" stroke-linecap="round" />
+  <path d="M820 520 Q870 470 920 520 T1020 520" fill="none" stroke="#b5d7cb" stroke-width="20" stroke-linecap="round" />
+  <path d="M720 520 Q760 500 800 520" fill="none" stroke="#c9b8ea" stroke-width="16" stroke-linecap="round" />
+  <rect x="480" y="260" width="640" height="360" rx="80" fill="#ffffff" opacity="0.16" />
+  <rect x="520" y="300" width="560" height="300" rx="72" fill="#ffffff" opacity="0.14" />
+  <rect width="1600" height="900" fill="url(#grain)" opacity="0.25" />
+</svg>

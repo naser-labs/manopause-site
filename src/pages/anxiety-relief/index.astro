@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const heroAlt = 'Calming waves and circles expanding like slow breaths.';
+const supportAlt = 'Hands softly cupping light, offering calm support.';
+const guidanceAlt = 'Four gentle dots connected in a loop, visualizing steady breathing.';
+---
+
+<BaseLayout 
+  title="Anxiety & Stress Relief" 
+  description="Quiet, nervous-system-friendly support to help you de-escalate tension and breathe again."
+>
+  <section class="hero">
+    <div class="container container-content hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">De-escalation • Calm • Space</p>
+        <h1>Soften the moment, one breath at a time.</h1>
+        <p class="lead">Simple, sensory-friendly steps to loosen the grip of anxiety and give your body and mind room to settle.</p>
+        <ul class="calm-list">
+          <li>Slow exhale first; let your inhale follow naturally.</li>
+          <li>Lower visual and audio input—dim screens, soften lights, silence alerts.</li>
+          <li>Choose one grounding cue: feet on the floor, hand on chest, gentle sway.</li>
+        </ul>
+      </div>
+      <div class="hero-media">
+        <picture>
+          <!-- TODO: replace hero.webp with generated asset -->
+          <source srcset="/images/anxiety-relief/hero.webp" type="image/webp" />
+          <img src="/images/anxiety-relief/hero.svg" alt={heroAlt} loading="lazy" decoding="async" />
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-soft">
+    <div class="container container-content content-grid">
+      <div class="visual">
+        <picture>
+          <!-- TODO: replace section-support.webp with generated asset -->
+          <source srcset="/images/anxiety-relief/section-support.webp" type="image/webp" />
+          <img src="/images/anxiety-relief/section-support.svg" alt={supportAlt} loading="lazy" decoding="async" />
+        </picture>
+      </div>
+      <div class="copy">
+        <p class="eyebrow">Calm support</p>
+        <h2>Ground the body first.</h2>
+        <p>Stress lives in the body. Give it gentle exits: stretch your shoulders, loosen your jaw, splash cool water, or hold a warm mug. Keep movements slow and kind.</p>
+        <ul class="calm-list">
+          <li>Try box breathing: inhale 4, hold 4, exhale 4, hold 4—only if it feels comfortable.</li>
+          <li>If breath work feels hard, focus on lengthening the exhale or humming softly.</li>
+          <li>Keep affirmations simple: “This feeling will pass. I can take one small step.”</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container-content content-grid reverse">
+      <div class="copy">
+        <p class="eyebrow">Steady practice</p>
+        <h2>Choose a light-touch routine.</h2>
+        <p>Pair one daily habit with a brief reset: three breaths before opening messages, a stretch between tasks, or a short walk after hard conversations.</p>
+        <ul class="calm-list">
+          <li>Use a gentle timer or playlist—no sharp alarms—to guide short pauses.</li>
+          <li>Limit caffeine and news when you feel keyed up; return when steadier.</li>
+          <li>Bookmark crisis and support lines discreetly so help is one tap away.</li>
+        </ul>
+      </div>
+      <div class="visual">
+        <picture>
+          <!-- TODO: replace section-guidance.webp with generated asset -->
+          <source srcset="/images/anxiety-relief/section-guidance.webp" type="image/webp" />
+          <img src="/images/anxiety-relief/section-guidance.svg" alt={guidanceAlt} loading="lazy" decoding="async" />
+        </picture>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    background: linear-gradient(150deg, var(--color-bg-alt) 0%, var(--color-bg) 100%);
+    padding: var(--space-3xl) 0;
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-xl);
+    align-items: center;
+  }
+
+  .hero-copy h1 { margin: var(--space-sm) 0; font-size: var(--text-3xl); }
+  .hero-copy .lead { color: var(--color-text-light); margin-bottom: var(--space-md); }
+
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: var(--text-xs);
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+
+  .calm-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-sm);
+  }
+
+  .calm-list li {
+    padding: var(--space-sm);
+    border-radius: var(--radius-md);
+    background: rgba(15, 23, 42, 0.03);
+    border: 1px solid var(--color-border-light);
+  }
+
+  .hero-media picture,
+  .visual picture {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .hero-media img,
+  .visual img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .section { padding: var(--space-2xl) 0; }
+
+  .bg-soft { background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); }
+
+  .content-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-xl);
+    align-items: center;
+  }
+
+  .content-grid.reverse { direction: rtl; }
+  .content-grid.reverse .copy,
+  .content-grid.reverse .visual { direction: ltr; }
+
+  @media (max-width: 768px) {
+    .hero { padding: var(--space-2xl) 0; }
+    .hero-copy h1 { font-size: var(--text-2xl); }
+  }
+</style>

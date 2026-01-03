@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Organized calming toolkit</title>
+  <desc id="desc">Neatly arranged rounded cards and circles on a soft surface.</desc>
+  <defs>
+    <linearGradient id="card" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e9f1f4" />
+      <stop offset="100%" stop-color="#d9e9f0" />
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="#f7fafb" />
+  <rect x="300" y="200" width="1000" height="500" rx="48" fill="#ffffff" opacity="0.6" />
+  <rect x="420" y="260" width="240" height="140" rx="28" fill="url(#card)" />
+  <rect x="700" y="260" width="240" height="140" rx="28" fill="url(#card)" opacity="0.9" />
+  <rect x="980" y="260" width="240" height="140" rx="28" fill="url(#card)" opacity="0.8" />
+  <rect x="420" y="440" width="240" height="140" rx="28" fill="url(#card)" opacity="0.85" />
+  <rect x="700" y="440" width="240" height="140" rx="28" fill="url(#card)" opacity="0.82" />
+  <rect x="980" y="440" width="240" height="140" rx="28" fill="url(#card)" opacity="0.88" />
+  <circle cx="540" cy="610" r="46" fill="#cfe4d8" />
+  <circle cx="780" cy="620" r="52" fill="#d7e8f7" />
+  <circle cx="1040" cy="620" r="48" fill="#e6def5" />
+</svg>

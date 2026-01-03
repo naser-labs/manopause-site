@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Steady breath loop</title>
+  <desc id="desc">Four gentle dots connected in a loop to visualize calm breathing.</desc>
+  <defs>
+    <linearGradient id="loop" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#cde6ef" />
+      <stop offset="100%" stop-color="#dcd8f3" />
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="#f7fafc" />
+  <path d="M640 450 Q800 320 960 450 Q1100 560 960 670 Q800 800 640 670 Q500 560 640 450 Z" fill="none" stroke="url(#loop)" stroke-width="42" stroke-linecap="round" opacity="0.8" />
+  <circle cx="640" cy="450" r="42" fill="#c8def0" />
+  <circle cx="960" cy="450" r="42" fill="#d4c6ef" />
+  <circle cx="960" cy="670" r="42" fill="#b9d8e5" />
+  <circle cx="640" cy="670" r="42" fill="#cfdaf2" />
+</svg>

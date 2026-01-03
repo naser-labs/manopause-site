@@ -1,0 +1,164 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const heroAlt = 'Reassuring silhouettes of a family sitting together calmly in a warm, safe space.';
+const supportAlt = 'Gentle silhouettes gathered in a calming circle, showing steady support.';
+const guidanceAlt = 'Soft steps leading forward with gentle light, suggesting steady guidance.';
+---
+
+<BaseLayout 
+  title="Family & Support" 
+  description="Calm guidance for family members supporting someone under stress or relationship strain."
+>
+  <section class="hero">
+    <div class="container container-content hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Safety • Belonging • Reassurance</p>
+        <h1>Show up with steadiness, not pressure.</h1>
+        <p class="lead">Gentle steps to support someone you care about—without judgement, urgency, or pushing past their boundaries.</p>
+        <ul class="calm-list">
+          <li>Offer presence and privacy without asking for details they are not ready to share.</li>
+          <li>Co-create small safety check-ins (texts, code words) that feel comfortable.</li>
+          <li>Hold space for mixed feelings—fear, love, hope—and remind them they have options.</li>
+        </ul>
+      </div>
+      <div class="hero-media">
+        <picture>
+          <!-- TODO: replace hero.webp with generated asset -->
+          <source srcset="/images/family-support/hero.webp" type="image/webp" />
+          <img src="/images/family-support/hero.svg" alt={heroAlt} loading="lazy" decoding="async" />
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-soft">
+    <div class="container container-content content-grid">
+      <div class="visual">
+        <picture>
+          <!-- TODO: replace section-support.webp with generated asset -->
+          <source srcset="/images/family-support/section-support.webp" type="image/webp" />
+          <img src="/images/family-support/section-support.svg" alt={supportAlt} loading="lazy" decoding="async" />
+        </picture>
+      </div>
+      <div class="copy">
+        <p class="eyebrow">Support without overwhelm</p>
+        <h2>Center safety and choice.</h2>
+        <p>People disclose at their own pace. Focus on what helps them feel safe right now: a calm tone, options instead of directives, and reassurance that they are believed.</p>
+        <ul class="calm-list">
+          <li>Ask, “What would feel supportive today?” and follow their lead.</li>
+          <li>Keep conversations private; avoid sharing their story without consent.</li>
+          <li>Offer practical help—rides, childcare, a quiet place to rest—without conditions.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container-content content-grid reverse">
+      <div class="copy">
+        <p class="eyebrow">Gentle next steps</p>
+        <h2>Guide, don’t rush.</h2>
+        <p>When they are ready, walk through options slowly: safety planning, talking to a counselor, or exploring legal and community resources. Keep choices clear and manageable.</p>
+        <ul class="calm-list">
+          <li>Break information into small steps; avoid overwhelming details.</li>
+          <li>Share crisis resources discreetly so they can access them later.</li>
+          <li>Check your own nervous system—slow breathing, softer tone—so they can feel grounded.</li>
+        </ul>
+      </div>
+      <div class="visual">
+        <picture>
+          <!-- TODO: replace section-guidance.webp with generated asset -->
+          <source srcset="/images/family-support/section-guidance.webp" type="image/webp" />
+          <img src="/images/family-support/section-guidance.svg" alt={guidanceAlt} loading="lazy" decoding="async" />
+        </picture>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    background: linear-gradient(140deg, var(--color-bg-alt) 0%, var(--color-bg) 100%);
+    padding: var(--space-3xl) 0;
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-xl);
+    align-items: center;
+  }
+
+  .hero-copy h1 { margin: var(--space-sm) 0; font-size: var(--text-3xl); }
+  .hero-copy .lead { color: var(--color-text-light); margin-bottom: var(--space-md); }
+
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: var(--text-xs);
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+
+  .calm-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-sm);
+  }
+
+  .calm-list li {
+    padding: var(--space-sm);
+    border-radius: var(--radius-md);
+    background: rgba(15, 23, 42, 0.03);
+    border: 1px solid var(--color-border-light);
+  }
+
+  .hero-media picture,
+  .visual picture {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .hero-media img,
+  .visual img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .section {
+    padding: var(--space-2xl) 0;
+  }
+
+  .bg-soft {
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  }
+
+  .content-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-xl);
+    align-items: center;
+  }
+
+  .content-grid.reverse {
+    direction: rtl;
+  }
+
+  .content-grid.reverse .copy,
+  .content-grid.reverse .visual {
+    direction: ltr;
+  }
+
+  @media (max-width: 768px) {
+    .hero { padding: var(--space-2xl) 0; }
+    .hero-copy h1 { font-size: var(--text-2xl); }
+  }
+</style>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Calm pathway forward</title>
+  <desc id="desc">Rounded steps and light guiding a gentle pathway.</desc>
+  <defs>
+    <linearGradient id="pathGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d8e7ff" />
+      <stop offset="100%" stop-color="#e9f5ef" />
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="#f7fafc" />
+  <rect x="200" y="200" width="1200" height="500" rx="72" fill="#ffffff" opacity="0.6" />
+  <path d="M420 640 Q520 560 640 520 T860 480 Q1000 470 1120 400" fill="none" stroke="#c8d9f0" stroke-width="44" stroke-linecap="round" opacity="0.7" />
+  <rect x="440" y="520" width="220" height="120" rx="36" fill="url(#pathGradient)" opacity="0.95" />
+  <rect x="680" y="480" width="230" height="120" rx="36" fill="url(#pathGradient)" opacity="0.9" />
+  <rect x="930" y="430" width="240" height="120" rx="36" fill="url(#pathGradient)" opacity="0.85" />
+  <circle cx="1200" cy="360" r="90" fill="#fefbf2" opacity="0.9" />
+  <circle cx="1200" cy="360" r="62" fill="#f2e9d9" opacity="0.7" />
+  <circle cx="1200" cy="360" r="36" fill="#f2d7a6" opacity="0.6" />
+</svg>
