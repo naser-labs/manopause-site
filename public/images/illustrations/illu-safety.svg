@@ -1,0 +1,20 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <circle cx="100" cy="100" r="80" fill="currentColor" opacity="0.08"/>
+  
+  <!-- Shield -->
+  <path d="M 100 50 L 130 65 L 130 100 Q 130 130 100 145 Q 70 130 70 100 L 70 65 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Heart inside shield -->
+  <path d="M 100 90 L 107 100 L 100 112 L 93 100 Z" fill="currentColor" opacity="0.2"/>
+  <circle cx="96" cy="95" r="5" fill="currentColor" opacity="0.2"/>
+  <circle cx="104" cy="95" r="5" fill="currentColor" opacity="0.2"/>
+  
+  <!-- Shield reinforcement lines -->
+  <path d="M 100 50 L 100 145" stroke="currentColor" stroke-width="1" opacity="0.2"/>
+  <path d="M 75 75 L 125 75" stroke="currentColor" stroke-width="1" opacity="0.15"/>
+  <path d="M 72 95 L 128 95" stroke="currentColor" stroke-width="1" opacity="0.15"/>
+  
+  <!-- Protective glow -->
+  <circle cx="100" cy="98" r="50" fill="currentColor" opacity="0.04"/>
+</svg>

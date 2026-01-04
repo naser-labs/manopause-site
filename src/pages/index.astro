@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Illustration from '../components/Illustration.astro';
+import { altTextMap } from '../content/illustrations';
 ---
 
 <BaseLayout title="Clarity, Calm, and Boundaries">
@@ -18,15 +20,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
       </div>
       <div class="hero-visual">
-        <div class="hero-graphic">
-          <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="200" cy="200" r="180" fill="none" stroke="var(--color-primary)" stroke-width="1" opacity="0.2"/>
-            <circle cx="200" cy="200" r="140" fill="none" stroke="var(--color-primary)" stroke-width="1" opacity="0.3"/>
-            <circle cx="200" cy="200" r="100" fill="none" stroke="var(--color-primary)" stroke-width="1" opacity="0.4"/>
-            <circle cx="200" cy="200" r="60" fill="var(--color-primary)" opacity="0.1"/>
-            <circle cx="200" cy="200" r="20" fill="var(--color-primary)" opacity="0.3"/>
-          </svg>
-        </div>
+        <Illustration name="welcome" alt={altTextMap.welcome} size="xl" />
       </div>
     </div>
   </section>
@@ -248,17 +242,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     align-items: center;
   }
   
-  .hero-graphic {
-    width: 100%;
-    max-width: 400px;
-    animation: pulse 8s ease-in-out infinite;
-  }
-  
-  @keyframes pulse {
-    0%, 100% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(1.02); opacity: 0.95; }
-  }
-  
   /* Entry Paths */
   .section-title {
     font-size: var(--text-2xl);
@@ -420,10 +403,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     
     .hero-visual {
       order: -1;
-    }
-    
-    .hero-graphic {
-      max-width: 250px;
     }
     
     .hero-title {

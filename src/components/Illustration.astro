@@ -1,0 +1,96 @@
+---
+export interface Props {
+  name: string;
+  alt?: string;
+  decorative?: boolean;
+  size?: 'sm' | 'md' | 'lg' | 'xl';
+  align?: 'left' | 'center' | 'right';
+  className?: string;
+}
+
+const { 
+  name, 
+  alt = '', 
+  decorative = false, 
+  size = 'md', 
+  align = 'center',
+  className = ''
+} = Astro.props;
+
+const sizeClasses = {
+  sm: 'illu-sm',
+  md: 'illu-md',
+  lg: 'illu-lg',
+  xl: 'illu-xl'
+};
+
+const alignClasses = {
+  left: 'illu-align-left',
+  center: 'illu-align-center',
+  right: 'illu-align-right'
+};
+---
+
+<div class={`illustration-wrapper ${sizeClasses[size]} ${alignClasses[align]} ${className}`}>
+  <img 
+    src={`/images/illustrations/illu-${name}.svg`}
+    alt={decorative ? '' : alt}
+    aria-hidden={decorative ? 'true' : undefined}
+    loading="lazy"
+    decoding="async"
+    class="illustration-img"
+  />
+</div>
+
+<style>
+  .illustration-wrapper {
+    display: flex;
+    width: 100%;
+  }
+
+  .illustration-img {
+    width: 100%;
+    height: auto;
+    color: var(--color-primary);
+  }
+
+  /* Size variants */
+  .illu-sm {
+    max-width: 120px;
+  }
+
+  .illu-md {
+    max-width: 200px;
+  }
+
+  .illu-lg {
+    max-width: 320px;
+  }
+
+  .illu-xl {
+    max-width: 400px;
+  }
+
+  /* Alignment */
+  .illu-align-left {
+    justify-content: flex-start;
+  }
+
+  .illu-align-center {
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .illu-align-right {
+    justify-content: flex-end;
+    margin-left: auto;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .illu-lg, .illu-xl {
+      max-width: 240px;
+    }
+  }
+</style>
