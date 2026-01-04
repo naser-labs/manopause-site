@@ -1,0 +1,17 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="80" fill="currentColor" opacity="0.08"/>
+  
+  <!-- Doorway frame -->
+  <rect x="60" y="40" width="80" height="120" rx="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Open door (left side) -->
+  <path d="M 70 50 Q 55 100 70 150" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="65" cy="100" r="3" fill="currentColor"/>
+  
+  <!-- Path leading forward -->
+  <path d="M 100 160 L 100 180" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4" opacity="0.5"/>
+  
+  <!-- Welcome mat -->
+  <ellipse cx="100" cy="165" rx="30" ry="4" fill="currentColor" opacity="0.15"/>
+</svg>
