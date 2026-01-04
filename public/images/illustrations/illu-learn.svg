@@ -1,0 +1,28 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <circle cx="100" cy="100" r="80" fill="currentColor" opacity="0.08"/>
+  
+  <!-- Light bulb outline -->
+  <circle cx="100" cy="90" r="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  
+  <!-- Bulb filament (insight) -->
+  <path d="M 100 75 L 100 85" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 92 82 L 108 82" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="100" cy="88" r="4" fill="currentColor" opacity="0.3"/>
+  
+  <!-- Bulb base -->
+  <rect x="92" y="115" width="16" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="92" y1="120" x2="108" y2="120" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+  
+  <!-- Light rays (gentle glow) -->
+  <path d="M 100 55 L 100 48" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+  <path d="M 130 90 L 137 90" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+  <path d="M 70 90 L 63 90" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+  <path d="M 120 70 L 125 65" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+  <path d="M 80 70 L 75 65" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+  <path d="M 120 110 L 125 115" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+  <path d="M 80 110 L 75 115" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+  
+  <!-- Warm glow -->
+  <circle cx="100" cy="90" r="40" fill="currentColor" opacity="0.06"/>
+</svg>
