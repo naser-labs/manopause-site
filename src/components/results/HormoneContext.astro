@@ -1,0 +1,208 @@
+---
+/**
+ * HormoneContext Component
+ *
+ * Provides non-diagnostic, educational context about hormonal factors that may
+ * contribute to the patterns identified in the assessment results.
+ *
+ * This component helps users understand that emotional dysregulation, stress intolerance,
+ * sleep disruption, and mood changes CAN have hormonal components while maintaining
+ * accountability and safety focus.
+ */
+
+interface Props {
+  severityLevel?: 'Low' | 'Moderate' | 'High' | 'Critical';
+  gender?: string;
+}
+
+const { severityLevel = 'Moderate', gender = 'unspecified' } = Astro.props;
+
+// Determine which hormone factors to highlight based on severity
+const shouldHighlight = severityLevel === 'High' || severityLevel === 'Critical';
+---
+
+<section class="hormone-context" aria-labelledby="hormone-heading">
+  <div class="context-header">
+    <h3 id="hormone-heading">💡 Context: Could Hormonal Factors Be Contributing?</h3>
+    <p class="context-intro">
+      The patterns you're experiencing—mood shifts, stress intolerance, sleep disruption, emotional reactivity—
+      <strong>may have hormonal components</strong>. Understanding this isn't an excuse; it's context for compassion and problem-solving.
+    </p>
+  </div>
+
+  <div class="context-content">
+    <div class="hormone-message">
+      <h4>What We Know</h4>
+      <ul>
+        <li>
+          <strong>Sleep Disruption:</strong> Hot flashes, night sweats, anxiety, and hormonal changes 
+          directly disrupt sleep quality. Poor sleep devastates mood, stress tolerance, and emotional regulation.
+        </li>
+        <li>
+          <strong>Stress Intolerance:</strong> Hormonal transitions reduce your emotional bandwidth. 
+          Small stressors feel enormous. Recovery takes longer.
+        </li>
+        <li>
+          <strong>Mood Dysregulation:</strong> Estrogen, progesterone, testosterone, and thyroid hormones 
+          all support emotional stability. When they shift, mood can become unpredictable.
+        </li>
+        <li>
+          <strong>Emotional Reactivity:</strong> Hormonal changes can increase irritability, anxiety, 
+          or emotional numbing—real effects that deserve support.
+        </li>
+      </ul>
+    </div>
+
+    <div class="hormone-important">
+      <h4>⚠️ Important Distinction</h4>
+      <p>
+        <strong>Hormones explain context, not character.</strong> Understanding that mood shifts may be 
+        hormonal should increase compassion AND accountability. Emotional intensity is not abuse. 
+        Irritability is not aggression. Understanding biology never excuses harmful behavior.
+      </p>
+    </div>
+
+    <div class="hormone-suggestion">
+      <h4>What You Can Do</h4>
+      <ul>
+        <li>
+          <strong>Get Medical Evaluation:</strong> If you suspect hormonal factors are affecting your mood, 
+          energy, or relationships, consult a healthcare provider (doctor, gynecologist, urologist, or endocrinologist).
+        </li>
+        <li>
+          <strong>Explore Life-Stage Factors:</strong> Are you in a hormonal transition (menopause, midlife 
+          androgen decline, postpartum, etc.)? This context matters.
+        </li>
+        <li>
+          <strong>Learn More:</strong> Our <a href="/learn/hormones-transitions">Hormones & Transitions</a> 
+          section provides educational context about how hormonal changes affect mood and relationships.
+        </li>
+        <li>
+          <strong>Address Modifiable Factors:</strong> Sleep quality, stress management, exercise, and 
+          social connection directly improve hormonal health.
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hormone-context {
+    background: linear-gradient(135deg, var(--color-bg-alt) 0%, rgba(45, 90, 71, 0.05) 100%);
+    border: 2px solid var(--color-primary-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    margin: var(--space-lg) 0;
+  }
+
+  .context-header {
+    margin-bottom: var(--space-lg);
+    padding-bottom: var(--space-lg);
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  #hormone-heading {
+    margin: 0 0 var(--space-sm) 0;
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--color-text);
+    font-family: var(--font-secondary);
+  }
+
+  .context-intro {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: var(--color-text-light);
+  }
+
+  .context-intro strong {
+    color: var(--color-text);
+  }
+
+  .context-content {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  .hormone-message,
+  .hormone-important,
+  .hormone-suggestion {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+  }
+
+  .hormone-message h4,
+  .hormone-important h4,
+  .hormone-suggestion h4 {
+    margin: 0 0 var(--space-sm) 0;
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--color-primary);
+    font-family: var(--font-secondary);
+  }
+
+  .hormone-message ul,
+  .hormone-suggestion ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-sm);
+  }
+
+  .hormone-message li,
+  .hormone-suggestion li {
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: var(--color-text-light);
+    padding-left: var(--space-md);
+    position: relative;
+  }
+
+  .hormone-message li::before,
+  .hormone-suggestion li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  .hormone-message li strong,
+  .hormone-suggestion li strong {
+    color: var(--color-text);
+    display: block;
+    margin-bottom: var(--space-xs);
+  }
+
+  .hormone-important p {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: var(--color-text-light);
+  }
+
+  .hormone-important p strong {
+    color: var(--color-text);
+  }
+
+  .hormone-suggestion a {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .hormone-suggestion a:hover {
+    text-decoration: underline;
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    .hormone-context {
+      padding: var(--space-md);
+    }
+  }
+</style>
