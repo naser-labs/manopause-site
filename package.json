@@ -9,7 +9,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "vitest run"
+    "test": "vitest run",
+    "verify:dist": "node -e \"const fs = require('fs'); if (!fs.existsSync('dist/index.html')) { console.error('❌ dist/index.html not found'); process.exit(1); } else { console.log('✅ Build output verified'); }\""
   },
   "dependencies": {
     "@astrojs/mdx": "^4.3.13",

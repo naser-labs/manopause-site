@@ -18,7 +18,7 @@ manopause.help is a static website built with [Astro](https://astro.build) that 
 
 - **Framework**: Astro 4.x with MDX support
 - **Styling**: CSS custom properties + scoped component styles
-- **Deployment**: GitHub Pages with GitHub Actions
+- **Deployment**: GitHub Pages with GitHub Actions CI/CD
 - **Domain**: Custom domain via GoDaddy
 
 ## Local Development
@@ -32,17 +32,17 @@ manopause.help is a static website built with [Astro](https://astro.build) that 
 
 ```bash
 # Clone the repository
-git clone https://github.com/YOUR_USERNAME/manopause-site.git
+git clone https://github.com/naser-labs/manopause-site.git
 cd manopause-site
 
 # Install dependencies
-npm install
+npm ci
 
 # Start development server
 npm run dev
 ```
 
-The site will be available at `http://localhost:4321`
+The site will be available at `http://localhost:3000` (or the port Astro assigns)
 
 ### Commands
 
@@ -58,7 +58,7 @@ The site will be available at `http://localhost:4321`
 manopause-site/
 ├── .github/
 │   └── workflows/
-│       └── deploy.yml          # GitHub Actions deployment
+│       └── deploy-pages.yml    # GitHub Actions deployment CI/CD
 ├── public/
 │   ├── CNAME                   # Custom domain config
 │   ├── favicon.svg             # Site favicon
@@ -91,44 +91,88 @@ manopause-site/
 └── README.md
 ```
 
-## Deployment
+## Deployment Strategy
+
+### Public vs. Private Repositories
+
+This repository (`manopause-site`) is **PRIVATE** and contains all source code. The public website is hosted using a separate public repository (`manopause-site-pages`) that contains only the static build artifacts (HTML, CSS, JavaScript).
+
+**Why this approach?**
+- ✅ Source code stays private
+- ✅ Public can view the site
+- ✅ Visitors cannot see source configuration or internal documentation
+- ✅ Simple, secure, GitHub Pages native
 
 ### Automatic Deployment (GitHub Actions)
 
-The site automatically deploys to GitHub Pages when changes are pushed to the `main` branch.
+The site automatically deploys when changes are pushed to the `main` branch of the private repo.
+
+**Deployment Flow:**
+1. Push to `main` in `manopause-site` (private)
+2. GitHub Actions workflow `deploy-pages.yml` triggers
+3. Workflow builds Astro site → produces `./dist`
+4. Entire `./dist` content synced to `manopause-site-pages` repo
+5. GitHub Pages serves public repo as the live website
 
 #### Initial Setup Checklist
 
-1. **Enable GitHub Pages** in your repository settings:
-   - Go to Settings → Pages
-   - Under "Build and deployment", select **"GitHub Actions"** (not "Deploy from a branch")
-   - Save changes
+1. **Create/Use the public pages repo:**
+   - Repository: `naser-labs/manopause-site-pages` (already created)
+   - This repo contains **only** build artifacts (HTML/CSS/JS)
+   - No source code or secrets here
 
-2. **Push to main branch** or trigger workflow manually:
-   - The workflow will run automatically on push
-   - Or go to Actions → Deploy to GitHub Pages → Run workflow
+2. **Create a fine-grained personal access token (PAT):**
+   - Go to GitHub Settings → Developer Settings → Personal access tokens → Fine-grained tokens
+   - **Name**: `Pages Deploy Token`
+   - **Resource owner**: `naser-labs`
+   - **Repository access**: Select only `manopause-site-pages`
+   - **Permissions**:
+     - Repository permissions:
+       - Contents: **Read and Write** (to push built files)
+   - Copy the token
+   
+3. **Store the token as a repository secret:**
+   - Go to `manopause-site` (private repo) Settings → Secrets and variables → Actions
+   - Click "New repository secret"
+   - **Name**: `PAGES_DEPLOY_TOKEN`
+   - **Value**: Paste the token from step 2
+   - Click "Add secret"
 
-3. **Verify deployment**:
-   - Check Actions tab for green checkmark
-   - Note the deployment URL (will be `https://your-username.github.io/manopause-site/` initially)
-   - Visit the URL to confirm site loads
+4. **Enable GitHub Pages in the public repo:**
+   - Go to `naser-labs/manopause-site-pages` → Settings → Pages
+   - Under "Build and deployment":
+     - **Source**: Select "Deploy from a branch"
+     - **Branch**: Select `main`
+     - **Folder**: `/` (root)
+   - Save
 
-4. **Before custom domain is configured**:
-   - Site will deploy to default Pages URL: `https://your-username.github.io/manopause-site/`
-   - Once DNS is configured (see below), it will work at `https://manopause.help`
+5. **Test the workflow (optional):**
+   - Go to Actions → Deploy Public Site (Private Source)
+   - Click "Run workflow" → select `main` branch → Run
+   - Watch the build and deployment logs
+   - Once complete, visit `https://naser-labs.github.io/manopause-site-pages/`
 
-**The workflow automatically**:
-- Builds the Astro site with `npm ci` and `npm run build`
-- Uploads the `./dist` directory
-- Deploys to GitHub Pages
+#### Site URLs
+
+**Before custom domain:**
+- `https://naser-labs.github.io/manopause-site-pages/`
+
+**After custom domain is configured:**
+- `https://manopause.help` (via CNAME in public repo's `public/CNAME`)
 
 ### Custom Domain Setup (GoDaddy)
 
-#### Step 1: Configure GitHub
+#### Step 1: Configure the Public Repo
 
-1. In your repository, go to Settings → Pages
-2. Under "Custom domain", enter `manopause.help`
-3. Check "Enforce HTTPS" (after DNS propagates)
+1. In `manopause-site-pages` repo, create/update `public/CNAME`:
+   ```
+   manopause.help
+   ```
+   (The workflow will copy this to the public repo)
+
+2. In `manopause-site-pages` Settings → Pages:
+   - Under "Custom domain", enter `manopause.help`
+   - Check "Enforce HTTPS" (after DNS propagates)
 
 #### Step 2: Configure GoDaddy DNS
 
@@ -147,32 +191,43 @@ Add these DNS records in your GoDaddy DNS Management:
 
 | Type | Name | Value | TTL |
 |------|------|-------|-----|
-| CNAME | www | your-github-username.github.io | 600 |
-
-> **Note:** Replace `your-github-username` with your actual GitHub username (e.g., if your repo is at `github.com/johndoe/manopause-site`, use `johndoe.github.io`)
+| CNAME | www | naser-labs.github.io | 600 |
 
 #### Step 3: Verify
 
-1. Wait for DNS propagation (can take up to 48 hours, usually faster)
+1. Wait for DNS propagation (usually 5 minutes to 48 hours)
 2. Visit https://manopause.help to verify
 3. Ensure HTTPS is working (green padlock)
 
+### Token Rotation
+
+To rotate the `PAGES_DEPLOY_TOKEN`:
+
+1. Go to GitHub Settings → Developer Settings → Personal access tokens → Fine-grained tokens
+2. Find and delete the old `Pages Deploy Token`
+3. Create a new one following the same steps as initial setup
+4. Update the secret in `manopause-site` repo:
+   - Settings → Secrets and variables → Actions
+   - Select `PAGES_DEPLOY_TOKEN` → Update
+   - Paste new token value
+
 ### Troubleshooting
 
-**Build fails:**
-- Ensure all dependencies are in `package.json`
-- Check for TypeScript/syntax errors
-- Review GitHub Actions logs
+**Workflow fails to deploy:**
+- Check that `PAGES_DEPLOY_TOKEN` secret exists in the private repo
+- Verify token has write access to `manopause-site-pages`
+- Review GitHub Actions logs for error details
 
 **Custom domain not working:**
-- Verify DNS records are correct
-- Check that `public/CNAME` contains `manopause.help`
+- Verify DNS records in GoDaddy
+- Check that `public/CNAME` file exists in `manopause-site-pages`
 - Wait for DNS propagation
-- Try clearing browser cache
+- Try clearing browser cache and hard-refresh
 
 **HTTPS certificate issues:**
-- Disable and re-enable "Enforce HTTPS" in GitHub Pages settings
-- Ensure DNS is fully propagated first
+- DNS must propagate first
+- Uncheck and re-check "Enforce HTTPS" in Pages settings
+- Wait 5–10 minutes and try again
 
 ## Content Guidelines
 
@@ -187,9 +242,9 @@ All content follows these principles:
 
 ## Contributing
 
-This is an educational resource maintained by volunteers. To contribute:
+This is an educational resource. To contribute:
 
-1. Fork the repository
+1. Fork the **private** repository if you have access
 2. Create a feature branch
 3. Make your changes following content guidelines
 4. Submit a pull request

@@ -1,0 +1,23 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <circle cx="100" cy="100" r="80" fill="currentColor" opacity="0.08"/>
+  
+  <!-- Connected abstract shapes representing family -->
+  <!-- Large shape (parent/support) -->
+  <circle cx="90" cy="90" r="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  
+  <!-- Medium shape (partner) -->
+  <circle cx="120" cy="85" r="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  
+  <!-- Smaller shapes (children/connection) -->
+  <circle cx="85" cy="120" r="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="115" cy="122" r="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  
+  <!-- Connection lines (subtle) -->
+  <path d="M 90 110 L 85 108" stroke="currentColor" stroke-width="1.5" opacity="0.4" stroke-linecap="round"/>
+  <path d="M 110 100 L 115 108" stroke="currentColor" stroke-width="1.5" opacity="0.4" stroke-linecap="round"/>
+  <path d="M 105 90 L 108 87" stroke="currentColor" stroke-width="1.5" opacity="0.4" stroke-linecap="round"/>
+  
+  <!-- Warm glow -->
+  <circle cx="100" cy="100" r="50" fill="currentColor" opacity="0.05"/>
+</svg>
