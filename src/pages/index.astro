@@ -4,7 +4,10 @@ import Illustration from '../components/Illustration.astro';
 import { altTextMap } from '../content/illustrations';
 ---
 
-<BaseLayout title="Clarity, Calm, and Boundaries">
+<BaseLayout 
+  title="Hormones & Relationships: Education, Safety, Boundaries | Manopause.help"
+  description="Understand how hormonal transitions in men and women can influence mood, stress tolerance, and emotional regulation—and how to respond with compassion and accountability. Educational resources on relationship patterns, safety, and support."
+>
   <!-- Hero Section -->
   <section class="hero">
     <div class="container">
@@ -24,6 +27,21 @@ import { altTextMap } from '../content/illustrations';
       </div>
       <div class="hero-visual">
         <Illustration name="welcome" alt={altTextMap.welcome} size="xl" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Cues -->
+  <section class="trust-cues">
+    <div class="container">
+      <div class="cues-row">
+        <span class="cue">Educational</span>
+        <span class="divider">•</span>
+        <span class="cue">Safety-First</span>
+        <span class="divider">•</span>
+        <span class="cue">Non-Judgmental</span>
+        <span class="divider">•</span>
+        <span class="cue">Evidence-Informed</span>
       </div>
     </div>
   </section>
@@ -50,6 +68,43 @@ import { altTextMap } from '../content/illustrations';
           <a href="/learn/hormones-transitions" class="btn btn-primary">Explore Hormones & Transitions</a>
           <a href="/what-we-mean-by-manopause" class="btn btn-secondary">What We Mean by "Manopause"</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Primary Paths (Start Here) -->
+  <section class="primary-paths section">
+    <div class="container">
+      <h2 class="section-title text-center">Get Started</h2>
+      <p class="section-desc text-center">Choose based on what you're looking for right now</p>
+      
+      <div class="primary-paths-grid">
+        <a href="/start-here" class="primary-path-card">
+          <div class="card-header">
+            <div class="card-icon">✓</div>
+            <h3>Guided Assessment</h3>
+          </div>
+          <p class="card-desc">Take our 2-3 minute guided check-in to understand what's happening and get a personalized 24-hour action plan.</p>
+          <span class="card-cta">Start assessment →</span>
+        </a>
+
+        <a href="/learn/hormones-transitions" class="primary-path-card">
+          <div class="card-header">
+            <div class="card-icon">⚗️</div>
+            <h3>Hormones & Behavior</h3>
+          </div>
+          <p class="card-desc">Understand how hormonal transitions in men and women can influence mood, stress tolerance, and emotional regulation.</p>
+          <span class="card-cta">Learn more →</span>
+        </a>
+
+        <a href="/tools" class="primary-path-card">
+          <div class="card-header">
+            <div class="card-icon">🛠</div>
+            <h3>Practical Tools</h3>
+          </div>
+          <p class="card-desc">Scripts, boundaries, de-escalation techniques, and documentation guides you can use immediately.</p>
+          <span class="card-cta">Explore tools →</span>
+        </a>
       </div>
     </div>
   </section>
@@ -287,6 +342,106 @@ import { altTextMap } from '../content/illustrations';
     justify-content: center;
     align-items: center;
   }
+
+  /* Trust Cues */
+  .trust-cues {
+    background-color: var(--color-bg);
+    padding: var(--space-xl) 0;
+    border-top: 1px solid var(--color-border-light);
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  .cues-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-text-light);
+  }
+
+  .cue {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  .divider {
+    color: var(--color-border);
+  }
+  
+  /* Primary Paths (Get Started) */
+  .primary-paths {
+    background-color: white;
+    padding: var(--space-3xl) 0;
+  }
+
+  .primary-paths-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--space-xl);
+    margin-top: var(--space-2xl);
+  }
+
+  .primary-path-card {
+    background: white;
+    border: 2px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-2xl);
+    text-decoration: none;
+    transition: all var(--transition-base);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .primary-path-card:hover {
+    border-color: var(--color-primary);
+    box-shadow: 0 12px 24px rgba(45, 90, 71, 0.12);
+    transform: translateY(-6px);
+  }
+
+  .card-header {
+    display: flex;
+    gap: var(--space-md);
+    align-items: flex-start;
+    margin-bottom: var(--space-lg);
+  }
+
+  .card-icon {
+    width: 48px;
+    height: 48px;
+    background-color: rgba(45, 90, 71, 0.1);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  .primary-path-card h3 {
+    font-size: var(--text-lg);
+    color: var(--color-text);
+    margin: 0;
+  }
+
+  .card-desc {
+    color: var(--color-text-light);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    margin-bottom: auto;
+    margin-top: var(--space-md);
+  }
+
+  .card-cta {
+    color: var(--color-primary);
+    font-weight: 600;
+    font-size: var(--text-sm);
+    margin-top: var(--space-lg);
+    display: inline-block;
+  }
   
   /* Entry Paths */
   .section-title {
@@ -514,6 +669,23 @@ import { altTextMap } from '../content/illustrations';
     .hero-actions .btn {
       width: 100%;
       text-align: center;
+    }
+
+    .primary-paths-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .card-header {
+      flex-direction: column;
+    }
+
+    .cues-row {
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .divider {
+      display: none;
     }
     
     .quick-start-box {
