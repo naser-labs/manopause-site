@@ -57,14 +57,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <div class="path-card">
             <div class="path-header">
               <h3>Hormones & Transitions</h3>
-              <span class="path-duration">30–45 min</span>
+              <span class="path-duration badge badge-muted pill">30–45 min</span>
             </div>
             <p class="path-desc">
               Understand hormonal transitions in women and men, stress hormones, and emotional regulation. 
               Educational foundation for understanding how biology influences behavior.
             </p>
             <div class="path-meta">
-              <span class="path-level">Foundational</span>
+              <span class="path-level badge badge-muted">Foundational</span>
               <span class="path-modules">5 lessons</span>
             </div>
             <a href="/learning-paths/hormones-transitions/" class="btn btn-primary btn-sm">Start Path</a>
@@ -74,14 +74,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <div class="path-card">
             <div class="path-header">
               <h3>Menopause & Male Hormonal Aging</h3>
-              <span class="path-duration">25–40 min</span>
+              <span class="path-duration badge badge-muted pill">25–40 min</span>
             </div>
             <p class="path-desc">
               What menopause and male hormonal aging look like, common misconceptions, and emotional/relational impacts. 
               No treatment advice—educational only.
             </p>
             <div class="path-meta">
-              <span class="path-level">Foundational</span>
+              <span class="path-level badge badge-muted">Foundational</span>
               <span class="path-modules">Coming soon</span>
             </div>
             <a href="#" class="btn btn-secondary btn-sm disabled" aria-disabled="true">Coming Soon</a>
@@ -91,13 +91,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <div class="path-card">
             <div class="path-header">
               <h3>Stress, Trauma & Emotional Regulation</h3>
-              <span class="path-duration">35–50 min</span>
+              <span class="path-duration badge badge-muted pill">35–50 min</span>
             </div>
             <p class="path-desc">
               Stress response basics, why reactions intensify under pressure, emotional bandwidth, and foundational regulation concepts.
             </p>
             <div class="path-meta">
-              <span class="path-level">Core</span>
+              <span class="path-level badge badge-muted">Core</span>
               <span class="path-modules">Coming soon</span>
             </div>
             <a href="#" class="btn btn-secondary btn-sm disabled" aria-disabled="true">Coming Soon</a>
@@ -107,14 +107,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <div class="path-card">
             <div class="path-header">
               <h3>Abuse, Patterns & Boundaries</h3>
-              <span class="path-duration">40–60 min</span>
+              <span class="path-duration badge badge-muted pill">40–60 min</span>
             </div>
             <p class="path-desc">
               Clear definitions of abuse, what it is not, escalation patterns, accountability, and the critical distinction: 
               hormones explain context, never excuse harm.
             </p>
             <div class="path-meta">
-              <span class="path-level">Safety-focused</span>
+              <span class="path-level badge badge-muted">Safety-focused</span>
               <span class="path-modules">Coming soon</span>
             </div>
             <a href="#" class="btn btn-secondary btn-sm disabled" aria-disabled="true">Coming Soon</a>
@@ -124,14 +124,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <div class="path-card">
             <div class="path-header">
               <h3>Healthy Communication & Repair</h3>
-              <span class="path-duration">30–45 min</span>
+              <span class="path-duration badge badge-muted pill">30–45 min</span>
             </div>
             <p class="path-desc">
               Boundaries vs control, de-escalation basics, self-reflection prompts, and repair after conflict 
               (when safe and appropriate).
             </p>
             <div class="path-meta">
-              <span class="path-level">Relational</span>
+              <span class="path-level badge badge-muted">Relational</span>
               <span class="path-modules">Coming soon</span>
             </div>
             <a href="#" class="btn btn-secondary btn-sm disabled" aria-disabled="true">Coming Soon</a>
@@ -360,10 +360,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   }
 
   .path-duration {
-    background-color: rgba(45, 90, 71, 0.1);
-    color: var(--color-primary);
-    padding: var(--space-xs) var(--space-md);
-    border-radius: var(--radius-md);
     font-size: var(--text-xs);
     font-weight: 600;
     white-space: nowrap;
@@ -385,12 +381,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     font-weight: 500;
   }
 
-  .path-level {
-    background-color: var(--color-bg-alt);
-    color: var(--color-primary);
-    padding: var(--space-xs) var(--space-sm);
-    border-radius: var(--radius-sm);
-  }
+  .path-level { }
 
   .path-modules {
     color: var(--color-text-muted);

@@ -14,7 +14,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <a href="/learning-paths">← Back to Learning Paths</a>
         </nav>
         <div class="path-title-section">
-          <span class="path-badge">Foundational</span>
+          <span class="path-badge badge badge-accent pill">Foundational</span>
+          
           <h1>Hormones & Transitions</h1>
           <p class="path-intro">Understand how hormonal changes in men and women can influence mood, stress tolerance, and emotional regulation.</p>
           <div class="path-meta">
@@ -254,12 +255,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
   .path-badge {
     display: inline-block;
-    background-color: rgba(45, 90, 71, 0.15);
-    color: var(--color-primary);
-    padding: var(--space-xs) var(--space-md);
-    border-radius: var(--radius-md);
-    font-size: var(--text-xs);
-    font-weight: 600;
     margin-bottom: var(--space-md);
   }
 
@@ -380,8 +375,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     flex-shrink: 0;
     width: 48px;
     height: 48px;
-    background-color: rgba(45, 90, 71, 0.1);
-    color: var(--color-primary);
+    background-color: var(--color-primary);
+    color: #f8fafc;
     border-radius: var(--radius-lg);
     display: flex;
     align-items: center;
@@ -421,7 +416,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
   .lesson-meta .type {
     background-color: var(--color-bg-alt);
-    color: var(--color-primary);
+    color: var(--color-text);
     padding: var(--space-xs) var(--space-sm);
     border-radius: var(--radius-sm);
   }
