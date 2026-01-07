@@ -100,7 +100,7 @@ import SafetyCallout from '../../../components/SafetyCallout.astro';
     </div>
   </section>
 
-  <SafetyCallout type="danger">
+  <SafetyCallout type="warning">
     <strong>If you are in immediate danger or experience violence, call 911 or the National Domestic Violence Hotline: 1-800-799-7233 (available 24/7). You can also text START to 88788.</strong> These services support men and are completely confidential.
   </SafetyCallout>
 
@@ -307,13 +307,13 @@ import SafetyCallout from '../../../components/SafetyCallout.astro';
   }
 
   .btn-danger {
-    background: var(--color-danger, #ef4444);
+    background: var(--color-critical, #b91c1c);
     color: white;
     border: none;
   }
 
   .btn-danger:hover {
-    background: var(--color-danger-dark, #dc2626);
+    background: var(--color-critical-dark, #7f1d1d);
   }
 
   @media (max-width: 640px) {

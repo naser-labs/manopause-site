@@ -370,12 +370,16 @@ pre code {
 }
 
 .safety-callout-title {
-  color: var(--color-safety);
+  color: var(--color-text);
   font-weight: 600;
   display: flex;
   align-items: center;
   gap: var(--space-sm);
   margin-bottom: var(--space-sm);
+}
+
+.safety-callout-title svg {
+  color: var(--color-safety);
 }
 
 .safety-callout p:last-child {

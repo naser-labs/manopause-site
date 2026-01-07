@@ -296,7 +296,7 @@ const MLRAPage: React.FC<MLRAPageProps> = ({ onResultsGenerated }) => {
 
         .assessment-header p {
           font-size: 1rem;
-          color: #718096;
+          color: var(--color-text-light);
           margin: 0;
           line-height: 1.6;
         }
@@ -330,7 +330,7 @@ const MLRAPage: React.FC<MLRAPageProps> = ({ onResultsGenerated }) => {
 
         .text-placeholder {
           font-size: 0.95rem;
-          color: #718096;
+          color: var(--color-text-light);
           margin: 0.5rem 0 0 0;
           font-style: italic;
         }
@@ -416,7 +416,7 @@ const MLRAPage: React.FC<MLRAPageProps> = ({ onResultsGenerated }) => {
 
         .question-counter {
           font-size: 0.95rem;
-          color: #718096;
+          color: var(--color-text-light);
           font-weight: 500;
         }
 

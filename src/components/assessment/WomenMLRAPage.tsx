@@ -276,7 +276,7 @@ const WomenMLRAPage: React.FC<WomenMLRAPageProps> = ({ onResultsGenerated }) => 
 
         .assessment-header p {
           font-size: 1rem;
-          color: #718096;
+          color: var(--color-text-light);
           margin: 0;
           line-height: 1.6;
         }
@@ -310,7 +310,7 @@ const WomenMLRAPage: React.FC<WomenMLRAPageProps> = ({ onResultsGenerated }) => 
 
         .text-placeholder {
           font-size: 0.95rem;
-          color: #718096;
+          color: var(--color-text-light);
           margin: 0.5rem 0 0 0;
           font-style: italic;
         }
@@ -396,7 +396,7 @@ const WomenMLRAPage: React.FC<WomenMLRAPageProps> = ({ onResultsGenerated }) => 
 
         .question-counter {
           font-size: 0.95rem;
-          color: #718096;
+          color: var(--color-text-light);
           font-weight: 500;
         }
 
