@@ -1,0 +1,844 @@
+{
+  "generatedAt": "2026-01-07T02:37:12.320Z",
+  "baseUrl": "http://localhost:4173",
+  "pagesTested": 52,
+  "totalViolations": 52,
+  "results": [
+    {
+      "route": "/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/about/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            ".safety-banner > .container > p > a[href$=\"get-help\"]"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/about/ethics/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/about/funding/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]",
+            ".current > .roadmap-content > p",
+            ".roadmap-item:nth-child(2) > .roadmap-content > p",
+            ".roadmap-item:nth-child(3) > .roadmap-content > p",
+            ".roadmap-item:nth-child(4) > .roadmap-content > p"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/accessibility/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]",
+            ".last-updated"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/anxiety-relief/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/assessment/men/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]",
+            ".callout-title",
+            ".assessment-header > p",
+            ".text-placeholder",
+            ".question-counter"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/assessment/results/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/assessment/women/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]",
+            ".callout-title",
+            ".assessment-header > p",
+            ".text-placeholder",
+            ".question-counter"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/emotional-support/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/family-support/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/for-children/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]",
+            ".big-number",
+            ".feeling-card:nth-child(1) > h5",
+            ".feeling-card:nth-child(2) > h5",
+            ".feeling-card:nth-child(3) > h5"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/for-families/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]",
+            ".children-warning > p:nth-child(2)",
+            ".children-warning > p:nth-child(3)",
+            ".callout-title"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/for-men/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]",
+            ".callout-title"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/for-men/assessment-results/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/for-men/assessment/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]",
+            ".callout-title",
+            ".assessment-header > p",
+            ".text-placeholder",
+            ".question-counter"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/for-men/safety/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]",
+            ".callout-title"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/for-men/safety/help-now/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/for-men/safety/next-steps/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/for-men/start/critical-support/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/for-men/start/identity/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/for-men/start/relationship-risk/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]",
+            ".btn-danger"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/for-men/start/stable/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]",
+            ".meaning-card:nth-child(1) > h4",
+            ".meaning-card:nth-child(2) > h4",
+            ".meaning-card:nth-child(3) > h4",
+            ".meaning-card:nth-child(4) > h4"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/for-women/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]",
+            ".callout-title"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/for-you/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/get-help/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]",
+            ".callout-title"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/guidance-tools/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/learn/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            ".container > p > a[href$=\"get-help\"]"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/learn/hormones-transitions/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            ".container > p > a[href$=\"get-help\"]"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/learn/hormones-transitions/men/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/learn/hormones-transitions/shared-effects/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/learn/hormones-transitions/women/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/learn/hormones/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]",
+            ".safety-callout-title"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/learn/patterns/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            ".container > p > a[href$=\"get-help\"]",
+            "#threats > .callout-safety.callout[data-astro-cid-3cudnbb5=\"\"] > .callout-header[data-astro-cid-3cudnbb5=\"\"] > .callout-title[data-astro-cid-3cudnbb5=\"\"]",
+            ".container-content.container[data-astro-cid-zm77yjld=\"\"] > .callout-safety.callout[data-astro-cid-3cudnbb5=\"\"] > .callout-header[data-astro-cid-3cudnbb5=\"\"] > .callout-title[data-astro-cid-3cudnbb5=\"\"]",
+            ".safety-callout-title"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/learn/relationship-check-in/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/learn/stories/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            ".container > p > a[href$=\"get-help\"]",
+            "a[href=\"tel:1-800-799-7233\"][data-astro-cid-uklsxp5i=\"\"]"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/learn/trauma-responses/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]",
+            ".safety-callout-title"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/learn/what-is-abuse/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]",
+            ".callout-safety > .callout-header[data-astro-cid-3cudnbb5=\"\"] > .callout-title",
+            ".safety-callout-title"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/learning-paths/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/learning-paths/hormones-transitions/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/privacy/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]",
+            ".last-updated"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/references/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/start-here/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]",
+            ".callout-title"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/terms/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]",
+            ".last-updated"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/tools/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]",
+            ".tip:nth-child(1) > .tip-content > p",
+            ".tip:nth-child(2) > .tip-content > p",
+            ".tip:nth-child(3) > .tip-content > p",
+            ".tip:nth-child(4) > .tip-content > p"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/tools/anxiety-panic-support/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/tools/boundaries/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]",
+            ".callout-safety > .callout-header[data-astro-cid-3cudnbb5=\"\"] > .callout-title[data-astro-cid-3cudnbb5=\"\"]",
+            ".safety-callout-title"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/tools/de-escalation/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]",
+            ".callout-safety > .callout-header[data-astro-cid-3cudnbb5=\"\"] > .callout-title[data-astro-cid-3cudnbb5=\"\"]",
+            ".safety-callout-title"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/tools/digital-safety/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]",
+            ".callout-safety > .callout-header[data-astro-cid-3cudnbb5=\"\"] > .callout-title",
+            ".safety-callout-title"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/tools/documentation/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            ".safety-banner > .container > p > a[href$=\"get-help\"]",
+            ".callout-safety > .callout-header[data-astro-cid-3cudnbb5=\"\"] > .callout-title[data-astro-cid-3cudnbb5=\"\"]",
+            ".safety-callout-title"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/tools/relationship-check-in/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    },
+    {
+      "route": "/what-we-mean-by-manopause/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "p > a[href$=\"get-help\"]"
+          ],
+          "htmlSnippet": "<a href=\"/get-help\" data-astro-cid-37fxchfa=\"\">View all help resources →</a>"
+        }
+      ]
+    }
+  ]
+}

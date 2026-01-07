@@ -51,6 +51,21 @@ The site will be available at `http://localhost:3000` (or the port Astro assigns
 | `npm run dev` | Start development server |
 | `npm run build` | Build for production to `./dist` |
 | `npm run preview` | Preview production build locally |
+| `npm run audit:contrast` | Run Playwright + axe contrast audit (writes to `reports/`) |
+| `npm run audit:contrast:ci` | Build then run the contrast audit (CI-friendly) |
+| `npm run lint:domain` | Fail if built HTML contains `www.manopause.help` |
+
+## Accessibility: Contrast Audit
+
+- Run locally: `npm run build` then `npm run audit:contrast`
+- CI run: `npm run audit:contrast:ci` (builds, serves, audits)
+- Outputs:
+   - `reports/contrast-report.json`
+   - `reports/contrast-report.md`
+   - `reports/screenshots/` for failing routes
+- Domain guardrail: `npm run lint:domain` fails if any built HTML references `www.manopause.help`.
+
+GitHub Actions workflow `.github/workflows/contrast-audit.yml` runs on PRs and `main`, uploading reports as artifacts and failing if contrast violations remain.
 
 ## Project Structure
 

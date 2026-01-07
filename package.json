@@ -10,7 +10,10 @@
     "preview": "astro preview",
     "astro": "astro",
     "test": "vitest run",
-    "verify:dist": "node -e \"const fs = require('fs'); if (!fs.existsSync('dist/index.html')) { console.error('❌ dist/index.html not found'); process.exit(1); } else { console.log('✅ Build output verified'); }\""
+    "verify:dist": "node -e \"const fs = require('fs'); if (!fs.existsSync('dist/index.html')) { console.error('❌ dist/index.html not found'); process.exit(1); } else { console.log('✅ Build output verified'); }\"",
+    "lint:domain": "node scripts/check-no-www.mjs",
+    "audit:contrast": "node scripts/a11y-contrast-audit.mjs",
+    "audit:contrast:ci": "npm run build && node scripts/a11y-contrast-audit.mjs --ci"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.3.13",
@@ -25,6 +28,8 @@
     "@types/node": "^22.10.5",
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
+    "@axe-core/playwright": "^4.10.1",
+    "playwright": "^1.49.1",
     "vitest": "^2.1.3"
   }
 }
