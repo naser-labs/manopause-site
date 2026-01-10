@@ -1,6 +1,6 @@
 # Contrast Audit Report
 
-- Generated: 2026-01-10T13:55:02.981Z
+- Generated: 2026-01-10T14:05:51.290Z
 - Base URL: http://localhost:4173
 - Pages tested: 52
 - Total routes with color-contrast violations: 7
