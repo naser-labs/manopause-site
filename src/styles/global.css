@@ -6,11 +6,11 @@
 /* CSS Custom Properties */
 :root {
   /* Accessible Theme Tokens */
-  --bg: #f0ede6;
+  --bg: #f7f7f4;
   --fg: #1f2c28;
   --muted: #3f4c48;
   --muted-fg: #4b5853;
-  --card: #e8e4dc;
+  --card: #f7f4ee;
   --card-fg: #1f2c28;
   --border: #cfc8be;
   --link: #1f6b50;
@@ -39,7 +39,7 @@
   
   /* Neutral Colors mapped to tokens */
   --color-bg: var(--bg);
-  --color-bg-alt: #e8e4dc;
+  --color-bg-alt: #efede6;
   --color-bg-card: var(--card);
   
   --color-text: var(--fg);
