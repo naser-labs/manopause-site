@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-01-10T13:42:43.910Z",
+  "generatedAt": "2026-01-10T13:55:02.981Z",
   "baseUrl": "http://localhost:4173",
   "pagesTested": 52,
-  "totalViolations": 0,
+  "totalViolations": 7,
   "results": [
     {
       "route": "/",
@@ -18,7 +18,18 @@
     },
     {
       "route": "/about/funding/",
-      "issues": []
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            ".current > .roadmap-content > h3"
+          ],
+          "htmlSnippet": "<h3 data-astro-cid-r7zoav5f=\"\">Current: Foundation Building</h3>"
+        }
+      ]
     },
     {
       "route": "/accessibility/",
@@ -38,7 +49,19 @@
     },
     {
       "route": "/assessment/women/",
-      "issues": []
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            ".privacy-note > h3",
+            "a[href$=\"privacy/\"]"
+          ],
+          "htmlSnippet": "<h3 data-astro-cid-fujnlmm7=\"\">🔒 Your Privacy</h3>"
+        }
+      ]
     },
     {
       "route": "/emotional-support/",
@@ -50,7 +73,20 @@
     },
     {
       "route": "/for-children/",
-      "issues": []
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            ".action-card-simple:nth-child(1) > h4",
+            ".action-card-simple:nth-child(2) > h4",
+            ".action-card-simple:nth-child(3) > h4"
+          ],
+          "htmlSnippet": "<h4 data-astro-cid-bihmzl6x=\"\">Find Your Safe Spot</h4>"
+        }
+      ]
     },
     {
       "route": "/for-families/",
@@ -86,11 +122,40 @@
     },
     {
       "route": "/for-men/start/identity/",
-      "issues": []
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            ".meaning-card.warning:nth-child(1) > h4",
+            ".meaning-card.warning:nth-child(2) > h4",
+            ".meaning-card.warning:nth-child(3) > h4",
+            ".meaning-card.warning:nth-child(4) > h4"
+          ],
+          "htmlSnippet": "<h4 data-astro-cid-6es6yaxz=\"\">⚠ Fading Sense of Self</h4>"
+        }
+      ]
     },
     {
       "route": "/for-men/start/relationship-risk/",
-      "issues": []
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            ".meaning-card.danger:nth-child(1) > h4",
+            ".meaning-card.danger:nth-child(2) > h4",
+            ".meaning-card.danger:nth-child(3) > h4",
+            ".meaning-card.danger:nth-child(4) > h4",
+            ".recommendation-item:nth-child(1) > h4"
+          ],
+          "htmlSnippet": "<h4 data-astro-cid-hpliddy2=\"\">⚠ Controlling Behavior</h4>"
+        }
+      ]
     },
     {
       "route": "/for-men/start/stable/",
@@ -154,7 +219,18 @@
     },
     {
       "route": "/learn/what-is-abuse/",
-      "issues": []
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            ".abuse > h3"
+          ],
+          "htmlSnippet": "<h3 data-astro-cid-rmf34r6k=\"\">Abuse</h3>"
+        }
+      ]
     },
     {
       "route": "/learning-paths/",
@@ -166,7 +242,18 @@
     },
     {
       "route": "/privacy/",
-      "issues": []
+      "issues": [
+        {
+          "id": "color-contrast",
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+          "impact": "serious",
+          "selectors": [
+            "a[target=\"_blank\"]"
+          ],
+          "htmlSnippet": "<a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement\" target=\"_blank\" rel=\"noopener\" data-astro-cid-fb3qbcs3=\"\">\nGitHub Privacy Statement\n</a>"
+        }
+      ]
     },
     {
       "route": "/references/",
